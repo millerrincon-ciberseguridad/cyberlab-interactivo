@@ -1,0 +1,18 @@
+MI PRIMER DIA EN EMPRESA EJEMPLO - Simulador educativo de ciberseguridad
+
+Contenido: index.html (archivo unico, sin dependencias, sin servidores, sin guardar datos).
+
+INSTALACION EN GITHUB
+1. Copie esta carpeta completa (bandeja-primer-dia) dentro de su carpeta "Juegos" del repositorio.
+2. Suba los cambios (commit y push).
+3. Con GitHub Pages activo, la direccion queda asi:
+   https://USUARIO.github.io/REPOSITORIO/Juegos/bandeja-primer-dia/
+   (Respete mayusculas y minusculas: GitHub Pages las distingue.)
+
+ENLACE EN GOOGLE SITES
+- Inserte un boton o texto con enlace y pegue la direccion anterior (recomendado: abre en pestana nueva).
+
+CONFIGURACION RAPIDA (inicio del bloque <script> de index.html)
+- TIEMPO_SEGUNDOS: duracion del ejercicio (900 = 15 minutos).
+- TITULO_CURSO: texto que aparece en la imagen del puntaje.
+- PREGUNTAS: las 5 preguntas de "Para pensar".

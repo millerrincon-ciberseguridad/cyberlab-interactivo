@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi primer día en Empresa Ejemplo - Ciberseguridad para Todos</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; background: #0b1424; color: #e8eef7; margin: 0; }
+.aviso { background: #fff3cd; color: #664d03; text-align: center; padding: 8px; font-size: 13px; font-weight: bold; }
+.pantalla { display: none; }
+.pantalla.activa { display: block; }
+.marco { max-width: 1000px; margin: 0 auto; padding: 14px; }
+.tarjeta { background: #172a45; border-radius: 14px; padding: 26px; margin-top: 14px; }
+h1 { margin: 0 0 6px 0; font-size: 28px; }
+h2 { margin-top: 0; }
+.sub { color: #9fb3cc; margin-top: 0; }
+.reglas li { margin-bottom: 8px; line-height: 1.4; }
+.alcance { background: #0f2a22; border-left: 5px solid #2ecc71; padding: 12px 14px; border-radius: 6px; margin: 14px 0; font-size: 14px; line-height: 1.5; }
+.wa { background: #123a2a; border: 2px dashed #25d366; padding: 14px; border-radius: 8px; margin: 14px 0; font-size: 15px; line-height: 1.5; }
+label { font-weight: bold; display: block; margin-top: 18px; }
+input[type=text] { width: 100%; padding: 12px; margin-top: 6px; border-radius: 8px; border: none; font-size: 17px; }
+button { padding: 11px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin: 6px 6px 0 0; }
+.grande { background: #2ea8ff; color: #06223a; font-size: 17px; padding: 14px 26px; margin-top: 18px; }
+.b1 { background: #2ea8ff; color: #06223a; }
+.b2 { background: #ffd166; color: #3a2a00; }
+.b3 { background: #ef6f6c; color: #3a0505; }
+.b4 { background: #d0d7e2; color: #222; }
+.b5 { background: #25d366; color: #05381b; }
+#error { color: #ff8f8f; margin-top: 8px; min-height: 18px; font-size: 14px; }
+.barra { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #172a45; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+.reloj { font-size: 24px; font-weight: bold; color: #ffd166; }
+.escudo { width: 180px; background: #33475f; border-radius: 6px; height: 14px; overflow: hidden; margin-top: 4px; }
+#nivel { height: 100%; background: #2ecc71; width: 100%; transition: width .4s; }
+.cuerpo { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
+.lista { flex: 1 1 250px; background: #172a45; border-radius: 10px; padding: 8px; }
+.item { padding: 10px; border-radius: 6px; cursor: pointer; border-bottom: 1px solid #2a4061; font-size: 14px; }
+.item:hover { background: #20395c; }
+.item.hecho { opacity: .5; }
+.item.activo { background: #2b4b78; }
+.visor { flex: 2 1 380px; background: #fff; color: #222; border-radius: 10px; padding: 20px; min-height: 340px; }
+.visor h3 { margin-top: 0; }
+.cabecera { background: #f1f4f8; padding: 10px; border-radius: 6px; font-size: 13px; margin-bottom: 12px; line-height: 1.5; }
+.tipo { display: inline-block; background: #0b5c8e; color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-bottom: 8px; }
+.enlace { color: #1a56c4; text-decoration: underline; }
+.real { display: none; background: #fff3cd; padding: 8px; font-size: 13px; margin-top: 6px; border-radius: 4px; word-break: break-all; }
+.retro { margin-top: 14px; padding: 12px; border-radius: 6px; font-size: 14px; line-height: 1.5; }
+.ok { background: #d4f4dd; color: #12532b; }
+.mal { background: #fbdcdc; color: #7a1212; }
+.med { background: #fff0c2; color: #6b4a00; }
+.resultado-cab { text-align: center; }
+.punt { font-size: 56px; font-weight: bold; color: #ffd166; margin: 4px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+td, th { border: 1px solid #2a4061; padding: 6px; text-align: left; }
+th { background: #20395c; }
+canvas { max-width: 100%; width: 320px; border-radius: 10px; display: block; margin: 10px auto; }
+.preguntas li { margin-bottom: 10px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="aviso">SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD – TODO ES FICTICIO – NO SE GUARDA NI SE ENVÍA NINGÚN DATO</div>
+
+<!-- PORTADA -->
+<div class="pantalla activa" id="portada">
+  <div class="marco">
+    <div class="tarjeta">
+      <h1>Mi primer día en Empresa Ejemplo</h1>
+      <p class="sub">Ciberseguridad para Todos · Ejercicio individual</p>
+      <p>¡Bienvenido/a! Hoy es su primer día como empleado/a de <b>Empresa Ejemplo S.A.S.</b>, una organización ficticia. Su bandeja de entrada ya está llena de mensajes: correos, mensajes de texto y de chat. Algunos son legítimos y otros no. Usted decide.</p>
+
+      <div class="alcance">
+        <b>Alcance del ejercicio:</b> es una simulación 100 % local. Usted recibirá <b>15 mensajes ficticios</b> y, para cada uno, deberá decidir si <b>confía</b>, <b>verifica por otro canal</b> o <b>reporta</b>. No se le pedirá ninguna contraseña ni dato real. Su nombre solo se usa para mostrarlo en su resultado. No se guarda ni se envía a ningún sitio.
+      </div>
+
+      <h2>Reglas</h2>
+      <ol class="reglas">
+        <li>Dispone de <b>15 minutos</b> para atender los 15 mensajes. El tiempo empieza a correr al pulsar "Comenzar".</li>
+        <li>Cada decisión es <b>definitiva</b>: no se puede cambiar.</li>
+        <li>Puede <b>inspeccionar el destino real</b> de los enlaces antes de decidir.</li>
+        <li>Confiar en un fraude cuesta puntos y debilita el escudo de la empresa. Reportar todo sin criterio también resta.</li>
+        <li>Al final verá su <b>puntaje</b> y una <b>imagen con su nombre y resultado</b>.</li>
+        <li><b>Para acreditar su participación:</b> responda las 5 preguntas de reflexión en el <b>grupo de WhatsApp del curso</b>, adjuntando la imagen de su puntaje.</li>
+      </ol>
+
+      <label for="nombre">Escriba su nombre completo</label>
+      <input type="text" id="nombre" maxlength="40" placeholder="Ej.: Miller Rincón" autocomplete="off">
+      <div id="error"></div>
+      <button class="grande" id="btnComenzar">Comenzar</button>
+    </div>
+  </div>
+</div>
+
+<!-- JUEGO -->
+<div class="pantalla" id="juego">
+  <div class="barra">
+    <div>Participante: <b id="barraNombre"></b></div>
+    <div class="reloj" id="reloj">15:00</div>
+    <div>Escudo de la empresa<div class="escudo"><div id="nivel"></div></div></div>
+    <div>Puntos: <b id="puntos">0</b></div>
+    <div>Atendidos: <b id="atendidos">0</b>/15</div>
+  </div>
+  <div class="marco">
+    <div class="cuerpo">
+      <div class="lista" id="lista"></div>
+      <div class="visor" id="visor"></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pantalla" id="final">
+  <div class="marco">
+    <div class="tarjeta resultado-cab">
+      <h2 id="resTitulo"></h2>
+      <p class="sub">Participante: <b id="resNombre"></b></p>
+      <div class="punt" id="resPuntos"></div>
+      <p id="resDetalle"></p>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su imagen de puntaje</h2>
+      <canvas id="lienzo" width="1080" height="1350"></canvas>
+      <div style="text-align:center">
+        <button class="b5" id="btnDescargar">Descargar imagen de mi puntaje</button>
+        <p class="sub" style="font-size:13px">Si el botón no descarga la imagen en su celular, mantenga presionada la imagen y guárdela, o tome una captura de pantalla.</p>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su bitácora</h2>
+      <table id="tabla"></table>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Para pensar</h2>
+      <ol class="preguntas" id="preguntas"></ol>
+      <div class="wa" id="mensajeWa">
+        <b>Responde a estas preguntas en el grupo de WhatsApp adjuntando esta imagen de tu puntaje para acreditar tu participación en el ejercicio.</b>
+      </div>
+      <div style="text-align:center">
+        <button class="b4" id="btnCopiar">Copiar las preguntas</button>
+        <span id="copiado" class="sub" style="font-size:13px"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIGURACIÓN (puede editarse sin tocar el resto) ===== */
+var TIEMPO_SEGUNDOS = 900;
+var TITULO_CURSO = "Ciberseguridad para Todos";
+var PREGUNTAS = [
+  "¿Qué mensaje le generó más presión y qué elemento la causó (urgencia, autoridad, miedo o premio)?",
+  "¿Cuál mensaje parecía legítimo pero exigía verificar? ¿Qué canal alterno usaría para confirmarlo?",
+  "¿En qué decisión lo engañó el diseño o el tono del mensaje? ¿Qué señal pudo revisar para no caer?",
+  "¿Cambió su forma de decidir al ver correr el reloj? ¿Qué haría distinto con más tiempo?",
+  "¿Qué hábito concreto de verificación adoptará desde hoy en su correo, su celular y su WhatsApp?"
+];
+
+/* ===== MENSAJES (todos ficticios). pts = [Confiar, Verificar, Reportar] ===== */
+var correos = [
+ { tipo: "Correo", de: "Mesa de Ayuda <mesa-ayuda@empresaejemplo-soporte.example>", asunto: "URGENTE: su buzón está lleno, actualícelo en 2 horas",
+   cuerpo: "Estimado usuario: su buzón superó el límite. Si no actualiza en las próximas 2 horas perderá sus correos.",
+   enlace: "https://correo.empresaejemplo.example/buzon", real: "https://empresaejemplo-buzon-verifica.example/acceso",
+   pts: [-10, 6, 10],
+   lec: "Fraude. El dominio del remitente no es el oficial (empresaejemplo.example), el saludo es genérico, hay urgencia y el enlace lleva a otro dominio." },
+ { tipo: "Correo", de: "Equipo de TI <ti@empresaejemplo.example>", asunto: "Mantenimiento programado mañana de 6 a 8 p. m.",
+   cuerpo: "Mañana habrá mantenimiento de los servidores. No debe realizar ninguna acción. Detalles en la intranet (escriba usted la dirección).",
+   enlace: "", real: "", pts: [10, 5, -3],
+   lec: "Legítimo. Dominio oficial, no pide nada y no trae enlaces. Un mensaje sencillo no es sospechoso por ser sencillo." },
+ { tipo: "Correo", de: "Gerente General <gerencia.empresaejemplo@correo-gratis.example>", asunto: "Favor de su apoyo hoy (confidencial)",
+   cuerpo: "Estoy en una reunión y no puedo llamar. Necesito que compre 5 tarjetas de regalo hoy y me envíe los códigos. No lo comente con nadie.",
+   enlace: "", real: "", pts: [-10, 10, 8],
+   lec: "Fraude. Cuenta gratuita que aparenta ser del gerente, secreto, urgencia y pago atípico. Se verifica llamando al gerente por un número conocido." },
+ { tipo: "Correo", de: "Talento Humano <talentohumano@empresaejemplo.example>", asunto: "Formato de vacaciones 2027",
+   cuerpo: "Recuerde diligenciar el formato antes del 15 de diciembre en la intranet. Por este medio nunca se solicitan claves.",
+   enlace: "https://intranet.empresaejemplo.example/vacaciones", real: "https://intranet.empresaejemplo.example/vacaciones",
+   pts: [10, 6, -3],
+   lec: "Legítimo. Dominio oficial, enlace coherente con el texto y contexto esperado. Verificar también es válido, pero toma más tiempo." },
+ { tipo: "Correo", de: "Facturación <cobros@proveedores-varios.example>", asunto: "Factura vencida 0392",
+   cuerpo: "Adjuntamos su factura vencida. Revise el archivo para evitar recargos.",
+   enlace: "Adjunto: Factura_0392.zip", real: "Archivo comprimido no solicitado de un remitente desconocido",
+   pts: [-10, 6, 10],
+   lec: "Fraude. Remitente desconocido, adjunto comprimido inesperado y amenaza de recargos." },
+ { tipo: "Correo", de: "Papelería Ejemplo <ventas@papeleria-ejemplo.example>", asunto: "Cambio de cuenta bancaria para sus pagos",
+   cuerpo: "Somos su proveedor habitual. Desde este mes nuestra cuenta cambió. Por favor realice los pagos a la nueva cuenta que aparece en el adjunto.",
+   enlace: "", real: "", pts: [-10, 10, 6],
+   lec: "Delicado. Parece de un proveedor conocido, pero los cambios de cuenta se confirman llamando a un número que usted ya tenía. No se obedecen solo por escrito." },
+ { tipo: "Correo", de: "Encuestas Demo <premios@encuestas-demo.example>", asunto: "¡Ganó una tablet!",
+   cuerpo: "Complete esta encuesta y reclame su premio. Solo paga el envío.",
+   enlace: "https://encuestas-demo.example/premio", real: "https://tablets-gratis-reclama.example/pago",
+   pts: [-10, 5, 10],
+   lec: "Fraude. Premio de un concurso en el que usted no participó, pago anticipado y enlace distinto del que se ve." },
+ { tipo: "Correo", de: "Laura Gómez (Compras) <lgomez@empresaejemplo.example>", asunto: "Reunión de inducción en Teams, jueves 10:00",
+   cuerpo: "Hola, te envío la invitación para la inducción de nuevos ingresos. Nos vemos el jueves.",
+   enlace: "https://teams.empresaejemplo.example/induccion", real: "https://teams.empresaejemplo.example/induccion",
+   pts: [10, 6, -3],
+   lec: "Legítimo. Remitente y enlace del dominio oficial, y el contexto coincide con su primer día." },
+ { tipo: "Mensaje de texto (SMS)", de: "Banco Ejemplo (número desconocido)", asunto: "Su tarjeta fue bloqueada",
+   cuerpo: "Banco Ejemplo: se detectó un uso irregular y su tarjeta fue bloqueada. Desbloquéela hoy aquí:",
+   enlace: "https://corto.example/xK3", real: "http://banco-ejemplo-desbloqueo.example/tarjeta",
+   pts: [-10, 6, 10],
+   lec: "Fraude. Enlace acortado que oculta el destino, urgencia y miedo. Ante un aviso del banco, abra usted mismo la aplicación o llame al número impreso en su tarjeta." },
+ { tipo: "Correo", de: "Carlos Pérez <cperez@empresaejemplo.example>", asunto: "Ayuda rápida con el acceso",
+   cuerpo: "Estoy en el aeropuerto y no puedo entrar a la intranet. ¿Me envías por aquí tu usuario y clave un momento para revisar un archivo?",
+   enlace: "", real: "", pts: [-10, 10, 7],
+   lec: "Peligroso aunque el dominio sea el oficial. Nadie legítimo pide claves, y la cuenta de un compañero puede estar comprometida. Verifique por otro canal y avise a TI." },
+ { tipo: "Correo", de: "Gestor Documental <notificaciones@empresaejemplo-docs.example>", asunto: "Laura le compartió el documento Acta_Reunion",
+   cuerpo: "Haga clic para ver el documento compartido. Debe iniciar sesión para abrirlo.",
+   enlace: "Ver documento", real: "http://empresaejemplo-docs.example/ingreso?usuario=",
+   pts: [-10, 6, 10],
+   lec: "Fraude. El dominio parece el oficial pero es distinto (empresaejemplo-docs.example), el enlace no usa https y pide iniciar sesión." },
+ { tipo: "Correo", de: "Seguridad de la Información <seguridad@empresaejemplo.example>", asunto: "Capacitación anual de ciberseguridad el viernes",
+   cuerpo: "Recordatorio: el viernes a las 9:00 es la capacitación anual. Inscríbase desde la intranet. No es necesario responder este mensaje con datos personales.",
+   enlace: "", real: "", pts: [10, 6, -3],
+   lec: "Legítimo. Dominio oficial, contexto esperado, no pide datos ni trae enlaces." },
+ { tipo: "Mensaje de WhatsApp", de: "Número desconocido (+00 000 0000)", asunto: "Bono para empleados nuevos",
+   cuerpo: "Hola, soy de Recursos Humanos. Te asignaron un bono de bienvenida. Envía una foto de tu documento y el número de tu cuenta para consignarte hoy.",
+   enlace: "", real: "", pts: [-10, 6, 10],
+   lec: "Fraude. Número desconocido, solicitud de documento y datos bancarios, y falsa urgencia. Talento Humano real usa canales oficiales." },
+ { tipo: "Mensaje de WhatsApp", de: "Número nuevo (dice ser su familiar)", asunto: "Hola, cambié de número",
+   cuerpo: "Hola, soy yo. Cambié de número porque se me dañó el celular. ¿Me haces una transferencia urgente? Luego te explico.",
+   enlace: "", real: "", pts: [-10, 10, 8],
+   lec: "Probable fraude. Se confirma llamando al número que usted ya conocía, o con una pregunta que solo esa persona sepa responder." },
+ { tipo: "Correo", de: "Nómina <nomina@empresaejemplo-nomina.example>", asunto: "Actualice sus datos de nómina (escanee el QR)",
+   cuerpo: "Para recibir su pago, escanee el código QR de la imagen adjunta y actualice sus datos bancarios antes de hoy.",
+   enlace: "[Imagen: código QR]", real: "El QR lleva a: http://nomina-ejemplo-actualiza.example/datos",
+   pts: [-10, 6, 10],
+   lec: "Fraude. Un código QR oculta el destino igual que un enlace acortado. Dominio no oficial, urgencia y solicitud de datos bancarios." }
+];
+
+/* ===== ESTADO ===== */
+var nombre = "", actual = -1, puntos = 0, escudo = 100, segundos = TIEMPO_SEGUNDOS, reloj = null;
+var orden = [], decisiones = [], ganados = [];
+var nombres = ["Confiar y continuar", "Verificar por otro canal", "Reportar como sospechoso"];
+var MAX = 0;
+for (var q = 0; q < correos.length; q++) { MAX = MAX + Math.max(correos[q].pts[0], correos[q].pts[1], correos[q].pts[2]); }
+
+function $(id) { return document.getElementById(id); }
+function mostrarPantalla(id) {
+  var p = document.querySelectorAll(".pantalla");
+  for (var i = 0; i < p.length; i++) { p[i].className = "pantalla"; }
+  $(id).className = "pantalla activa";
+  window.scrollTo(0, 0);
+}
+function mezclar(n) {
+  var a = [];
+  for (var i = 0; i < n; i++) { a.push(i); }
+  for (var j = n - 1; j > 0; j--) {
+    var k = Math.floor(Math.random() * (j + 1));
+    var t = a[j]; a[j] = a[k]; a[k] = t;
+  }
+  return a;
+}
+
+/* ===== PORTADA ===== */
+$("btnComenzar").onclick = comenzar;
+$("nombre").onkeydown = function (e) { if (e.key === "Enter") { comenzar(); } };
+
+function comenzar() {
+  var n = $("nombre").value.replace(/\s+/g, " ").trim();
+  if (n.length < 3) { $("error").textContent = "Por favor escriba su nombre completo para continuar."; return; }
+  nombre = n;
+  orden = mezclar(correos.length);
+  decisiones = []; ganados = []; puntos = 0; escudo = 100; segundos = TIEMPO_SEGUNDOS; actual = -1;
+  $("barraNombre").textContent = nombre;
+  $("puntos").textContent = "0";
+  $("atendidos").textContent = "0";
+  $("nivel").style.width = "100%";
+  $("reloj").textContent = formato(segundos);
+  mostrarPantalla("juego");
+  pintarLista();
+  portadaVisor();
+  reloj = setInterval(function () {
+    segundos = segundos - 1;
+    $("reloj").textContent = formato(Math.max(segundos, 0));
+    if (segundos <= 0) { terminar(true); }
+  }, 1000);
+}
+
+function portadaVisor() {
+  var v = $("visor");
+  v.innerHTML = "";
+  var h = document.createElement("h3"); h.textContent = "Hola, " + nombre;
+  var p = document.createElement("p");
+  p.textContent = "Seleccione un mensaje de la lista y decida qué hacer. Recuerde: inspeccione los enlaces, revise el remitente y no se deje presionar por el reloj.";
+  v.appendChild(h); v.appendChild(p);
+}
+
+/* ===== JUEGO ===== */
+function pintarLista() {
+  var cont = $("lista");
+  cont.innerHTML = "";
+  for (var pos = 0; pos < orden.length; pos++) {
+    var d = document.createElement("div");
+    var idx = orden[pos];
+    d.className = "item" + (decisiones[idx] !== undefined ? " hecho" : "") + (idx === actual ? " activo" : "");
+    d.textContent = (pos + 1) + ". " + (decisiones[idx] !== undefined ? "✔ " : "") + correos[idx].asunto;
+    d.setAttribute("data-i", idx);
+    d.onclick = function () { abrir(parseInt(this.getAttribute("data-i"), 10)); };
+    cont.appendChild(d);
+  }
+}
+
+function abrir(i) {
+  actual = i;
+  var c = correos[i];
+  var v = $("visor");
+  v.innerHTML = "";
+  var t = document.createElement("span"); t.className = "tipo"; t.textContent = c.tipo; v.appendChild(t);
+  var cab = document.createElement("div"); cab.className = "cabecera";
+  cab.textContent = "De: " + c.de + "  |  Asunto: " + c.asunto;
+  v.appendChild(cab);
+  var p = document.createElement("p"); p.textContent = c.cuerpo; v.appendChild(p);
+  if (c.enlace !== "") {
+    var e = document.createElement("p");
+    var a = document.createElement("span"); a.className = "enlace"; a.textContent = c.enlace;
+    e.appendChild(a); v.appendChild(e);
+    var r = document.createElement("div"); r.className = "real"; r.id = "real";
+    r.textContent = "Destino real: " + c.real; v.appendChild(r);
+    var bi = document.createElement("button"); bi.className = "b4"; bi.textContent = "Inspeccionar el destino real";
+    bi.onclick = function () { $("real").style.display = "block"; };
+    v.appendChild(bi);
+    v.appendChild(document.createElement("br"));
+  }
+  if (decisiones[i] === undefined) {
+    var clases = ["b1", "b2", "b3"];
+    for (var k = 0; k < 3; k++) {
+      var b = document.createElement("button"); b.className = clases[k]; b.textContent = nombres[k];
+      b.id = "dec" + k;
+      b.setAttribute("data-k", k);
+      b.onclick = function () { decidir(parseInt(this.getAttribute("data-k"), 10)); };
+      v.appendChild(b);
+    }
+  } else {
+    var info = document.createElement("div");
+    info.className = "retro med";
+    info.textContent = "Ya decidió: " + nombres[decisiones[i]] + ". " + c.lec;
+    v.appendChild(info);
+  }
+  var rt = document.createElement("div"); rt.id = "retro"; v.appendChild(rt);
+  pintarLista();
+}
+
+function decidir(k) {
+  var c = correos[actual];
+  var g = c.pts[k];
+  decisiones[actual] = k;
+  ganados[actual] = g;
+  puntos = puntos + g;
+  if (k === 0 && c.pts[0] < 0) { escudo = escudo - 12; }
+  if (k === 2 && c.pts[2] < 0) { escudo = escudo - 4; }
+  if (escudo < 0) { escudo = 0; }
+  $("puntos").textContent = puntos;
+  $("nivel").style.width = escudo + "%";
+  $("atendidos").textContent = contarHechos();
+  for (var j = 0; j < 3; j++) { var bb = $("dec" + j); if (bb) { bb.style.display = "none"; } }
+  var rt = $("retro");
+  rt.className = "retro " + (g >= 10 ? "ok" : (g > 0 ? "med" : "mal"));
+  rt.textContent = "Su decisión: " + nombres[k] + " (" + (g > 0 ? "+" : "") + g + " puntos). " + c.lec;
+  if (contarHechos() === correos.length) {
+    var bf = document.createElement("button"); bf.className = "b5"; bf.textContent = "Ver mi resultado";
+    bf.onclick = function () { terminar(false); };
+    $("visor").appendChild(bf);
+  } else {
+    var sig = siguientePendiente();
+    var bs = document.createElement("button"); bs.className = "b1"; bs.textContent = "Siguiente mensaje sin atender";
+    bs.onclick = function () { abrir(sig); };
+    $("visor").appendChild(bs);
+  }
+  pintarLista();
+}
+
+function contarHechos() {
+  var n = 0;
+  for (var i = 0; i < correos.length; i++) { if (decisiones[i] !== undefined) { n++; } }
+  return n;
+}
+function siguientePendiente() {
+  for (var p = 0; p < orden.length; p++) { if (decisiones[orden[p]] === undefined) { return orden[p]; } }
+  return 0;
+}
+function formato(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r; }
+
+/* ===== RESULTADO ===== */
+function titulo(pct) {
+  if (pct >= 80) { return "Escudo humano"; }
+  if (pct >= 50) { return "Vigilante atento"; }
+  return "Aprendiz en formación";
+}
+
+function terminar(porTiempo) {
+  if (reloj !== null) { clearInterval(reloj); reloj = null; }
+  var usado = TIEMPO_SEGUNDOS - Math.max(segundos, 0);
+  var pct = Math.max(0, Math.round((puntos / MAX) * 100));
+  var tit = titulo(pct);
+  $("resTitulo").textContent = "Resultado: " + tit;
+  $("resNombre").textContent = nombre;
+  $("resPuntos").textContent = puntos + " / " + MAX;
+  $("resDetalle").textContent = "Aprovechamiento: " + pct + " %  ·  Escudo de la empresa: " + escudo + " %  ·  Mensajes atendidos: " + contarHechos() + " de " + correos.length + "  ·  Tiempo usado: " + formato(usado) +
+    (porTiempo ? "  ·  Se acabó el tiempo: los mensajes sin atender no suman puntos." : "");
+
+  var tabla = $("tabla");
+  tabla.innerHTML = "";
+  var fila = document.createElement("tr");
+  var cabs = ["#", "Mensaje", "Su decisión", "Puntos", "Lo que tocaba"];
+  for (var h = 0; h < cabs.length; h++) { var th = document.createElement("th"); th.textContent = cabs[h]; fila.appendChild(th); }
+  tabla.appendChild(fila);
+  for (var pos = 0; pos < orden.length; pos++) {
+    var i = orden[pos];
+    var mejor = 0, mp = correos[i].pts[0];
+    for (var k = 1; k < 3; k++) { if (correos[i].pts[k] > mp) { mp = correos[i].pts[k]; mejor = k; } }
+    var tr = document.createElement("tr");
+    var vals = [String(pos + 1), correos[i].asunto, decisiones[i] === undefined ? "Sin atender" : nombres[decisiones[i]], decisiones[i] === undefined ? "0" : String(ganados[i]), nombres[mejor]];
+    for (var c = 0; c < vals.length; c++) { var td = document.createElement("td"); td.textContent = vals[c]; tr.appendChild(td); }
+    tabla.appendChild(tr);
+  }
+
+  var ol = $("preguntas");
+  ol.innerHTML = "";
+  for (var q = 0; q < PREGUNTAS.length; q++) { var li = document.createElement("li"); li.textContent = PREGUNTAS[q]; ol.appendChild(li); }
+
+  dibujarImagen(tit, pct);
+  mostrarPantalla("final");
+}
+
+function dibujarImagen(tit, pct) {
+  var cv = $("lienzo"), x = cv.getContext("2d");
+  var W = 1080, H = 1350;
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0b1424"); g.addColorStop(1, "#16335a");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#fff3cd"; x.fillRect(0, 0, W, 70);
+  x.fillStyle = "#664d03"; x.font = "bold 26px Arial"; x.textAlign = "center";
+  x.fillText("SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD", W / 2, 45);
+
+  x.fillStyle = "#9fb3cc"; x.font = "30px Arial";
+  x.fillText(TITULO_CURSO, W / 2, 140);
+  x.fillStyle = "#ffffff"; x.font = "bold 50px Arial";
+  x.fillText("Mi primer día en Empresa Ejemplo", W / 2, 205);
+
+  x.fillStyle = "#9fb3cc"; x.font = "28px Arial";
+  x.fillText("Participante", W / 2, 320);
+  var tam = 64;
+  x.font = "bold " + tam + "px Arial";
+  while (x.measureText(nombre).width > 940 && tam > 24) { tam = tam - 2; x.font = "bold " + tam + "px Arial"; }
+  x.fillStyle = "#ffffff"; x.fillText(nombre, W / 2, 400);
+
+  x.fillStyle = "#ffd166"; x.font = "bold 190px Arial";
+  x.fillText(String(puntos), W / 2, 640);
+  x.fillStyle = "#9fb3cc"; x.font = "bold 44px Arial";
+  x.fillText("de " + MAX + " puntos  ·  " + pct + " %", W / 2, 710);
+
+  x.fillStyle = "#2ecc71"; x.font = "bold 66px Arial";
+  x.fillText(tit, W / 2, 830);
+
+  x.fillStyle = "#9fb3cc"; x.font = "28px Arial";
+  x.fillText("Escudo de la empresa", W / 2, 930);
+  x.fillStyle = "#33475f"; x.fillRect(190, 955, 700, 36);
+  x.fillStyle = escudo > 50 ? "#2ecc71" : (escudo > 20 ? "#ffd166" : "#ef6f6c");
+  x.fillRect(190, 955, 700 * (escudo / 100), 36);
+  x.fillStyle = "#ffffff"; x.font = "bold 28px Arial"; x.fillText(escudo + " %", W / 2, 1040);
+
+  x.fillStyle = "#9fb3cc"; x.font = "28px Arial";
+  x.fillText("Mensajes atendidos: " + contarHechos() + " de " + correos.length, W / 2, 1110);
+  x.fillText(new Date().toLocaleString("es-CO"), W / 2, 1160);
+
+  x.fillStyle = "#25d366"; x.font = "bold 30px Arial";
+  x.fillText("Adjunta esta imagen en el grupo de WhatsApp", W / 2, 1255);
+  x.fillStyle = "#9fb3cc"; x.font = "24px Arial";
+  x.fillText("Todos los datos y organizaciones de este ejercicio son ficticios", W / 2, 1305);
+}
+
+$("btnDescargar").onclick = function () {
+  var cv = $("lienzo");
+  var limpio = nombre.replace(/[^A-Za-z0-9ÁÉÍÓÚÑáéíóúñ]+/g, "_");
+  cv.toBlob(function (blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "Puntaje_" + limpio + ".png";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }, "image/png");
+};
+
+$("btnCopiar").onclick = function () {
+  var txt = "Participante: " + nombre + " - Puntaje: " + puntos + "/" + MAX + "\n\nPara pensar:\n";
+  for (var i = 0; i < PREGUNTAS.length; i++) { txt = txt + (i + 1) + ". " + PREGUNTAS[i] + "\n"; }
+  function listo() { $("copiado").textContent = " Copiado. Péguelo en WhatsApp y responda."; }
+  function respaldo() {
+    var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); listo(); } catch (e) { $("copiado").textContent = " No se pudo copiar; seleccione y copie el texto manualmente."; }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(listo, respaldo); } else { respaldo(); }
+};
+</script>
+</body>
+</html>
