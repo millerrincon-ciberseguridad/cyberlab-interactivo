@@ -1,0 +1,26 @@
+EL PERFIL QUE LO CUENTA TODO - Simulador educativo de ciberseguridad (Ejercicio 2)
+
+Contenido: index.html (archivo unico, sin dependencias, sin servidores, sin guardar datos).
+Personaje, empresa, telefonos, codigos y direcciones: todos ficticios.
+
+FUNCIONAMIENTO
+- Una sola fase: auditoria de 16 publicaciones de Pepita Perez (34 pistas reales y 25 fragmentos inofensivos).
+- Puntaje: +5 por pista real marcada, -4 por falsa alarma, 0 por pista no marcada. Maximo: 170.
+- Al final: resultado, imagen descargable con el nombre y 5 preguntas "Para pensar" para WhatsApp.
+
+INSTALACION EN GITHUB
+1. Copie esta carpeta completa (perfil-de-pepita) dentro de su carpeta "Juegos" del repositorio.
+   Si ya habia subido una version anterior, reemplace el index.html.
+2. Suba los cambios (commit y push).
+3. Con GitHub Pages activo, la direccion queda asi:
+   https://USUARIO.github.io/REPOSITORIO/Juegos/perfil-de-pepita/
+   (Respete mayusculas y minusculas: GitHub Pages las distingue.)
+
+ENLACE EN GOOGLE SITES
+- Inserte un boton o texto con enlace y pegue la direccion anterior (recomendado: abre en pestana nueva).
+
+CONFIGURACION RAPIDA (inicio del bloque <script> de index.html)
+- TIEMPO_SEGUNDOS: duracion de la auditoria (900 = 15 minutos).
+- TITULO_CURSO y NOMBRE_EJERCICIO: textos de la imagen del puntaje.
+- PTS_ACIERTO y PTS_FALSA: puntos por pista hallada y por falsa alarma (el maximo se recalcula solo).
+- PREGUNTAS: las 5 preguntas de "Para pensar".

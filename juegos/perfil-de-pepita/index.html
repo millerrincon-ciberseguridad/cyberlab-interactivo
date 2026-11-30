@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El perfil que lo cuenta todo - Ciberseguridad para Todos</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; background: #f3f6fb; color: #1d2b3a; margin: 0; }
+.aviso { background: #fff3cd; color: #664d03; text-align: center; padding: 8px; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ecd98a; }
+.pantalla { display: none; }
+.pantalla.activa { display: block; }
+.marco { max-width: 860px; margin: 0 auto; padding: 14px; }
+.tarjeta { background: #ffffff; border: 1px solid #dbe3ee; border-radius: 14px; padding: 24px; margin-top: 14px; box-shadow: 0 2px 8px rgba(30,60,100,.08); }
+h1 { margin: 0 0 6px 0; font-size: 28px; color: #0e3c6e; }
+h2 { margin-top: 0; color: #0e3c6e; }
+.sub { color: #5b6b7f; margin-top: 0; }
+.reglas li { margin-bottom: 8px; line-height: 1.4; }
+.alcance { background: #e8f7ee; border-left: 5px solid #2e9e5b; padding: 12px 14px; border-radius: 6px; margin: 14px 0; font-size: 14px; line-height: 1.5; color: #124a2a; }
+.wa { background: #e9f9ef; border: 2px dashed #25a85a; padding: 14px; border-radius: 8px; margin: 14px 0; font-size: 15px; line-height: 1.5; color: #0d3d22; }
+.puntos-guia { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px 0; }
+.puntos-guia span { font-size: 13px; font-weight: bold; padding: 6px 10px; border-radius: 8px; }
+.pg-ok { background: #d4f4dd; color: #12532b; }
+.pg-no { background: #e8edf4; color: #3d4c5f; }
+.pg-mal { background: #fbdcdc; color: #7a1212; }
+label { font-weight: bold; display: block; margin-top: 18px; }
+input[type=text] { width: 100%; padding: 12px; margin-top: 6px; border-radius: 8px; border: 1px solid #b8c4d4; background: #fff; color: #1d2b3a; font-size: 17px; }
+input[type=text]:focus { outline: 2px solid #1769c2; border-color: #1769c2; }
+button { padding: 11px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin: 6px 6px 0 0; }
+.grande { background: #1769c2; color: #fff; font-size: 17px; padding: 14px 26px; margin-top: 18px; }
+.b1 { background: #1769c2; color: #fff; }
+.b4 { background: #e3e9f2; color: #1d2b3a; }
+.b5 { background: #1faa59; color: #fff; }
+#error { color: #b42318; margin-top: 8px; min-height: 18px; font-size: 14px; }
+.barra { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #ffffff; flex-wrap: wrap; gap: 8px; font-size: 14px; border-bottom: 2px solid #c9d6e6; box-shadow: 0 2px 6px rgba(30,60,100,.08); }
+.reloj { font-size: 24px; font-weight: bold; color: #b45f06; }
+.mision { background: #e8f1fd; border-left: 5px solid #1769c2; border-radius: 8px; padding: 14px; font-size: 14px; line-height: 1.5; margin-top: 14px; }
+.perfil { background: #fff; border: 1px solid #dbe3ee; border-radius: 14px; padding: 16px; margin-top: 14px; box-shadow: 0 2px 8px rgba(30,60,100,.08); }
+.perfil-cab { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #e2e6ec; padding-bottom: 10px; margin-bottom: 10px; }
+.avatar { width: 46px; height: 46px; border-radius: 50%; background: #e8f1fb; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.autor { font-weight: bold; }
+.hora { font-size: 12px; color: #667; }
+.post-texto { font-size: 16px; line-height: 1.9; }
+.foto { margin-top: 10px; background: #eef2f7; border: 1px dashed #99a6b8; border-radius: 10px; padding: 12px; font-size: 15px; line-height: 1.9; }
+.foto b { font-size: 12px; color: #556; display: block; margin-bottom: 4px; }
+.pista { cursor: pointer; border-bottom: 2px dotted #7f93a8; border-radius: 3px; padding: 1px 2px; }
+.pista:hover { background: #e1ecfb; }
+.pista.marcada { background: #ffe066; border-bottom: 2px solid #b8860b; }
+.pista.acierto { background: #b7f0c8; border-bottom: 2px solid #1e7a46; }
+.pista.perdida { background: #ffd9a8; border-bottom: 2px solid #c26a00; }
+.pista.falsa { background: #f9c0c0; border-bottom: 2px solid #a8281f; }
+.pista.fijo { cursor: default; }
+.expl { margin-top: 10px; font-size: 13px; line-height: 1.5; }
+.expl div { padding: 6px 8px; border-radius: 6px; margin-bottom: 4px; }
+.e-ok { background: #d4f4dd; color: #12532b; }
+.e-perd { background: #ffe9cc; color: #6b3d00; }
+.e-falsa { background: #fbdcdc; color: #7a1212; }
+.leyenda span { display: inline-block; margin: 6px 8px 0 0; font-size: 12px; padding: 3px 8px; border-radius: 10px; color: #222; }
+.resultado-cab { text-align: center; }
+.punt { font-size: 56px; font-weight: bold; color: #1769c2; margin: 4px 0; }
+canvas { max-width: 100%; width: 320px; border: 1px solid #dbe3ee; border-radius: 10px; display: block; margin: 10px auto; }
+.preguntas li { margin-bottom: 10px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="aviso">SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD – PERSONAJES Y DATOS FICTICIOS – NO SE GUARDA NI SE ENVÍA NINGÚN DATO</div>
+
+<!-- PORTADA -->
+<div class="pantalla activa" id="portada">
+  <div class="marco">
+    <div class="tarjeta">
+      <h1>El perfil que lo cuenta todo</h1>
+      <p class="sub">Ciberseguridad para Todos · Ejercicio individual</p>
+      <p>Usted es <b>consultor/a de seguridad digital</b>. <b>Pepita Pérez</b>, una persona ficticia, acaba de empezar un nuevo trabajo y publica casi todo en su perfil. Le pidió que revise sus publicaciones <b>antes de que alguien con malas intenciones lo haga</b>. Su misión: descubrir qué datos la exponen en cada una de sus <b>16 publicaciones</b>.</p>
+
+      <div class="alcance">
+        <b>Alcance del ejercicio:</b> es una simulación 100 % local. Usted revisará un perfil <b>completamente inventado</b> y no tendrá que escribir datos reales ni contraseñas. Su nombre solo se usa para mostrarlo en su resultado. No se guarda ni se envía a ningún sitio.
+      </div>
+
+      <h2>Reglas</h2>
+      <ol class="reglas">
+        <li>Dispone de <b>15 minutos</b> para revisar las 16 publicaciones. El tiempo empieza al pulsar “Comenzar la auditoría”.</li>
+        <li><b>Toque los fragmentos subrayados</b> que, a su juicio, expongan información sensible de Pepita. Vuelva a tocar para desmarcar. Puede cambiar de opinión hasta que entregue.</li>
+        <li><b>Así se califica:</b>
+          <div class="puntos-guia">
+            <span class="pg-ok">Pista real que marca: +5 puntos</span>
+            <span class="pg-mal">Fragmento inofensivo que marca: −4 puntos</span>
+            <span class="pg-no">Pista real que no marca: 0 puntos (se la mostraremos)</span>
+          </div>
+        </li>
+        <li>Al entregar, o cuando se acabe el tiempo, verá qué halló, qué se le pasó y <b>por qué</b> cada dato era riesgoso o no.</li>
+        <li>Al final verá su <b>puntaje</b> y una <b>imagen con su nombre y resultado</b>.</li>
+        <li><b>Para acreditar su participación:</b> responda las 5 preguntas de reflexión en el <b>grupo de WhatsApp del curso</b>, adjuntando la imagen de su puntaje.</li>
+      </ol>
+
+      <label for="nombre">Escriba su nombre completo</label>
+      <input type="text" id="nombre" maxlength="40" placeholder="Ej.: María Pérez" autocomplete="off">
+      <div id="error"></div>
+      <button class="grande" id="btnComenzar">Comenzar la auditoría</button>
+    </div>
+  </div>
+</div>
+
+<!-- AUDITORÍA -->
+<div class="pantalla" id="auditoria">
+  <div class="barra">
+    <div>Participante: <b id="barraNombre"></b></div>
+    <div class="reloj" id="reloj">15:00</div>
+    <div>Fragmentos marcados: <b id="marcados">0</b></div>
+  </div>
+  <div class="marco">
+    <div class="mision" id="mision">
+      <b>Misión:</b> toque los fragmentos subrayados que, a su juicio, expongan información sensible de Pepita. Piense en lo que podría usarse para suplantarla, entrar a sus cuentas, adivinar sus claves o preguntas de seguridad, hacer fraudes con sus datos, o saber dónde está ella, su familia o su vivienda. No marque lo que sea normal compartir. <b>Calificación:</b> +5 por pista real, −4 por falsa alarma, 0 por lo que no marque.
+      <div class="leyenda" id="leyenda" style="display:none">
+        <span style="background:#b7f0c8">Pista real que usted halló (+5)</span>
+        <span style="background:#ffd9a8">Pista real que se le pasó (0 puntos)</span>
+        <span style="background:#f9c0c0">Falsa alarma (−4)</span>
+      </div>
+    </div>
+    <div class="tarjeta" id="resumenAud" style="display:none">
+      <h2>Resultado de la auditoría</h2>
+      <p id="resumenTxt"></p>
+      <button class="b5 grande" id="btnVerArriba">Ver mi resultado y mi imagen de puntaje</button>
+    </div>
+    <div id="feed"></div>
+    <div class="tarjeta" id="cierreAud">
+      <button class="b5 grande" id="btnEntregar">Entregar mi auditoría</button>
+      <button class="b5 grande" id="btnVerAbajo" style="display:none">Ver mi resultado y mi imagen de puntaje</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pantalla" id="final">
+  <div class="marco">
+    <div class="tarjeta resultado-cab">
+      <h2 id="resTitulo"></h2>
+      <p class="sub">Participante: <b id="resNombre"></b></p>
+      <div class="punt" id="resPuntos"></div>
+      <p id="resDetalle"></p>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su imagen de puntaje</h2>
+      <canvas id="lienzo" width="1080" height="1350"></canvas>
+      <div style="text-align:center">
+        <button class="b5" id="btnDescargar">Descargar imagen de mi puntaje</button>
+        <p class="sub" style="font-size:13px">Si el botón no descarga la imagen en su celular, mantenga presionada la imagen y guárdela, o tome una captura de pantalla.</p>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Para pensar</h2>
+      <ol class="preguntas" id="preguntas"></ol>
+      <div class="wa">
+        <b>Responde a estas preguntas en el grupo de WhatsApp adjuntando esta imagen de tu puntaje para acreditar tu participación en el ejercicio.</b>
+      </div>
+      <div style="text-align:center">
+        <button class="b4" id="btnCopiar">Copiar las preguntas</button>
+        <span id="copiado" class="sub" style="font-size:13px"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIGURACIÓN (puede editarse sin tocar el resto) ===== */
+var TIEMPO_SEGUNDOS = 900;
+var TITULO_CURSO = "Ciberseguridad para Todos";
+var NOMBRE_EJERCICIO = "El perfil que lo cuenta todo";
+var PTS_ACIERTO = 5;
+var PTS_FALSA = -4;
+var PREGUNTAS = [
+  "¿Cuál de las publicaciones de Pepita lo sorprendió más por lo que revelaba? ¿Qué daño podría causar ese dato en manos equivocadas?",
+  "Si se le pasó alguna pista en la auditoría, ¿cuál fue y por qué cree que no la notó a primera vista?",
+  "De los datos que Pepita publicó (fecha de nacimiento, mascota, colegio, apellido de la madre, códigos…), ¿cuáles usa usted como respuesta de seguridad o como parte de sus contraseñas?",
+  "¿Qué publicaciones de su propio perfil revisará o borrará esta semana después de este ejercicio?",
+  "¿Qué consejo le daría a Pepita, o a un familiar o compañero que publica tanto como ella, para compartir con más cuidado?"
+];
+
+/* ===== PERFIL FICTICIO. R = fragmento riesgoso, N = fragmento inofensivo ===== */
+function R(x, e) { return { x: x, r: true, e: e }; }
+function N(x, e) { return { x: x, r: false, e: e }; }
+
+var posts = [
+ { avatar: "☕", hora: "Hace 10 min",
+   texto: ["Check-in: ", R("estoy ahora mismo en el Café Ejemplo, Calle 00 # 00-00", "Publicar la ubicación exacta en tiempo real revela dónde está en este momento."), ". ", R("Vivo a dos cuadras", "Combinado con la ubicación, revela dónde queda su vivienda."), " y vengo ", R("todos los días a las 7:00 a. m.", "Una rutina fija permite anticipar dónde estará y a qué hora."), " por ", N("el mejor capuchino de la ciudad", "Una opinión sobre un producto: no contiene datos sensibles.")],
+   foto: null },
+ { avatar: "😰", hora: "Hace 1 h",
+   texto: ["Qué susto: me llegó un mensaje de mi “banco” diciendo que mi cuenta se bloquearía hoy. ", N("Me puse nerviosa y respondí rápido", "Sentir nervios ante un mensaje urgente es normal; precisamente por eso los engaños usan la urgencia."), ": ", R("les envié mi cédula y los últimos dígitos de mi cuenta", "Entregar datos personales y financieros por un canal no verificado es justo lo que busca un engaño. Un banco real no los pide por mensaje."), " y también ", R("el código que me llegó por mensaje de texto", "Ese código de un solo uso confirma ingresos y pagos. Entregarlo equivale a darle la llave de la cuenta a quien lo pidió."), ". Ahora no sé si hice bien."],
+   foto: null },
+ { avatar: "🖥️", hora: "Hace 3 h",
+   texto: ["Primera reunión virtual con un cliente grande. ", N("¡Salió muy bien y el equipo quedó contento!", "Un comentario de ánimo sobre el trabajo no revela datos sensibles."), " Les comparto la captura de pantalla."],
+   foto: ["Se alcanza a ver ", R("el nombre del cliente y las condiciones del contrato abiertas en pantalla", "Es información confidencial de la empresa y de su cliente; no debe aparecer en publicaciones públicas."), ", ", R("el enlace de la reunión con su código de acceso", "Un enlace con código sirve para entrar a la reunión: quien lo vea podría colarse en ella."), " y ", N("el fondo decorativo de la videollamada", "Un fondo decorativo no es un dato sensible.")] },
+ { avatar: "✈️", hora: "Hace 5 h",
+   texto: ["¡Ya tengo plan para fin de año! ", N("Estoy feliz de poder descansar un poco", "Una emoción o comentario general no revela datos sensibles."), ". Viajo ", R("del 15 al 28 de diciembre", "Anunciar las fechas de ausencia indica cuándo la vivienda estará vacía."), " y ", R("la casa se queda sola", "Decir públicamente que nadie estará en casa puede invitar a delitos contra la vivienda."), ". 😎"],
+   foto: ["Sostiene su pase de abordar: ", R("código de reserva K7X9QP", "El código de reserva permite consultar o modificar el viaje y ver datos personales del pasajero."), " y a su lado ", N("una maleta azul", "Un objeto cotidiano sin información sensible.")] },
+ { avatar: "📱", hora: "Hace 8 h",
+   texto: ["Qué raro, me llegó este mensaje justo cuando estaba entrando a mi banca en línea. ", N("¿Alguien más recibió algo así?", "Preguntar si otros recibieron lo mismo es normal; el riesgo está en lo que se muestra en la captura.")],
+   foto: ["En la captura se ve ", R("el código de verificación 482913 sin tapar", "Un código de un solo uso sirve para confirmar un ingreso o un pago. Nunca debe mostrarse ni compartirse con nadie, ni siquiera con un supuesto “soporte”."), " y ", R("su número de celular completo", "El número de celular completo facilita llamadas y mensajes de engaño dirigidos."), " junto a ", N("el nombre del Banco Ejemplo", "El nombre de una entidad, por sí solo, no expone datos sensibles.")] },
+ { avatar: "🐶", hora: "Ayer",
+   texto: ["Les presento a Max, mi ", N("perro de 3 años", "Que tenga una mascota es normal y, por sí solo, inofensivo. El riesgo aparece cuando su nombre se usa como clave (ver la frase siguiente)."), " 🐶. Una amiga me preguntó cómo recuerdo mis claves y le respondí en público: ", R("“Facilísimo: mi clave del correo es Max2023”", "Revelar una clave, o su patrón, permite entrar a la cuenta. Además, nombre de mascota más año es muy fácil de adivinar. Las claves nunca se comparten.")],
+   foto: null },
+ { avatar: "🚗", hora: "Ayer",
+   texto: ["¡Estrené carro! ", N("Es rojo y me encanta", "El color o el modelo de un vehículo no es un dato sensible por sí solo."), ". Lo dejo siempre parqueado ", R("frente a mi casa, en la Carrera 00 # 00-00", "Dar la dirección exacta de su vivienda y dónde queda el vehículo facilita ubicarla y vigilar sus rutinas.")],
+   foto: ["En la foto se ve ", R("la placa completa ABC 123", "La placa identifica el vehículo y a su propietaria en registros oficiales; puede usarse para trámites o engaños."), " y ", N("el brillo del carro recién lavado", "Un detalle estético, no sensible.")] },
+ { avatar: "🎂", hora: "Hace 2 días",
+   texto: ["¡Hoy cumplo años! Para los que preguntan: nací el ", R("28 de noviembre de 1997", "La fecha completa de nacimiento es un dato de identidad usado en verificaciones y preguntas de seguridad."), " en ", R("Bogotá", "La ciudad de nacimiento es otra respuesta típica de las preguntas de seguridad."), ". Mi mamá, ", R("María Gómez de soltera", "El apellido de soltera de la madre es una pregunta de seguridad clásica."), ", me felicitó primero. ", N("La torta de chocolate quedó deliciosa", "Un comentario cotidiano sin datos sensibles.")],
+   foto: null },
+ { avatar: "💻", hora: "Hace 3 días",
+   texto: ["Mi nuevo escritorio en casa. ", N("¡Ya tengo hasta planta!", "Un comentario cotidiano sin datos sensibles.")],
+   foto: ["Se ven ", R("una nota adhesiva pegada al monitor con la clave del WiFi y la de la VPN", "Las claves a la vista quedan expuestas a cualquier foto, videollamada o visitante. Deben guardarse en un gestor de contraseñas."), ", ", R("una pantalla abierta con una hoja de nómina con nombres y salarios", "Es información confidencial de la empresa que nunca debe aparecer en fotos ni videollamadas."), " y ", N("una taza de café y una lámpara", "Objetos cotidianos sin información sensible.")] },
+ { avatar: "💳", hora: "Hace 3 días",
+   texto: ["¡Me llegó mi primera tarjeta de crédito! ", N("Qué emoción, por fin empiezo a construir mi historial", "Compartir la emoción de tener tarjeta no es un dato sensible por sí solo.")],
+   foto: ["La foto muestra ", R("el número completo de la tarjeta", "Con el número completo, alguien puede intentar compras o suplantar a la titular."), ", ", R("la fecha de vencimiento", "Junto con el número, la fecha de vencimiento hace parte de los datos que piden los pagos en línea."), ", ", R("el código de seguridad (CVV) de la parte de atrás", "El CVV es el dato que valida los pagos en línea; nunca debe mostrarse."), " y ", N("el color azul de la tarjeta", "Un detalle estético, no sensible.")] },
+ { avatar: "📦", hora: "Hace 4 días",
+   texto: ["¡Llegó mi paquete! ", N("Tardó una semana, pero valió la pena", "Una opinión sobre una compra, sin datos sensibles.")],
+   foto: ["Aparece ", R("la guía de envío con su dirección completa y su teléfono", "La etiqueta contiene nombre, dirección y teléfono. Debe mostrarse siempre recortada o tachada."), " sobre ", N("una caja de cartón", "Un objeto cotidiano sin información sensible.")] },
+ { avatar: "🎉", hora: "Hace 5 días",
+   texto: [N("¡Primer día en Empresa Ejemplo S.A.S.!", "Decir dónde trabaja es normal y suele ser público. El riesgo está en lo que se muestra de las credenciales (ver foto)."), " Estoy feliz de unirme al equipo. 🎉"],
+   foto: ["Se alcanza a ver ", R("el código de barras del carné completamente legible", "Un código de barras o QR de acceso puede fotografiarse y copiarse. Nunca debe mostrarse completo."), ", ", R("el número de empleado 20457", "Es un identificador interno que otra persona podría citar para hacerse pasar por ella ante la empresa."), " y ", N("la sonrisa de Pepita", "Una foto de perfil normal no es un dato sensible por sí sola.")] },
+ { avatar: "🧒", hora: "Hace 5 días",
+   texto: ["Mi sobrino ", R("Tomás Ejemplo Pérez, de 7 años", "Publicar el nombre completo y la edad de un menor facilita identificarlo y vulnera su privacidad."), ", empezó hoy en el ", R("Colegio Ejemplo", "Indicar el colegio de un menor revela dónde encontrarlo."), ". Yo lo recojo ", R("a las 12:30 en la puerta", "Los horarios de recogida permiten anticipar cuándo y dónde estará el menor."), ". ", N("¡Qué orgullosa me siento de él!", "Una expresión de cariño no revela datos sensibles.")],
+   foto: null },
+ { avatar: "🎮", hora: "Hace 6 días",
+   texto: ["Reto viral, respondan en comentarios: ", R("¿cómo se llama tu primera mascota?, ¿en qué calle creciste?, ¿cuál fue tu primer colegio?", "Estos juegos recopilan justamente las respuestas de las preguntas de seguridad de muchas cuentas."), " Yo empiezo: ", R("Toby, Calle 00 y Colegio Ejemplo", "Al responder el reto, ella misma expone sus respuestas de seguridad."), ". ", N("¡Diviértanse!", "Una invitación a participar no contiene datos por sí sola.")],
+   foto: null },
+ { avatar: "🎁", hora: "Hace 1 semana",
+   texto: ["Participé en el sorteo de la tienda. Dejé mis datos en un comentario público: ", R("CC 1.000.000.000", "El número de cédula es un identificador personal y no debe publicarse."), " y ", R("celular 300 000 0000", "Un número de celular público facilita llamadas y mensajes de engaño dirigidos."), ". ", N("¡Crucemos los dedos!", "Un deseo de suerte, sin datos sensibles.")],
+   foto: null },
+ { avatar: "🎶", hora: "Hace 1 semana",
+   texto: ["¡Conseguí boletas para el concierto! ", N("Los precios estuvieron altos, pero valió la pena", "Una opinión sobre una compra, sin datos sensibles.")],
+   foto: ["La foto muestra ", R("el código QR de la boleta completo", "El QR de la boleta es la llave de entrada. Si se copia, otra persona podría usarla antes que su dueña."), " y ", N("el logo del evento", "Un logo no es un dato sensible.")] }
+];
+
+/* ===== ESTADO ===== */
+var nombre = "", segundos = TIEMPO_SEGUNDOS, reloj = null;
+var pistas = [], marcada = [], revelado = false;
+var puntos = 0, hallazgos = 0, perdidas = 0, falsas = 0, totalRiesgos = 0, MAX = 0;
+
+function $(id) { return document.getElementById(id); }
+function mostrarPantalla(id) {
+  var p = document.querySelectorAll(".pantalla");
+  for (var i = 0; i < p.length; i++) { p[i].className = "pantalla"; }
+  $(id).className = "pantalla activa";
+  window.scrollTo(0, 0);
+}
+function formato(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r; }
+
+/* Se numeran todos los fragmentos tocables */
+(function () {
+  for (var i = 0; i < posts.length; i++) {
+    var todas = posts[i].texto.concat(posts[i].foto || []);
+    for (var j = 0; j < todas.length; j++) {
+      if (typeof todas[j] === "object") { todas[j].k = pistas.length; pistas.push(todas[j]); if (todas[j].r) { totalRiesgos++; } }
+    }
+  }
+  MAX = totalRiesgos * PTS_ACIERTO;
+})();
+
+/* ===== PORTADA ===== */
+$("btnComenzar").onclick = comenzar;
+$("nombre").onkeydown = function (e) { if (e.key === "Enter") { comenzar(); } };
+
+function comenzar() {
+  var n = $("nombre").value.replace(/\s+/g, " ").trim();
+  if (n.length < 3) { $("error").textContent = "Por favor escriba su nombre completo para continuar."; return; }
+  nombre = n;
+  marcada = []; revelado = false;
+  puntos = 0; hallazgos = 0; perdidas = 0; falsas = 0; segundos = TIEMPO_SEGUNDOS;
+  $("barraNombre").textContent = nombre;
+  $("marcados").textContent = "0";
+  $("reloj").textContent = formato(segundos);
+  $("btnEntregar").style.display = "inline-block";
+  $("btnVerAbajo").style.display = "none";
+  $("resumenAud").style.display = "none";
+  $("leyenda").style.display = "none";
+  pintarFeed();
+  mostrarPantalla("auditoria");
+  if (reloj !== null) { clearInterval(reloj); }
+  reloj = setInterval(function () {
+    segundos = segundos - 1;
+    $("reloj").textContent = formato(Math.max(segundos, 0));
+    if (segundos <= 0 && !revelado) { entregar(true); }
+  }, 1000);
+}
+
+/* ===== AUDITORÍA ===== */
+function pintarFeed() {
+  var feed = $("feed");
+  feed.innerHTML = "";
+  for (var i = 0; i < posts.length; i++) {
+    var p = posts[i];
+    var card = document.createElement("div"); card.className = "perfil";
+    var cab = document.createElement("div"); cab.className = "perfil-cab";
+    var av = document.createElement("div"); av.className = "avatar"; av.textContent = p.avatar;
+    var quien = document.createElement("div");
+    var a = document.createElement("div"); a.className = "autor"; a.textContent = "Pepita Pérez";
+    var h = document.createElement("div"); h.className = "hora"; h.textContent = p.hora + " · Publicación " + (i + 1) + " de " + posts.length;
+    quien.appendChild(a); quien.appendChild(h); cab.appendChild(av); cab.appendChild(quien); card.appendChild(cab);
+    var t = document.createElement("div"); t.className = "post-texto";
+    llenar(t, p.texto); card.appendChild(t);
+    if (p.foto) {
+      var f = document.createElement("div"); f.className = "foto";
+      var tit = document.createElement("b"); tit.textContent = "📷 FOTO PUBLICADA · lo que se alcanza a ver:";
+      f.appendChild(tit); llenar(f, p.foto); card.appendChild(f);
+    }
+    if (revelado) {
+      var ex = document.createElement("div"); ex.className = "expl";
+      var todas = p.texto.concat(p.foto || []);
+      for (var j = 0; j < todas.length; j++) {
+        var it = todas[j];
+        if (typeof it !== "object") { continue; }
+        var d = null;
+        if (it.r && marcada[it.k]) { d = document.createElement("div"); d.className = "e-ok"; d.textContent = "✔ Halló (+" + PTS_ACIERTO + "): “" + it.x + "”. " + it.e; }
+        else if (it.r) { d = document.createElement("div"); d.className = "e-perd"; d.textContent = "● Se le pasó (0 puntos): “" + it.x + "”. " + it.e; }
+        else if (marcada[it.k]) { d = document.createElement("div"); d.className = "e-falsa"; d.textContent = "✖ Falsa alarma (" + PTS_FALSA + "): “" + it.x + "”. " + it.e; }
+        if (d) { ex.appendChild(d); }
+      }
+      card.appendChild(ex);
+    }
+    feed.appendChild(card);
+  }
+}
+
+function llenar(cont, partes) {
+  for (var j = 0; j < partes.length; j++) {
+    var s = document.createElement("span");
+    if (typeof partes[j] === "string") { s.textContent = partes[j]; }
+    else { s.textContent = partes[j].x; s.className = claseDe(partes[j]); s.onclick = alternador(partes[j].k); }
+    cont.appendChild(s);
+  }
+}
+function claseDe(it) {
+  if (!revelado) { return "pista" + (marcada[it.k] ? " marcada" : ""); }
+  if (it.r && marcada[it.k]) { return "pista fijo acierto"; }
+  if (it.r) { return "pista fijo perdida"; }
+  if (marcada[it.k]) { return "pista fijo falsa"; }
+  return "pista fijo";
+}
+function alternador(k) { return function () { alternar(k); }; }
+function alternar(k) {
+  if (revelado) { return; }
+  marcada[k] = !marcada[k];
+  var n = 0;
+  for (var i = 0; i < pistas.length; i++) { if (marcada[i]) { n++; } }
+  $("marcados").textContent = n;
+  var y = window.pageYOffset;
+  pintarFeed();
+  window.scrollTo(0, y);
+}
+
+$("btnEntregar").onclick = function () { entregar(false); };
+$("btnVerArriba").onclick = terminar;
+$("btnVerAbajo").onclick = terminar;
+
+function entregar(porTiempo) {
+  if (revelado) { return; }
+  revelado = true;
+  hallazgos = 0; perdidas = 0; falsas = 0;
+  for (var i = 0; i < pistas.length; i++) {
+    if (pistas[i].r && marcada[i]) { hallazgos++; }
+    else if (pistas[i].r) { perdidas++; }
+    else if (marcada[i]) { falsas++; }
+  }
+  puntos = Math.max(0, hallazgos * PTS_ACIERTO + falsas * PTS_FALSA);
+  if (reloj !== null) { clearInterval(reloj); reloj = null; }
+  $("btnEntregar").style.display = "none";
+  $("btnVerAbajo").style.display = "inline-block";
+  $("leyenda").style.display = "block";
+  $("resumenTxt").textContent = (porTiempo ? "Se acabó el tiempo y su auditoría se entregó automáticamente. " : "") +
+    "Halló " + hallazgos + " de " + totalRiesgos + " pistas reales (+" + (hallazgos * PTS_ACIERTO) + "), dejó pasar " + perdidas + " (0 puntos) y marcó " + falsas + " falsas alarmas (" + (falsas * PTS_FALSA) + "). " +
+    "Total: " + puntos + " de " + MAX + " puntos. Revise abajo, publicación por publicación, la explicación de cada pista.";
+  $("resumenAud").style.display = "block";
+  pintarFeed();
+  window.scrollTo(0, 0);
+}
+
+/* ===== RESULTADO ===== */
+function titulo(pct) {
+  if (pct >= 80) { return "Guardián de la privacidad"; }
+  if (pct >= 50) { return "Auditor atento"; }
+  return "Aprendiz de privacidad";
+}
+function terminar() {
+  var pct = Math.max(0, Math.round((puntos / MAX) * 100));
+  var tit = titulo(pct);
+  $("resTitulo").textContent = "Resultado: " + tit;
+  $("resNombre").textContent = nombre;
+  $("resPuntos").textContent = puntos + " / " + MAX;
+  $("resDetalle").textContent = "Aprovechamiento: " + pct + " %  ·  Pistas halladas: " + hallazgos + " de " + totalRiesgos + "  ·  Pistas que se le pasaron: " + perdidas + "  ·  Falsas alarmas: " + falsas;
+  var ol = $("preguntas");
+  ol.innerHTML = "";
+  for (var q = 0; q < PREGUNTAS.length; q++) { var li = document.createElement("li"); li.textContent = PREGUNTAS[q]; ol.appendChild(li); }
+  dibujarImagen(tit, pct);
+  mostrarPantalla("final");
+}
+
+function dibujarImagen(tit, pct) {
+  var cv = $("lienzo"), x = cv.getContext("2d");
+  var W = 1080, H = 1350;
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#e3eefb");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#fff3cd"; x.fillRect(0, 0, W, 70);
+  x.fillStyle = "#664d03"; x.font = "bold 26px Arial"; x.textAlign = "center";
+  x.fillText("SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD", W / 2, 45);
+
+  x.fillStyle = "#5b6b7f"; x.font = "30px Arial";
+  x.fillText(TITULO_CURSO, W / 2, 140);
+  x.fillStyle = "#0e3c6e"; x.font = "bold 54px Arial";
+  x.fillText(NOMBRE_EJERCICIO, W / 2, 210);
+
+  x.fillStyle = "#5b6b7f"; x.font = "28px Arial";
+  x.fillText("Participante", W / 2, 320);
+  var tam = 64;
+  x.font = "bold " + tam + "px Arial";
+  while (x.measureText(nombre).width > 940 && tam > 24) { tam = tam - 2; x.font = "bold " + tam + "px Arial"; }
+  x.fillStyle = "#1d2b3a"; x.fillText(nombre, W / 2, 400);
+
+  x.fillStyle = "#1769c2"; x.font = "bold 190px Arial";
+  x.fillText(String(puntos), W / 2, 640);
+  x.fillStyle = "#5b6b7f"; x.font = "bold 44px Arial";
+  x.fillText("de " + MAX + " puntos  ·  " + pct + " %", W / 2, 710);
+
+  x.fillStyle = "#1e8a4c"; x.font = "bold 62px Arial";
+  x.fillText(tit, W / 2, 830);
+
+  x.fillStyle = "#1d2b3a"; x.font = "bold 34px Arial";
+  x.fillText("Pistas halladas: " + hallazgos + " de " + totalRiesgos, W / 2, 950);
+  x.fillText("Pistas que se le pasaron: " + perdidas, W / 2, 1005);
+  x.fillText("Falsas alarmas: " + falsas, W / 2, 1060);
+
+  x.fillStyle = "#5b6b7f"; x.font = "28px Arial";
+  x.fillText(new Date().toLocaleString("es-CO"), W / 2, 1135);
+
+  x.fillStyle = "#138a44"; x.font = "bold 30px Arial";
+  x.fillText("Adjunta esta imagen en el grupo de WhatsApp", W / 2, 1255);
+  x.fillStyle = "#5b6b7f"; x.font = "24px Arial";
+  x.fillText("Todos los datos y personajes de este ejercicio son ficticios", W / 2, 1305);
+}
+
+$("btnDescargar").onclick = function () {
+  var cv = $("lienzo");
+  var limpio = nombre.replace(/[^A-Za-z0-9ÁÉÍÓÚÑáéíóúñ]+/g, "_");
+  cv.toBlob(function (blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "Puntaje_" + limpio + ".png";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }, "image/png");
+};
+
+$("btnCopiar").onclick = function () {
+  var txt = "Participante: " + nombre + " - Puntaje: " + puntos + "/" + MAX + "\n\nPara pensar:\n";
+  for (var i = 0; i < PREGUNTAS.length; i++) { txt = txt + (i + 1) + ". " + PREGUNTAS[i] + "\n"; }
+  function listo() { $("copiado").textContent = " Copiado. Péguelo en WhatsApp y responda."; }
+  function respaldo() {
+    var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); listo(); } catch (e) { $("copiado").textContent = " No se pudo copiar; seleccione y copie el texto manualmente."; }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(listo, respaldo); } else { respaldo(); }
+};
+</script>
+</body>
+</html>
