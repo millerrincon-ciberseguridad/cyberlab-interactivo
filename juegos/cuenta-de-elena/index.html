@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La cuenta de Elena - Ciberseguridad para Todos</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; background: #eaf0f6; color: #1d2b3a; margin: 0; }
+.aviso { background: #fff3cd; color: #664d03; text-align: center; padding: 8px; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ecd98a; }
+.pantalla { display: none; }
+.pantalla.activa { display: block; }
+.marco { max-width: 780px; margin: 0 auto; padding: 14px; }
+.tarjeta { background: #fff; border: 1px solid #d5dee9; border-radius: 14px; padding: 22px; margin-top: 14px; box-shadow: 0 2px 8px rgba(30,60,100,.08); }
+h1 { margin: 0 0 6px 0; font-size: 28px; color: #12365f; }
+h2 { margin-top: 0; color: #12365f; }
+h3 { color: #12365f; margin: 16px 0 8px 0; }
+.sub { color: #5b6b7f; margin-top: 0; }
+.reglas li { margin-bottom: 8px; line-height: 1.4; }
+.alcance { background: #e8f7ee; border-left: 5px solid #2e9e5b; padding: 12px 14px; border-radius: 6px; margin: 14px 0; font-size: 14px; line-height: 1.5; color: #124a2a; }
+.wa { background: #e9f9ef; border: 2px dashed #25a85a; padding: 14px; border-radius: 8px; margin: 14px 0; font-size: 15px; line-height: 1.5; color: #0d3d22; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 8px 0; }
+.chip { display: inline-block; font-size: 12px; font-weight: bold; padding: 5px 10px; border-radius: 8px; color: #fff; }
+.c-ok { background: #1e8a4c; }
+.c-mal { background: #b42318; }
+label { font-weight: bold; display: block; margin-top: 18px; }
+input[type=text] { width: 100%; padding: 12px; margin-top: 6px; border-radius: 8px; border: 1px solid #b8c4d4; font-size: 17px; color: #1d2b3a; }
+input[type=text]:focus { outline: 2px solid #1769c2; border-color: #1769c2; }
+button { padding: 11px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin: 6px 6px 0 0; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.grande { background: #1769c2; color: #fff; font-size: 17px; padding: 14px 26px; margin-top: 18px; }
+.b4 { background: #e3e9f2; color: #1d2b3a; }
+.b5 { background: #1faa59; color: #fff; }
+#error { color: #b42318; margin-top: 8px; min-height: 18px; font-size: 14px; }
+.barra { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #12365f; color: #fff; flex-wrap: wrap; gap: 8px; font-size: 14px; box-shadow: 0 2px 6px rgba(30,60,100,.25); }
+.mision { background: #eef4fb; border-left: 5px solid #1769c2; padding: 12px 14px; border-radius: 6px; line-height: 1.5; font-size: 14px; margin-top: 14px; }
+.perfil { background: #fff; border: 1px solid #c9d6e6; border-top: 5px solid #1769c2; border-radius: 12px; padding: 16px; margin-top: 14px; }
+.perfil h3 { margin-top: 0; }
+.perfil ul { margin: 6px 0 0 0; padding-left: 20px; line-height: 1.55; font-size: 14px; }
+
+/* ===== Tarjetas de decisión ===== */
+.ev { background: #fff; border: 2px solid #d5dee9; border-left: 6px solid #1769c2; border-radius: 12px; padding: 14px 16px; margin-top: 12px; box-shadow: 0 1px 4px rgba(30,60,100,.07); }
+.ev.acierto { border-color: #1e8a4c; border-left-color: #1e8a4c; background: #f3fbf6; }
+.ev.error { border-color: #b42318; border-left-color: #b42318; background: #fff6f5; }
+.ev-cab { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.hora { background: #12365f; color: #fff; font-size: 12px; font-weight: bold; padding: 4px 9px; border-radius: 6px; }
+.tipo { background: #e3e9f2; color: #33475f; font-size: 11px; font-weight: bold; padding: 3px 8px; border-radius: 6px; }
+.ev-t { font-weight: bold; font-size: 15px; line-height: 1.35; flex: 1 1 200px; }
+.kv { font-size: 13px; line-height: 1.6; color: #33475f; margin: 4px 0 10px 0; }
+.kv b { color: #1d2b3a; }
+.dec { display: flex; flex-wrap: wrap; gap: 8px; }
+.op { flex: 1 1 200px; margin: 0; background: #f3f7fc; border: 2px solid #c5d3e4; color: #1d2b3a; font-weight: normal; font-size: 14px; line-height: 1.35; text-align: left; padding: 10px 12px; }
+.op:hover:not(:disabled) { border-color: #1769c2; background: #e8f1fd; }
+.op.sel { border-color: #1769c2; background: #dcebfd; font-weight: bold; }
+.op:disabled { opacity: 1; cursor: default; }
+.op.r-ok { border-color: #1e8a4c; background: #d4f4dd; font-weight: bold; color: #12532b; }
+.op.r-mal { border-color: #b42318; background: #fbdcdc; font-weight: bold; color: #7a1212; }
+.op.r-era { border-color: #1e8a4c; border-style: dashed; background: #f3fbf6; color: #12532b; }
+.expl { margin-top: 10px; font-size: 13px; line-height: 1.5; padding: 9px 11px; border-radius: 8px; }
+.expl.e-ok { background: #d4f4dd; color: #12532b; }
+.expl.e-mal { background: #fbdcdc; color: #7a1212; }
+.expl .chip { margin-right: 6px; }
+.zona { text-align: center; }
+#msg1, #msg2 { min-height: 20px; margin-top: 8px; font-size: 14px; color: #8a5a00; font-weight: bold; }
+
+/* ===== Resultado ===== */
+.resultado-cab { text-align: center; }
+.punt { font-size: 56px; font-weight: bold; color: #1769c2; margin: 4px 0; }
+.resumen-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.resumen-chips span { background: #eef4fb; border: 1px solid #c9d6e6; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: bold; }
+.cuenta { background: #eef4fb; border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.6; margin-top: 12px; text-align: left; }
+.pend-ok { background: #e6f7ec; border-left: 5px solid #1e8a4c; padding: 12px 14px; border-radius: 6px; line-height: 1.6; font-size: 15px; }
+.pend-mal { background: #fdeceb; border-left: 5px solid #b42318; padding: 12px 14px; border-radius: 6px; line-height: 1.6; font-size: 14px; }
+.pend-mal div { margin-top: 5px; }
+canvas { max-width: 100%; width: 320px; border: 1px solid #d5dee9; border-radius: 10px; display: block; margin: 10px auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+th, td { border: 1px solid #d5dee9; padding: 6px 8px; text-align: left; vertical-align: top; line-height: 1.4; }
+th { background: #e8f1fd; color: #12365f; }
+td.ok { color: #12532b; font-weight: bold; }
+td.mal { color: #7a1212; font-weight: bold; }
+.preguntas li, .oro li { margin-bottom: 10px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="aviso">SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD – PERSONAJES, CUENTAS Y DATOS FICTICIOS – NO SE GUARDA NI SE ENVÍA NINGÚN DATO</div>
+
+<!-- PORTADA -->
+<div class="pantalla activa" id="portada">
+  <div class="marco">
+    <div class="tarjeta">
+      <h1>La cuenta de Elena</h1>
+      <p class="sub">Ciberseguridad para Todos · Ejercicio individual</p>
+      <p>Usted es <b>analista de seguridad de guardia</b> en Empresa Ejemplo S.A.S. Son las 7:20 a. m. y <b>Elena Ejemplo</b>, una compañera ficticia, recibió un aviso: <i>«detectamos un inicio de sesión desde un dispositivo nuevo»</i>. Le escribe: <b>«¿Alguien entró a mi cuenta?»</b>. Usted tiene el registro de actividad de su cuenta de correo y una misión en dos partes: <b>investigar</b> qué pasó y luego <b>actuar</b> para sacar al intruso sin quitarle a Elena lo que es suyo.</p>
+
+      <div class="alcance">
+        <b>Alcance del ejercicio:</b> es una simulación 100 % local. La cuenta, Elena, la empresa, los números, los correos y los datos son <b>inventados</b>. No se le pide ninguna contraseña ni dato real, y <b>no se revisa ninguna cuenta verdadera</b>. Su nombre solo se usa para mostrarlo en su resultado. No se guarda ni se envía a ningún sitio.
+      </div>
+
+      <h2>Reglas</h2>
+      <ol class="reglas">
+        <li><b>Parte 1 · Investigación:</b> lea el perfil de Elena y los <b>12 eventos</b> del registro de actividad. Para cada uno decida si es <b>normal</b> (lo hizo Elena o es esperable) o <b>sospechoso</b>.</li>
+        <li><b>Parte 2 · Respuesta:</b> en el panel de la cuenta hay <b>12 elementos</b> (sesiones, métodos de recuperación, reglas de correo, aplicaciones conectadas, verificación y acciones). Para cada uno decida entre dos opciones: la que protege la cuenta o la que la deja expuesta o le quita a Elena algo suyo.</li>
+        <li><b>Así se califica cada decisión:</b>
+          <div class="chips">
+            <span class="chip c-ok">ACIERTO: +5</span>
+            <span class="chip c-mal">ERROR: −5</span>
+          </div>
+          Son <b>24 decisiones</b> y todas puntúan. El máximo es <b>120 puntos</b> y el mínimo que se muestra es 0. Puede cambiar de opinión hasta que entregue cada parte. No hay cronómetro.
+        </li>
+        <li>Al entregar cada parte verá <b>por qué</b> cada decisión era acertada o no. Al final recibirá su <b>puntaje</b>, <b>lo que quedó pendiente</b> en la cuenta y una <b>imagen con su nombre y resultado</b>.</li>
+        <li><b>Para acreditar su participación:</b> responda las 5 preguntas de reflexión en el <b>grupo de WhatsApp del curso</b>, adjuntando la imagen de su puntaje.</li>
+      </ol>
+
+      <label for="nombre">Escriba su nombre completo</label>
+      <input type="text" id="nombre" maxlength="40" placeholder="Ej.: María Pérez" autocomplete="off">
+      <div id="error"></div>
+      <button class="grande" id="btnComenzar">Abrir el caso de Elena</button>
+    </div>
+  </div>
+</div>
+
+<!-- PARTE 1 -->
+<div class="pantalla" id="fase1">
+  <div class="barra">
+    <div>Participante: <b id="barraNombre1"></b></div>
+    <div>Parte 1 · Investigación</div>
+    <div>Eventos decididos: <b id="cont1">0</b> de 12</div>
+  </div>
+  <div class="marco">
+    <div class="mision"><b>Misión:</b> revise el registro de actividad de las últimas 24 horas y decida, evento por evento, si es <b>normal</b> o <b>sospechoso</b>. Use lo que sabe de Elena. Ojo: una hora rara o un inicio de sesión nuevo no siempre significan un ataque. Calificación: <b>+5</b> por acierto y <b>−5</b> por error.</div>
+
+    <div class="perfil">
+      <h3>🧑‍💼 Lo que usted sabe de Elena Ejemplo</h3>
+      <ul>
+        <li>Es analista en Empresa Ejemplo S.A.S. Vive y trabaja en <b>Bogotá</b>, de lunes a viernes, de 7:00 a. m. a 5:00 p. m.</li>
+        <li>Usa dos dispositivos: el <b>portátil de la empresa</b> (Windows) y su <b>celular personal</b> (Android).</li>
+        <li>Algunas noches revisa el correo desde su casa, con el portátil y la <b>Wi-Fi de su casa</b>.</li>
+        <li>No ha viajado fuera del país este año, y de madrugada duerme.</li>
+        <li>Verifica sus ingresos con una <b>app autenticadora</b> en su celular, instalada hace 8 meses.</li>
+        <li>Hace 7 días conectó a su correo la app <b>Agenda Ejemplo</b> para sincronizar su calendario. Tiene además una regla que mueve las facturas a la carpeta «Facturas».</li>
+        <li>Su correo personal de recuperación es <b>elena.personal@correo-ejemplo.example</b>.</li>
+      </ul>
+    </div>
+
+    <div class="tarjeta" id="resumen1" style="display:none">
+      <h2>Resultado de la investigación</h2>
+      <p id="resumen1Txt"></p>
+      <button class="b5 grande" id="btnFase2">Continuar a la Parte 2: Respuesta</button>
+    </div>
+
+    <div id="lista1"></div>
+
+    <div class="tarjeta zona" id="entrega1">
+      <button class="b5 grande" id="btnEntregar1" disabled>Entregar la investigación</button>
+      <div id="msg1">Faltan 12 eventos por decidir.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PARTE 2 -->
+<div class="pantalla" id="fase2">
+  <div class="barra">
+    <div>Participante: <b id="barraNombre2"></b></div>
+    <div>Parte 2 · Respuesta</div>
+    <div>Elementos decididos: <b id="cont2">0</b> de 12</div>
+  </div>
+  <div class="marco">
+    <div class="mision"><b>Misión:</b> la cuenta de Elena fue comprometida de madrugada. Revise el panel de la cuenta y, para cada elemento, elija la opción correcta: <b>retire lo que dejó el intruso</b>, <b>conserve lo que es de Elena</b> y tome las <b>acciones</b> que corresponden. Calificación: <b>+5</b> por acierto y <b>−5</b> por error.</div>
+
+    <div class="tarjeta" id="resumen2" style="display:none">
+      <h2>Resultado de la respuesta</h2>
+      <p id="resumen2Txt"></p>
+      <button class="b5 grande" id="btnResultado">Ver mi resultado e imagen de puntaje</button>
+    </div>
+
+    <div id="lista2"></div>
+
+    <div class="tarjeta zona" id="entrega2">
+      <button class="b5 grande" id="btnEntregar2" disabled>Entregar la respuesta</button>
+      <div id="msg2">Faltan 12 elementos por decidir.</div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pantalla" id="final">
+  <div class="marco">
+    <div class="tarjeta resultado-cab">
+      <h2 id="resTitulo"></h2>
+      <p class="sub">Participante: <b id="resNombre"></b></p>
+      <div class="punt" id="resPuntos"></div>
+      <p id="resDetalle"></p>
+      <div class="resumen-chips" id="resChips"></div>
+      <div class="cuenta" id="resCuenta"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Lo que quedó pendiente en la cuenta de Elena</h2>
+      <div id="pendiente"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su imagen de puntaje</h2>
+      <canvas id="lienzo" width="1080" height="1350"></canvas>
+      <div style="text-align:center">
+        <button class="b5" id="btnDescargar">Descargar imagen de mi puntaje</button>
+        <p class="sub" style="font-size:13px">Si el botón no descarga la imagen en su celular, mantenga presionada la imagen y guárdela, o tome una captura de pantalla.</p>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su bitácora de decisiones</h2>
+      <table id="tabla"></table>
+    </div>
+
+    <div class="tarjeta">
+      <h2>5 reglas de oro para cuidar su propia cuenta</h2>
+      <ol class="oro">
+        <li><b>Revise de vez en cuando</b> sus sesiones activas, dispositivos, aplicaciones conectadas, reglas de reenvío y métodos de recuperación.</li>
+        <li><b>No apruebe una verificación que usted no inició.</b> Si llegan varias seguidas, no apruebe ninguna: cambie su contraseña y avise.</li>
+        <li><b>Si sospecha que entraron a su cuenta:</b> cambie la contraseña desde un dispositivo de confianza, cierre las sesiones desconocidas y retire lo que no reconozca.</li>
+        <li><b>Cuide los permisos que da a las aplicaciones.</b> «Leer y enviar correo en su nombre» es un permiso muy poderoso: revóquelo si no reconoce la app.</li>
+        <li><b>Avise de inmediato</b> a TI o Seguridad y a quienes pudieron recibir mensajes en su nombre. Nunca entregue un código de verificación a nadie.</li>
+      </ol>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Para pensar</h2>
+      <ol class="preguntas" id="preguntas"></ol>
+      <div class="wa">
+        <b>Responde a estas preguntas en el grupo de WhatsApp adjuntando esta imagen de tu puntaje para acreditar tu participación en el ejercicio.</b>
+      </div>
+      <div style="text-align:center">
+        <button class="b4" id="btnCopiar">Copiar las preguntas</button>
+        <span id="copiado" class="sub" style="font-size:13px"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIGURACIÓN (puede editarse sin tocar el resto) ===== */
+var TITULO_CURSO = "Ciberseguridad para Todos";
+var NOMBRE_EJERCICIO = "La cuenta de Elena";
+var PTS_ACIERTO = 5;
+var PTS_ERROR = -5;
+var PREGUNTAS = [
+  "¿Qué señal del registro de actividad le pareció más reveladora de que no era Elena y cuál le costó más trabajo interpretar?",
+  "Elena aprobó una solicitud de verificación a las 2:58 a. m. que ella no inició. ¿Por qué es peligroso aprobar solicitudes así y qué debería hacer si le llegan varias seguidas?",
+  "¿Qué eventos normales pero «raros» (un ingreso de noche desde su casa, un inicio de sesión tras actualizar el celular) casi lo hacen sospechar de más y por qué importa no dar falsas alarmas?",
+  "Piense en su propia cuenta de correo, sin compartir datos: ¿qué revisaría hoy (sesiones activas, aplicaciones conectadas, reglas de reenvío, métodos de recuperación) y cada cuánto lo hará?",
+  "Si sospechara que entraron a su cuenta, ¿a quién avisaría primero y qué información le entregaría (hora, qué vio, qué dispositivos usa)?"
+];
+
+/* ===== PARTE 1: registro de actividad (todo ficticio). s = 0 normal, 1 sospechoso ===== */
+var eventos = [
+ { id: "v1", hora: "Ayer · 7:42 a. m.", t: "Inicio de sesión correcto", s: 0,
+   d: [["Dispositivo", "Portátil de la empresa (Windows)"], ["Ubicación", "Bogotá"], ["Red", "Wi-Fi de la oficina"], ["Verificación", "Contraseña + app autenticadora"]],
+   why: "Es el portátil de Elena, en su oficina y en su horario de trabajo, con su verificación habitual." },
+ { id: "v2", hora: "Ayer · 1:15 p. m.", t: "Inicio de sesión correcto", s: 0,
+   d: [["Dispositivo", "Celular personal (Android)"], ["Ubicación", "Bogotá"], ["Red", "Datos móviles"], ["Verificación", "Contraseña + app autenticadora"]],
+   why: "Es el celular de Elena, en Bogotá y con su verificación habitual." },
+ { id: "v3", hora: "Ayer · 10:20 p. m.", t: "Inicio de sesión correcto", s: 0,
+   d: [["Dispositivo", "Portátil de la empresa (Windows)"], ["Ubicación", "Bogotá"], ["Red", "Wi-Fi de la casa de Elena (red ya conocida)"], ["Verificación", "Contraseña + app autenticadora"]],
+   why: "La hora es poco usual, pero Elena a veces revisa el correo de noche desde su casa: mismo portátil, red conocida y misma ciudad. Una hora rara no es lo mismo que sospechoso." },
+ { id: "v4", hora: "Hoy · 2:41 a. m.", t: "6 intentos fallidos de contraseña seguidos", s: 1,
+   d: [["Dispositivo", "Navegador desconocido (Linux)"], ["Ubicación", "Otro país"], ["Red", "Desconocida"], ["Resultado", "Contraseña incorrecta, 6 veces en 2 minutos"]],
+   why: "Seis fallos seguidos, de madrugada, desde un navegador desconocido en otro país: alguien intentaba adivinar la contraseña. Elena duerme a esa hora y no ha viajado." },
+ { id: "v5", hora: "Hoy · 2:58 a. m.", t: "Inicio de sesión correcto tras 9 solicitudes de aprobación seguidas", s: 1,
+   d: [["Dispositivo", "Navegador desconocido (Linux)"], ["Ubicación", "Otro país"], ["Verificación", "9 notificaciones al celular de Elena entre 2:45 y 2:58; la última fue aprobada"]],
+   why: "Nueve solicitudes en 13 minutos y una aprobación a las 2:58, desde un navegador desconocido en otro país. Elena, medio dormida, aprobó una solicitud que ella no inició. Regla: nunca apruebe una verificación que usted no inició; si llegan varias seguidas, no apruebe ninguna y avise." },
+ { id: "v6", hora: "Hoy · 3:04 a. m.", t: "Se agregó un método de recuperación", s: 1,
+   d: [["Dato agregado", "Teléfono +00 000 000 0000 (no registrado por Elena)"], ["Hecho desde", "Navegador desconocido (Linux)"]],
+   why: "Quien controla un método de recuperación puede recuperar la cuenta aunque Elena cambie la contraseña. Agregarlo de madrugada, desde el navegador desconocido, es una señal clara." },
+ { id: "v7", hora: "Hoy · 3:09 a. m.", t: "Se creó una regla de correo nueva", s: 1,
+   d: [["Acción", "Reenviar copia de todo el correo a respaldo.elena@correo-gratis.example"], ["Hecha desde", "Navegador desconocido (Linux)"]],
+   why: "Una regla que copia todo el correo de Elena a una cuenta gratuita ajena le permite seguir leyendo sus mensajes aunque ya no tenga una sesión abierta." },
+ { id: "v8", hora: "Hoy · 3:12 a. m.", t: "Se autorizó una aplicación nueva", s: 1,
+   d: [["Aplicación", "Lector de Archivos Pro"], ["Permiso", "Leer y enviar correo en nombre de Elena"], ["Autorizada desde", "Navegador desconocido (Linux)"]],
+   why: "Elena no instaló ninguna app a esa hora. Un permiso para leer y enviar correo en su nombre es muy poderoso y sigue funcionando aunque se cambie la contraseña." },
+ { id: "v9", hora: "Hoy · 3:20 a. m.", t: "Descarga masiva de correo y adjuntos", s: 1,
+   d: [["Cantidad", "1.240 correos y adjuntos en menos de 5 minutos"], ["Hecha desde", "Navegador desconocido (Linux)"]],
+   why: "Una persona no lee 1.240 mensajes en 5 minutos: es una descarga masiva de información de la empresa desde el navegador desconocido." },
+ { id: "v10", hora: "Hoy · 6:35 a. m.", t: "Inicio de sesión correcto", s: 0,
+   d: [["Dispositivo", "Celular personal (Android)"], ["Ubicación", "Bogotá"], ["Red", "Wi-Fi de la casa de Elena"], ["Detalle", "El sistema pidió volver a ingresar tras una actualización del celular"]],
+   why: "Es el celular de Elena, en su casa y en su red. Pedir volver a ingresar después de una actualización es normal: un inicio de sesión nuevo no siempre es sospechoso." },
+ { id: "v11", hora: "Hoy · 7:05 a. m.", t: "Agenda Ejemplo sincronizó el calendario", s: 0,
+   d: [["Aplicación", "Agenda Ejemplo"], ["Permiso", "Ver y editar el calendario"], ["Conectada", "Hace 7 días, por Elena"]],
+   why: "Es la app que Elena conectó hace una semana para sincronizar su calendario y solo tiene permiso sobre el calendario." },
+ { id: "v12", hora: "Hoy · 7:20 a. m.", t: "Aviso de seguridad enviado al correo personal de Elena", s: 0,
+   d: [["Mensaje", "«Detectamos un inicio de sesión desde un dispositivo nuevo»"], ["Enviado a", "elena.personal@correo-ejemplo.example"]],
+   why: "Es la alerta del propio sistema, la que despertó la sospecha de Elena. Que el sistema avise es lo correcto: no es una acción del intruso." }
+];
+
+/* ===== PARTE 2: panel de la cuenta. op = [opción A, opción B], ok = índice de la opción correcta ===== */
+var items2 = [
+ { id: "p1", tipo: "Sesión activa", t: "Navegador desconocido (Linux)", ok: 0, op: ["Cerrar esta sesión", "Conservarla"],
+   d: [["Ubicación", "Otro país"], ["Activa desde", "Hoy 2:58 a. m."], ["Última actividad", "Hace 3 minutos"]],
+   why: "Es la sesión del intruso y sigue abierta: puede leer el correo ahora mismo. Hay que cerrarla de inmediato.",
+   mal: "El intruso sigue con la sesión abierta y puede leer y enviar correo de Elena." },
+ { id: "p2", tipo: "Método de recuperación", t: "Teléfono +00 000 000 0000", ok: 0, op: ["Quitarlo", "Conservarlo"],
+   d: [["Agregado", "Hoy 3:04 a. m."], ["Hecho desde", "Navegador desconocido"]],
+   why: "Quien controla un método de recuperación puede volver a entrar aunque Elena cambie la contraseña. Debe quitarse.",
+   mal: "El intruso podría volver a recuperar la cuenta aunque Elena cambie su contraseña." },
+ { id: "p3", tipo: "Regla de correo", t: "Reenviar todo a respaldo.elena@correo-gratis.example", ok: 0, op: ["Eliminar la regla", "Conservarla"],
+   d: [["Creada", "Hoy 3:09 a. m."], ["Acción", "Reenviar copia de todo el correo"]],
+   why: "La regla manda copia de todo el correo a una cuenta ajena. Debe eliminarse.",
+   mal: "Cada correo nuevo de Elena seguiría llegando en copia al intruso." },
+ { id: "p4", tipo: "Aplicación conectada", t: "Lector de Archivos Pro", ok: 0, op: ["Revocar el acceso", "Conservarla"],
+   d: [["Permiso", "Leer y enviar correo en nombre de Elena"], ["Autorizada", "Hoy 3:12 a. m."]],
+   why: "Elena no la instaló y tiene un permiso muy poderoso. Hay que revocarlo.",
+   mal: "La app seguiría leyendo y enviando correo en nombre de Elena, aunque cambie la contraseña." },
+ { id: "p5", tipo: "Verificación en dos pasos", t: "Nueva app autenticadora", ok: 0, op: ["Quitarla", "Conservarla"],
+   d: [["Agregada", "Hoy 3:18 a. m."], ["Hecha desde", "Dispositivo desconocido"]],
+   why: "Un segundo factor agregado por el intruso le permite seguir pasando la verificación. Debe quitarse; Elena conserva el suyo.",
+   mal: "El intruso seguiría pasando la verificación en dos pasos." },
+ { id: "p6", tipo: "Método de recuperación", t: "elena.personal@correo-ejemplo.example", ok: 1, op: ["Quitarlo", "Conservarlo"],
+   d: [["Agregado", "Hace 8 meses"], ["Verificado", "Sí, por Elena"]],
+   why: "Es el correo de recuperación de Elena: debe conservarse. Sin él, no podría recuperar su propia cuenta.",
+   mal: "Elena se quedaría sin su propio método para recuperar la cuenta y recibir avisos de seguridad." },
+ { id: "p7", tipo: "Verificación en dos pasos", t: "App autenticadora del celular de Elena", ok: 1, op: ["Quitarla", "Conservarla"],
+   d: [["Agregada", "Hace 8 meses"], ["Dispositivo", "Celular personal de Elena"]],
+   why: "Es el segundo factor legítimo de Elena: debe conservarse.",
+   mal: "La cuenta perdería el segundo factor de Elena y quedaría más débil." },
+ { id: "p8", tipo: "Aplicación conectada", t: "Agenda Ejemplo", ok: 1, op: ["Revocar el acceso", "Conservarla"],
+   d: [["Permiso", "Ver y editar el calendario"], ["Conectada", "Hace 7 días, por Elena"]],
+   why: "La conectó Elena y solo tiene permiso sobre el calendario: debe conservarse.",
+   mal: "Elena perdería la sincronización de su calendario sin ningún motivo." },
+ { id: "p9", tipo: "Regla de correo", t: "Mover las facturas a la carpeta «Facturas»", ok: 1, op: ["Eliminar la regla", "Conservarla"],
+   d: [["Creada", "Hace 3 meses, por Elena"], ["Acción", "Mover a la carpeta Facturas"]],
+   why: "Es una regla de organización de Elena y no representa ningún riesgo: debe conservarse.",
+   mal: "Elena perdería una regla útil de organización; no representaba ningún riesgo." },
+ { id: "p10", tipo: "Acción", t: "Cambiar la contraseña de la cuenta", ok: 0, op: ["Cambiarla ahora desde el portátil de la empresa, con una contraseña nueva, larga y única", "Dejarla como está porque ya es larga"],
+   d: [["Contexto", "El intruso inició sesión con la contraseña de Elena"]],
+   why: "El intruso pudo conocer o adivinar la contraseña. Hay que cambiarla desde un dispositivo de confianza y que sea nueva y única.",
+   mal: "El intruso conservaría la contraseña con la que entró." },
+ { id: "p11", tipo: "Acción", t: "Avisar a Seguridad de la Información", ok: 0, op: ["Avisar ahora, con la hora de los hechos y lo que se descargó", "No avisar para no generar problemas"],
+   d: [["Contexto", "Se descargaron 1.240 correos y adjuntos de la empresa"]],
+   why: "La empresa debe saber de inmediato qué información salió y proteger a otros compañeros. Callar empeora el incidente.",
+   mal: "Seguridad no podría revisar qué información salió ni proteger a otros: el incidente quedaría sin atender." },
+ { id: "p12", tipo: "Acción", t: "Mensaje de «Soporte» a Elena (7:25 a. m.)", ok: 1, op: ["Enviarle el código de 6 dígitos que pide, para que la ayude", "No enviarlo y reportar el mensaje"],
+   d: [["Mensaje", "«Soporte de seguridad: para ayudarla, envíenos el código de 6 dígitos que le llegó»"]],
+   why: "Ninguna persona legítima pide un código de verificación. Quien lo pide en este momento es probablemente el mismo intruso: no se entrega y se reporta.",
+   mal: "El código entregado volvería a abrirle la puerta a quien lo pidió." }
+];
+
+/* ===== ESTADO ===== */
+var nombre = "", resp1 = {}, resp2 = {}, swap2 = {}, revel1 = false, revel2 = false;
+var ac1 = 0, er1 = 0, ac2 = 0, er2 = 0, puntos = 0, bruto = 0;
+var TOTAL = eventos.length + items2.length, MAX = TOTAL * PTS_ACIERTO;
+
+function $(id) { return document.getElementById(id); }
+function mostrarPantalla(id) {
+  var p = document.querySelectorAll(".pantalla");
+  for (var i = 0; i < p.length; i++) { p[i].className = "pantalla"; }
+  $(id).className = "pantalla activa";
+  window.scrollTo(0, 0);
+}
+function contar(o) { var n = 0; for (var k in o) { if (o[k] !== undefined) { n++; } } return n; }
+function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (txt !== undefined) { e.textContent = txt; } return e; }
+function signo(n) { return (n > 0 ? "+" : (n < 0 ? "−" : "")) + Math.abs(n); }
+
+/* ===== PORTADA ===== */
+$("btnComenzar").onclick = comenzar;
+$("nombre").onkeydown = function (e) { if (e.key === "Enter") { comenzar(); } };
+
+function comenzar() {
+  var n = $("nombre").value.replace(/\s+/g, " ").trim();
+  if (n.length < 3) { $("error").textContent = "Por favor escriba su nombre completo para continuar."; return; }
+  nombre = n; resp1 = {}; resp2 = {}; swap2 = {}; revel1 = false; revel2 = false;
+  ac1 = 0; er1 = 0; ac2 = 0; er2 = 0; puntos = 0; bruto = 0;
+  for (var i = 0; i < items2.length; i++) { swap2[items2[i].id] = Math.random() < 0.5; }
+  $("barraNombre1").textContent = nombre; $("barraNombre2").textContent = nombre;
+  $("resumen1").style.display = "none"; $("resumen2").style.display = "none";
+  $("entrega1").style.display = "block"; $("entrega2").style.display = "block";
+  pintar1(); pintar2(); actualizar();
+  mostrarPantalla("fase1");
+}
+
+function actualizar() {
+  var n1 = contar(resp1), n2 = contar(resp2);
+  $("cont1").textContent = n1; $("cont2").textContent = n2;
+  $("btnEntregar1").disabled = (n1 < eventos.length);
+  $("btnEntregar2").disabled = (n2 < items2.length);
+  $("msg1").textContent = n1 < eventos.length ? "Faltan " + (eventos.length - n1) + " eventos por decidir." : "Todo decidido. Puede cambiar de opinión o entregar.";
+  $("msg2").textContent = n2 < items2.length ? "Faltan " + (items2.length - n2) + " elementos por decidir." : "Todo decidido. Puede cambiar de opinión o entregar.";
+}
+
+/* ===== PARTE 1 ===== */
+function pintar1() {
+  var cont = $("lista1"); cont.innerHTML = "";
+  for (var i = 0; i < eventos.length; i++) {
+    var e = eventos[i], r = resp1[e.id];
+    var cls = "ev"; if (revel1) { cls = cls + (r === e.s ? " acierto" : " error"); }
+    var card = mk("div", cls);
+    var cab = mk("div", "ev-cab");
+    cab.appendChild(mk("span", "hora", e.hora));
+    cab.appendChild(mk("span", "ev-t", (i + 1) + ". " + e.t));
+    card.appendChild(cab);
+    var kv = mk("div", "kv");
+    for (var k = 0; k < e.d.length; k++) {
+      var l = mk("div"); var b = mk("b", "", e.d[k][0] + ": "); l.appendChild(b); l.appendChild(document.createTextNode(e.d[k][1])); kv.appendChild(l);
+    }
+    card.appendChild(kv);
+    var dec = mk("div", "dec");
+    var etq = ["Es normal (lo hizo Elena o es esperable)", "Es sospechoso (no fue Elena)"];
+    for (var v = 0; v < 2; v++) {
+      var bt = mk("button", "op", etq[v]); bt.setAttribute("data-id", e.id); bt.setAttribute("data-v", v);
+      if (revel1) {
+        bt.disabled = true;
+        if (r === v && r === e.s) { bt.className = "op r-ok"; }
+        else if (r === v) { bt.className = "op r-mal"; }
+        else if (v === e.s) { bt.className = "op r-era"; }
+      } else {
+        if (r === v) { bt.className = "op sel"; }
+        bt.onclick = function () { elegir1(this.getAttribute("data-id"), parseInt(this.getAttribute("data-v"), 10)); };
+      }
+      dec.appendChild(bt);
+    }
+    card.appendChild(dec);
+    if (revel1) {
+      var ok = (r === e.s);
+      var ex = mk("div", "expl " + (ok ? "e-ok" : "e-mal"));
+      ex.appendChild(mk("span", "chip " + (ok ? "c-ok" : "c-mal"), ok ? "ACIERTO · +5" : "ERROR · −5"));
+      ex.appendChild(document.createTextNode((e.s === 1 ? "Era sospechoso. " : "Era normal. ") + e.why));
+      card.appendChild(ex);
+    }
+    cont.appendChild(card);
+  }
+}
+function elegir1(id, v) {
+  if (revel1) { return; }
+  resp1[id] = v; actualizar();
+  var y = window.pageYOffset; pintar1(); window.scrollTo(0, y);
+}
+$("btnEntregar1").onclick = function () {
+  if (revel1 || contar(resp1) < eventos.length) { return; }
+  revel1 = true; ac1 = 0; er1 = 0;
+  for (var i = 0; i < eventos.length; i++) { if (resp1[eventos[i].id] === eventos[i].s) { ac1++; } else { er1++; } }
+  $("entrega1").style.display = "none";
+  $("resumen1Txt").textContent = "Acertó " + ac1 + " de " + eventos.length + " eventos (" + signo(ac1 * PTS_ACIERTO + er1 * PTS_ERROR) + " puntos). Conclusión del caso: la cuenta de Elena fue comprometida de madrugada, entre las 2:41 y las 3:20 a. m. Revise abajo por qué cada evento era normal o sospechoso y continúe con la Parte 2: ahora hay que sacar al intruso.";
+  $("resumen1").style.display = "block";
+  pintar1(); window.scrollTo(0, 0);
+};
+$("btnFase2").onclick = function () { mostrarPantalla("fase2"); };
+
+/* ===== PARTE 2 ===== */
+function pintar2() {
+  var cont = $("lista2"); cont.innerHTML = "";
+  for (var i = 0; i < items2.length; i++) {
+    var it = items2[i], r = resp2[it.id];
+    var cls = "ev"; if (revel2) { cls = cls + (r === it.ok ? " acierto" : " error"); }
+    var card = mk("div", cls);
+    var cab = mk("div", "ev-cab");
+    cab.appendChild(mk("span", "tipo", it.tipo));
+    cab.appendChild(mk("span", "ev-t", (i + 1) + ". " + it.t));
+    card.appendChild(cab);
+    var kv = mk("div", "kv");
+    for (var k = 0; k < it.d.length; k++) {
+      var l = mk("div"); l.appendChild(mk("b", "", it.d[k][0] + ": ")); l.appendChild(document.createTextNode(it.d[k][1])); kv.appendChild(l);
+    }
+    card.appendChild(kv);
+    var dec = mk("div", "dec");
+    var orden = swap2[it.id] ? [1, 0] : [0, 1];
+    for (var q = 0; q < 2; q++) {
+      var v = orden[q];
+      var bt = mk("button", "op", it.op[v]); bt.setAttribute("data-id", it.id); bt.setAttribute("data-v", v);
+      if (revel2) {
+        bt.disabled = true;
+        if (r === v && r === it.ok) { bt.className = "op r-ok"; }
+        else if (r === v) { bt.className = "op r-mal"; }
+        else if (v === it.ok) { bt.className = "op r-era"; }
+      } else {
+        if (r === v) { bt.className = "op sel"; }
+        bt.onclick = function () { elegir2(this.getAttribute("data-id"), parseInt(this.getAttribute("data-v"), 10)); };
+      }
+      dec.appendChild(bt);
+    }
+    card.appendChild(dec);
+    if (revel2) {
+      var ok = (r === it.ok);
+      var ex = mk("div", "expl " + (ok ? "e-ok" : "e-mal"));
+      ex.appendChild(mk("span", "chip " + (ok ? "c-ok" : "c-mal"), ok ? "ACIERTO · +5" : "ERROR · −5"));
+      ex.appendChild(document.createTextNode(ok ? it.why : "Lo correcto era: «" + it.op[it.ok] + "». " + it.why));
+      card.appendChild(ex);
+    }
+    cont.appendChild(card);
+  }
+}
+function elegir2(id, v) {
+  if (revel2) { return; }
+  resp2[id] = v; actualizar();
+  var y = window.pageYOffset; pintar2(); window.scrollTo(0, y);
+}
+$("btnEntregar2").onclick = function () {
+  if (revel2 || contar(resp2) < items2.length) { return; }
+  revel2 = true; ac2 = 0; er2 = 0;
+  for (var i = 0; i < items2.length; i++) { if (resp2[items2[i].id] === items2[i].ok) { ac2++; } else { er2++; } }
+  $("entrega2").style.display = "none";
+  $("resumen2Txt").textContent = "Acertó " + ac2 + " de " + items2.length + " decisiones (" + signo(ac2 * PTS_ACIERTO + er2 * PTS_ERROR) + " puntos). Revise abajo por qué cada decisión protegía o no la cuenta de Elena.";
+  $("resumen2").style.display = "block";
+  pintar2(); window.scrollTo(0, 0);
+};
+$("btnResultado").onclick = terminar;
+
+/* ===== RESULTADO ===== */
+function titulo(pct) {
+  if (pct >= 80) { return "Guardián de identidades"; }
+  if (pct >= 50) { return "Analista atento"; }
+  return "Aprendiz en formación";
+}
+function terminar() {
+  var aciertos = ac1 + ac2, errores = er1 + er2;
+  bruto = aciertos * PTS_ACIERTO + errores * PTS_ERROR;
+  puntos = Math.max(0, bruto);
+  var pct = Math.round((puntos / MAX) * 100);
+  var tit = titulo(pct);
+  $("resTitulo").textContent = "Resultado: " + tit;
+  $("resNombre").textContent = nombre;
+  $("resPuntos").textContent = puntos + " / " + MAX;
+  $("resDetalle").textContent = "Aprovechamiento: " + pct + " %" + (bruto < 0 ? "  ·  (su puntaje real fue negativo; se muestra 0)" : "");
+  var rc = $("resChips"); rc.innerHTML = "";
+  var datos = ["Parte 1 · Investigación: " + ac1 + " de " + eventos.length + " aciertos", "Parte 2 · Respuesta: " + ac2 + " de " + items2.length + " aciertos", "Errores: " + errores];
+  for (var d = 0; d < datos.length; d++) { rc.appendChild(mk("span", "", datos[d])); }
+  $("resCuenta").textContent = "Así se calculó: aciertos " + aciertos + " × " + PTS_ACIERTO + " = " + (aciertos * PTS_ACIERTO) +
+    "  ·  errores " + errores + " × (" + PTS_ERROR + ") = " + (errores * PTS_ERROR) + "  →  total " + bruto + (bruto < 0 ? " (se muestra 0)" : "") + ".";
+
+  var pd = $("pendiente"); pd.innerHTML = "";
+  var malos = [];
+  for (var i = 0; i < items2.length; i++) { if (resp2[items2[i].id] !== items2[i].ok) { malos.push(items2[i]); } }
+  if (malos.length === 0) {
+    pd.appendChild(mk("div", "pend-ok", "Nada: con sus decisiones el intruso quedó fuera de la cuenta, Elena conservó todo lo suyo y la empresa quedó informada. ¡Excelente trabajo!"));
+  } else {
+    var caja = mk("div", "pend-mal");
+    caja.appendChild(mk("b", "", "Con sus decisiones, esto es lo que habría pasado en la vida real:"));
+    for (var m = 0; m < malos.length; m++) { caja.appendChild(mk("div", "", "• " + malos[m].t + ": " + malos[m].mal)); }
+    pd.appendChild(caja);
+  }
+
+  var tabla = $("tabla"); tabla.innerHTML = "";
+  var cab = document.createElement("tr");
+  var cabs = ["#", "Parte", "Elemento", "Su decisión", "Resultado", "Pts."];
+  for (var h = 0; h < cabs.length; h++) { cab.appendChild(mk("th", "", cabs[h])); }
+  tabla.appendChild(cab);
+  var n = 0;
+  for (var a = 0; a < eventos.length; a++) {
+    var e = eventos[a], ok = (resp1[e.id] === e.s); n++;
+    agregarFila(tabla, [String(n), "1 · Investigación", e.hora + " · " + e.t, resp1[e.id] === 1 ? "Sospechoso" : "Normal", ok ? "ACIERTO" : "ERROR", signo(ok ? PTS_ACIERTO : PTS_ERROR)], ok);
+  }
+  for (var b = 0; b < items2.length; b++) {
+    var it = items2[b], ok2 = (resp2[it.id] === it.ok); n++;
+    agregarFila(tabla, [String(n), "2 · Respuesta", it.tipo + " · " + it.t, it.op[resp2[it.id]], ok2 ? "ACIERTO" : "ERROR", signo(ok2 ? PTS_ACIERTO : PTS_ERROR)], ok2);
+  }
+
+  var ol = $("preguntas"); ol.innerHTML = "";
+  for (var q = 0; q < PREGUNTAS.length; q++) { ol.appendChild(mk("li", "", PREGUNTAS[q])); }
+  dibujarImagen(tit, pct, errores);
+  mostrarPantalla("final");
+}
+function agregarFila(tabla, vals, ok) {
+  var tr = document.createElement("tr");
+  for (var c = 0; c < vals.length; c++) { var td = mk("td", (c === 4 ? (ok ? "ok" : "mal") : ""), vals[c]); tr.appendChild(td); }
+  tabla.appendChild(tr);
+}
+
+function dibujarImagen(tit, pct, errores) {
+  var cv = $("lienzo"), x = cv.getContext("2d");
+  var W = 1080, H = 1350;
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#dfeaf7");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#fff3cd"; x.fillRect(0, 0, W, 70);
+  x.fillStyle = "#664d03"; x.font = "bold 26px Arial"; x.textAlign = "center";
+  x.fillText("SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD", W / 2, 45);
+  x.fillStyle = "#5b6b7f"; x.font = "30px Arial";
+  x.fillText(TITULO_CURSO, W / 2, 140);
+  x.fillStyle = "#12365f"; x.font = "bold 62px Arial";
+  x.fillText(NOMBRE_EJERCICIO, W / 2, 215);
+  x.fillStyle = "#5b6b7f"; x.font = "28px Arial";
+  x.fillText("Participante", W / 2, 320);
+  var tam = 64; x.font = "bold " + tam + "px Arial";
+  while (x.measureText(nombre).width > 940 && tam > 24) { tam = tam - 2; x.font = "bold " + tam + "px Arial"; }
+  x.fillStyle = "#1d2b3a"; x.fillText(nombre, W / 2, 400);
+  x.fillStyle = "#1769c2"; x.font = "bold 190px Arial";
+  x.fillText(String(puntos), W / 2, 640);
+  x.fillStyle = "#5b6b7f"; x.font = "bold 44px Arial";
+  x.fillText("de " + MAX + " puntos  ·  " + pct + " %", W / 2, 710);
+  x.fillStyle = "#1e8a4c"; x.font = "bold 62px Arial";
+  x.fillText(tit, W / 2, 830);
+  x.fillStyle = "#1d2b3a"; x.font = "bold 34px Arial";
+  x.fillText("Investigación: " + ac1 + " de " + eventos.length + " aciertos", W / 2, 935);
+  x.fillText("Respuesta: " + ac2 + " de " + items2.length + " aciertos", W / 2, 990);
+  x.fillText("Errores: " + errores, W / 2, 1045);
+  x.fillStyle = "#5b6b7f"; x.font = "28px Arial";
+  x.fillText(new Date().toLocaleString("es-CO"), W / 2, 1130);
+  x.fillStyle = "#138a44"; x.font = "bold 30px Arial";
+  x.fillText("Adjunta esta imagen en el grupo de WhatsApp", W / 2, 1255);
+  x.fillStyle = "#5b6b7f"; x.font = "24px Arial";
+  x.fillText("Todos los datos y personajes de este ejercicio son ficticios", W / 2, 1305);
+}
+
+$("btnDescargar").onclick = function () {
+  var cv = $("lienzo");
+  var limpio = nombre.replace(/[^A-Za-z0-9ÁÉÍÓÚÑáéíóúñ]+/g, "_");
+  cv.toBlob(function (blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "Puntaje_" + limpio + ".png";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }, "image/png");
+};
+
+$("btnCopiar").onclick = function () {
+  var txt = "Participante: " + nombre + " - Puntaje: " + puntos + "/" + MAX + "\n\nPara pensar:\n";
+  for (var i = 0; i < PREGUNTAS.length; i++) { txt = txt + (i + 1) + ". " + PREGUNTAS[i] + "\n"; }
+  function listo() { $("copiado").textContent = " Copiado. Péguelo en WhatsApp y responda."; }
+  function respaldo() {
+    var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); listo(); } catch (e) { $("copiado").textContent = " No se pudo copiar; seleccione y copie el texto manualmente."; }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(listo, respaldo); } else { respaldo(); }
+};
+</script>
+</body>
+</html>

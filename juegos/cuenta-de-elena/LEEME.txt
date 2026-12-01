@@ -1,0 +1,34 @@
+LA CUENTA DE ELENA - Simulador educativo de ciberseguridad (Ejercicio 5 / Dia 4)
+
+Contenido: index.html (archivo unico, sin dependencias, sin servidores, sin guardar datos).
+Elena Ejemplo, la empresa, las cuentas, correos, telefonos y datos: todos ficticios. No se revisa ninguna cuenta real.
+
+FUNCIONAMIENTO
+- El participante es analista de guardia. Elena recibio un aviso de inicio de sesion desde un dispositivo nuevo.
+- PARTE 1 - INVESTIGACION: perfil de Elena + 12 eventos del registro de actividad (6 normales y 6 sospechosos).
+  Para cada uno decide: "Es normal" o "Es sospechoso". Al entregar ve el porque de cada evento.
+- PARTE 2 - RESPUESTA: panel de la cuenta con 12 elementos (sesion, metodos de recuperacion, reglas de correo,
+  aplicaciones conectadas, verificacion en dos pasos y 3 acciones). Para cada uno elige entre 2 opciones.
+  El orden de las dos opciones cambia al azar en cada intento.
+- Puntaje: ACIERTO +5 | ERROR -5. 24 decisiones, todas puntuan. Maximo 120 (el minimo mostrado es 0).
+  El resultado muestra la cuenta completa ("Asi se calculo: ...").
+- Sin cronometro. Puede cambiar de opinion hasta entregar cada parte.
+- Al final: resultado, "Lo que quedo pendiente en la cuenta de Elena", imagen descargable con el nombre,
+  bitacora de decisiones, 5 reglas de oro y 5 preguntas "Para pensar" para WhatsApp.
+
+INSTALACION EN GITHUB
+1. Copie esta carpeta completa (cuenta-de-elena) dentro de su carpeta "Juegos" del repositorio.
+2. Suba los cambios (commit y push).
+3. Con GitHub Pages activo, la direccion queda asi:
+   https://USUARIO.github.io/REPOSITORIO/Juegos/cuenta-de-elena/
+   (Respete mayusculas y minusculas: GitHub Pages las distingue.)
+
+ENLACE EN GOOGLE SITES
+- Inserte un boton o texto con enlace y pegue la direccion anterior (recomendado: abre en pestana nueva).
+
+CONFIGURACION RAPIDA (inicio del bloque <script> de index.html)
+- TITULO_CURSO y NOMBRE_EJERCICIO: textos de la imagen del puntaje.
+- PTS_ACIERTO y PTS_ERROR: puntos de cada decision (el maximo se recalcula solo).
+- PREGUNTAS: las 5 preguntas de "Para pensar".
+- eventos: los 12 eventos de la Parte 1 (s = 0 normal, 1 sospechoso).
+- items2: los 12 elementos de la Parte 2 (ok = indice de la opcion correcta, 0 o 1).
