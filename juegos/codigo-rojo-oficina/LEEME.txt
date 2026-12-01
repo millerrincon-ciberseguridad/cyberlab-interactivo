@@ -1,0 +1,38 @@
+CODIGO ROJO EN LA OFICINA - Simulador educativo de ciberseguridad (Ejercicio 7)
+
+Contenido: index.html (archivo unico, sin dependencias, sin servidores, sin guardar datos).
+Empresa Ejemplo S.A.S., Sandra, los equipos y los datos: todos ficticios. No hay ningun programa danino real
+y el ejercicio NO ensena a crear ni usar software malicioso: solo a responder a un incidente.
+
+FUNCIONAMIENTO
+- El participante es el responsable de guardia de un plan de respuesta a incidentes. Lunes 8:03 a. m.: Sandra,
+  de Contabilidad, reporta archivos cifrados (ransomware). 4 fases x 3 decisiones = 12 decisiones:
+    Fase 1 Deteccion y aislamiento | Fase 2 Escalamiento y contencion |
+    Fase 3 Comunicacion, decision y reporte | Fase 4 Recuperacion y lecciones.
+- En cada decision hay 4 respuestas (una de cada tipo), que se mezclan al azar:
+    MEJOR RESPUESTA +10 | ACEPTABLE +5 | DEBIL 0 | PELIGROSA -5. Maximo 120 (el minimo mostrado es 0).
+- MAPA DE LA OFICINA (12 puntos: equipos, servidores y servidor de copias). Muestra cuantos equipos se cifran
+  segun las decisiones de las fases 1 y 2 y el estado de las copias de seguridad. El mapa NO suma ni resta puntos:
+  solo ilustra consecuencias. Copias: aisladas y seguras | conectadas, en riesgo | perdidas.
+- Sin cronometro. Al final: resultado por fase, "Como termino el incidente", "Lo que habria pasado con sus decisiones",
+  imagen descargable con el nombre, bitacora, 5 reglas de oro y 5 preguntas "Para pensar" para WhatsApp.
+- Base de las respuestas: guia #StopRansomware de CISA (aislar de la red; apagar solo si no se puede desconectar;
+  avisar por canal alterno como el telefono; restaurar desde copias limpias en entorno limpio), posicion del FBI
+  de no pagar rescates y backups desconectados de la red. En Colombia: reporte a la SIC por incidentes con datos
+  personales y denuncia ante el CAI Virtual de la Policia.
+
+INSTALACION EN GITHUB
+1. Copie esta carpeta completa (codigo-rojo-oficina) dentro de su carpeta "Juegos" del repositorio.
+2. Suba los cambios (commit y push).
+3. Con GitHub Pages activo, la direccion queda asi:
+   https://USUARIO.github.io/REPOSITORIO/Juegos/codigo-rojo-oficina/
+   (Respete mayusculas y minusculas: GitHub Pages las distingue.)
+
+ENLACE EN GOOGLE SITES
+- Inserte un boton o texto con enlace y pegue la direccion anterior (recomendado: abre en pestana nueva).
+
+CONFIGURACION RAPIDA (inicio del bloque <script> de index.html)
+- TITULO_CURSO y NOMBRE_EJERCICIO: textos de la imagen del puntaje.
+- PUNTOS: puntos de cada tipo de respuesta (el maximo se recalcula solo).
+- PREGUNTAS: las 5 preguntas de "Para pensar".
+- turnos: las 12 decisiones (cada una debe conservar una respuesta de cada tipo b, a, w, d; ef = equipos que se cifran).

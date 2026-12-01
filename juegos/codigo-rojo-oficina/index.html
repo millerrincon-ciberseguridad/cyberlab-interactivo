@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Código rojo en la oficina - Ciberseguridad para Todos</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; background: #f1eeee; color: #1d2b3a; margin: 0; }
+.aviso { background: #fff3cd; color: #664d03; text-align: center; padding: 8px; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ecd98a; }
+.pantalla { display: none; }
+.pantalla.activa { display: block; }
+.marco { max-width: 820px; margin: 0 auto; padding: 14px; }
+.tarjeta { background: #fff; border: 1px solid #ddd3d3; border-radius: 14px; padding: 22px; margin-top: 14px; box-shadow: 0 2px 8px rgba(80,30,30,.08); }
+h1 { margin: 0 0 6px 0; font-size: 28px; color: #9b1c12; }
+h2 { margin-top: 0; color: #12365f; }
+h3 { color: #12365f; margin: 14px 0 6px 0; }
+.sub { color: #5b6b7f; margin-top: 0; }
+.reglas li { margin-bottom: 8px; line-height: 1.4; }
+.alcance { background: #e8f7ee; border-left: 5px solid #2e9e5b; padding: 12px 14px; border-radius: 6px; margin: 14px 0; font-size: 14px; line-height: 1.5; color: #124a2a; }
+.wa { background: #e9f9ef; border: 2px dashed #25a85a; padding: 14px; border-radius: 8px; margin: 14px 0; font-size: 15px; line-height: 1.5; color: #0d3d22; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 8px 0; }
+.chip { display: inline-block; font-size: 12px; font-weight: bold; padding: 5px 10px; border-radius: 8px; color: #fff; }
+.c-b { background: #1e8a4c; }
+.c-a { background: #0f7f86; }
+.c-w { background: #6b7a8c; }
+.c-d { background: #b42318; }
+label { font-weight: bold; display: block; margin-top: 18px; }
+input[type=text] { width: 100%; padding: 12px; margin-top: 6px; border-radius: 8px; border: 1px solid #b8c4d4; font-size: 17px; color: #1d2b3a; }
+input[type=text]:focus { outline: 2px solid #12365f; border-color: #12365f; }
+button { padding: 11px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin: 6px 6px 0 0; }
+.grande { background: #12365f; color: #fff; font-size: 17px; padding: 14px 26px; margin-top: 18px; }
+.b4 { background: #e3e9f2; color: #1d2b3a; }
+.b5 { background: #1faa59; color: #fff; }
+#error { color: #b42318; margin-top: 8px; min-height: 18px; font-size: 14px; }
+.barra { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #7d150e; color: #fff; flex-wrap: wrap; gap: 8px; font-size: 14px; box-shadow: 0 2px 6px rgba(80,20,20,.3); }
+
+/* ===== Mapa de la oficina ===== */
+.mapa-cab { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.mapa-cab h3 { margin: 0; }
+.cont { display: flex; gap: 8px; flex-wrap: wrap; }
+.cont span { font-size: 13px; font-weight: bold; padding: 5px 10px; border-radius: 8px; background: #eef1f6; border: 1px solid #c9d2df; }
+.cont .rojo { background: #fbdcdc; border-color: #e5a7a1; color: #7a1212; }
+.cont .verde { background: #d4f4dd; border-color: #8fd2a5; color: #12532b; }
+.cont .amar { background: #fff0c2; border-color: #e6cd7a; color: #6b4a00; }
+.mapa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.nodo { border: 2px solid; border-radius: 10px; padding: 8px 6px; text-align: center; font-size: 12px; line-height: 1.3; transition: background .4s, border-color .4s; }
+.nodo .i { font-size: 24px; display: block; }
+.nodo .n { font-weight: bold; display: block; margin-top: 2px; }
+.nodo .e { display: block; margin-top: 2px; font-size: 11px; }
+.nodo.ok { background: #e6f7ec; border-color: #1e8a4c; color: #12532b; }
+.nodo.inf { background: #fbdcdc; border-color: #b42318; color: #7a1212; }
+.nodo.nuevo { animation: pulso .9s ease 2; }
+.nodo.cs-seguras { background: #e3f1fb; border-color: #1769c2; color: #0e3c6e; }
+.nodo.cs-riesgo { background: #fff0c2; border-color: #d6a21a; color: #6b4a00; }
+.nodo.cs-perdidas { background: #fbdcdc; border-color: #b42318; color: #7a1212; }
+@keyframes pulso { 0% { transform: scale(1); } 50% { transform: scale(1.08); box-shadow: 0 0 12px rgba(180,35,24,.6); } 100% { transform: scale(1); } }
+.nota-mapa { font-size: 12px; color: #5b6b7f; margin-top: 8px; line-height: 1.45; }
+
+/* ===== Decisión ===== */
+.fase-banner { background: #fff3f0; border-left: 5px solid #b42318; border-radius: 8px; padding: 12px 14px; font-size: 14px; line-height: 1.5; margin-top: 14px; }
+.fase-banner b { color: #7d150e; }
+.evento { background: #fff7e0; border: 1px solid #ecd98a; border-radius: 8px; padding: 9px 12px; font-size: 13.5px; line-height: 1.45; margin: 10px 0; color: #664d03; }
+.hora { display: inline-block; background: #12365f; color: #fff; font-size: 12px; font-weight: bold; padding: 4px 9px; border-radius: 6px; margin-right: 6px; }
+.fase-et { font-size: 12px; font-weight: bold; color: #7d150e; text-transform: uppercase; letter-spacing: .3px; }
+.ctx { font-size: 15px; line-height: 1.55; margin: 10px 0; }
+.preg { font-weight: bold; font-size: 16px; margin: 12px 0 8px 0; color: #12365f; }
+.opc { display: block; width: 100%; text-align: left; background: #f3f7fc; border: 2px solid #c5d3e4; color: #1d2b3a; font-weight: normal; font-size: 15px; line-height: 1.4; padding: 11px 13px; margin: 0 0 8px 0; }
+.opc:hover:not(:disabled) { border-color: #12365f; background: #e8f1fd; }
+.opc:disabled { cursor: default; opacity: 1; }
+.opc.sel-b { border-color: #1e8a4c; background: #d4f4dd; font-weight: bold; }
+.opc.sel-a { border-color: #0f7f86; background: #dbf1f2; font-weight: bold; }
+.opc.sel-w { border-color: #6b7a8c; background: #e8edf4; font-weight: bold; }
+.opc.sel-d { border-color: #b42318; background: #fbdcdc; font-weight: bold; }
+.opc.era { border-color: #1e8a4c; border-style: dashed; background: #f3fbf6; }
+.fb { margin-top: 12px; border-radius: 12px; padding: 14px 16px; line-height: 1.5; font-size: 14.5px; border: 2px solid; }
+.fb-b { background: #e6f7ec; border-color: #1e8a4c; }
+.fb-a { background: #e3f4f5; border-color: #0f7f86; }
+.fb-w { background: #eef1f5; border-color: #6b7a8c; }
+.fb-d { background: #fdeceb; border-color: #b42318; }
+.fb .chip { margin-bottom: 8px; }
+.fb .mejor { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #9aa8b8; font-size: 13.5px; }
+.fb .mapa-ef { margin-top: 8px; font-size: 13.5px; font-weight: bold; }
+.zona { text-align: center; }
+
+/* ===== Resultado ===== */
+.resultado-cab { text-align: center; }
+.punt { font-size: 56px; font-weight: bold; color: #9b1c12; margin: 4px 0; }
+.resumen-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.resumen-chips span { background: #f6eeee; border: 1px solid #ddc9c9; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: bold; }
+.cuenta { background: #f6eeee; border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.6; margin-top: 12px; text-align: left; }
+.pend-ok { background: #e6f7ec; border-left: 5px solid #1e8a4c; padding: 12px 14px; border-radius: 6px; line-height: 1.6; font-size: 15px; }
+.pend-mal { background: #fdeceb; border-left: 5px solid #b42318; padding: 12px 14px; border-radius: 6px; line-height: 1.55; font-size: 14px; }
+.pend-mal div { margin-top: 6px; }
+canvas { max-width: 100%; width: 320px; border: 1px solid #ddd3d3; border-radius: 10px; display: block; margin: 10px auto; }
+table.tab { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+table.tab th, table.tab td { border: 1px solid #ddd3d3; padding: 6px 8px; text-align: left; vertical-align: top; line-height: 1.4; }
+table.tab th { background: #f3e6e6; color: #7d150e; }
+.preguntas li, .oro li { margin-bottom: 10px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="aviso">SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD – PERSONAJES, EMPRESA Y DATOS FICTICIOS – NO SE GUARDA NI SE ENVÍA NINGÚN DATO</div>
+
+<!-- PORTADA -->
+<div class="pantalla activa" id="portada">
+  <div class="marco">
+    <div class="tarjeta">
+      <h1>Código rojo en la oficina</h1>
+      <p class="sub">Ciberseguridad para Todos · Ejercicio individual</p>
+      <p>Es <b>lunes, 8:03 a. m.</b> en <b>Empresa Ejemplo S.A.S.</b> y usted es el/la <b>responsable de guardia</b> del plan de respuesta a incidentes. Suena su teléfono: <b>Sandra</b>, de Contabilidad, dice que sus archivos aparecieron <b>cifrados</b> y que una pantalla exige un pago. Empieza un incidente de <i>ransomware</i>. Usted tomará <b>12 decisiones</b>, desde los primeros minutos hasta la recuperación, mientras un <b>mapa de la oficina</b> le muestra qué equipos se van cifrando según lo que decida.</p>
+
+      <div class="alcance">
+        <b>Alcance del ejercicio:</b> es una simulación 100 % local. La empresa, las personas, los equipos y los datos son <b>inventados</b>. <b>No hay ningún programa dañino real</b>, no se le pide ninguna contraseña ni dato real y el ejercicio <b>no enseña a crear ni a usar</b> software malicioso: solo a <b>responder</b> a un incidente. Su nombre solo se usa para mostrarlo en su resultado. No se guarda ni se envía a ningún sitio.
+      </div>
+
+      <h2>Reglas</h2>
+      <ol class="reglas">
+        <li>El incidente tiene <b>4 fases</b> y <b>12 decisiones</b> (3 por fase). No hay cronómetro, pero en un incidente real cada minuto cuenta.</li>
+        <li>En cada decisión verá <b>4 posibles respuestas</b>, mezcladas al azar. Elija la que usted daría. La decisión es definitiva.</li>
+        <li><b>Así se califica cada respuesta:</b>
+          <div class="chips">
+            <span class="chip c-b">MEJOR RESPUESTA: +10</span>
+            <span class="chip c-a">ACEPTABLE: +5</span>
+            <span class="chip c-w">DÉBIL: 0</span>
+            <span class="chip c-d">PELIGROSA: −5</span>
+          </div>
+          En cada decisión hay <b>una sola respuesta de cada tipo</b>. Al elegir verá enseguida qué tipo era y por qué. El máximo es <b>120 puntos</b> y el mínimo que se muestra es 0.
+        </li>
+        <li><b>El mapa de la oficina no suma ni resta puntos:</b> solo ilustra las consecuencias de sus decisiones (cuántos equipos quedan cifrados y si las copias de seguridad se salvan). Lo que cuenta para su puntaje son las 12 respuestas.</li>
+        <li>Al final verá su <b>puntaje</b>, <b>cómo terminó el incidente</b>, <b>lo que habría pasado</b> con sus decisiones y una <b>imagen con su nombre y resultado</b>.</li>
+        <li><b>Para acreditar su participación:</b> responda las 5 preguntas de reflexión en el <b>grupo de WhatsApp del curso</b>, adjuntando la imagen de su puntaje.</li>
+      </ol>
+
+      <label for="nombre">Escriba su nombre completo</label>
+      <input type="text" id="nombre" maxlength="40" placeholder="Ej.: María Pérez" autocomplete="off">
+      <div id="error"></div>
+      <button class="grande" id="btnComenzar">Atender la llamada</button>
+    </div>
+  </div>
+</div>
+
+<!-- JUEGO -->
+<div class="pantalla" id="juego">
+  <div class="barra">
+    <div>Participante: <b id="barraNombre"></b></div>
+    <div id="barraFase">Fase 1 de 4</div>
+    <div>Decisión: <b id="barraDec">1</b> de 12</div>
+    <div>Puntos: <b id="barraPuntos">0</b></div>
+  </div>
+  <div class="marco">
+    <div class="tarjeta" id="tarjMapa">
+      <div class="mapa-cab">
+        <h3>🏢 Estado de la oficina</h3>
+        <div class="cont"><span class="rojo" id="cEquipos"></span><span id="cCopias"></span></div>
+      </div>
+      <div class="mapa-grid" id="mapa"></div>
+      <div class="nota-mapa">El mapa es solo una ilustración de las consecuencias: <b>no suma ni resta puntos</b>.</div>
+    </div>
+
+    <div class="fase-banner" id="faseBanner" style="display:none"></div>
+
+    <div class="tarjeta" id="tarjDec">
+      <div class="fase-et" id="faseEt"></div>
+      <div class="evento" id="evento" style="display:none"></div>
+      <div><span class="hora" id="hora"></span></div>
+      <div class="ctx" id="ctx"></div>
+      <div class="preg" id="preg"></div>
+      <div id="lista"></div>
+      <div id="feedback"></div>
+      <div class="zona" id="zonaSig"></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pantalla" id="final">
+  <div class="marco">
+    <div class="tarjeta resultado-cab">
+      <h2 id="resTitulo"></h2>
+      <p class="sub">Participante: <b id="resNombre"></b></p>
+      <div class="punt" id="resPuntos"></div>
+      <p id="resDetalle"></p>
+      <div class="resumen-chips" id="resChips"></div>
+      <div class="cuenta" id="resCuenta"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Cómo terminó el incidente</h2>
+      <div class="mapa-cab"><div class="cont"><span class="rojo" id="rEquipos"></span><span id="rCopias"></span></div></div>
+      <div class="mapa-grid" id="mapaFinal"></div>
+      <p class="nota-mapa" id="rTexto"></p>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Lo que habría pasado con sus decisiones</h2>
+      <div id="pendiente"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su imagen de puntaje</h2>
+      <canvas id="lienzo" width="1080" height="1350"></canvas>
+      <div style="text-align:center">
+        <button class="b5" id="btnDescargar">Descargar imagen de mi puntaje</button>
+        <p class="sub" style="font-size:13px">Si el botón no descarga la imagen en su celular, mantenga presionada la imagen y guárdela, o tome una captura de pantalla.</p>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su bitácora de decisiones</h2>
+      <table class="tab" id="tabla"></table>
+    </div>
+
+    <div class="tarjeta">
+      <h2>5 reglas de oro ante un incidente</h2>
+      <ol class="oro">
+        <li><b>Desconecte, no improvise:</b> aísle de la red el equipo afectado (cable y Wi-Fi) sin apagarlo ni reiniciarlo, salvo que no pueda desconectarlo, y no toque nada más.</li>
+        <li><b>Avise de inmediato por un canal alterno</b> (teléfono) a Seguridad o TI y al comité de crisis, por si el correo está comprometido.</li>
+        <li><b>No pague ni responda al atacante</b> sin consultar a Seguridad, al área jurídica y a las autoridades.</li>
+        <li><b>Proteja las copias de seguridad:</b> desconectadas de la red, verificadas y probadas. Restaure solo desde copias limpias y en equipos limpios.</li>
+        <li><b>Documente, reporte y no castigue a quien avisa:</b> avisar rápido es lo que más reduce el daño.</li>
+      </ol>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Para pensar</h2>
+      <ol class="preguntas" id="preguntas"></ol>
+      <div class="wa">
+        <b>Responde a estas preguntas en el grupo de WhatsApp adjuntando esta imagen de tu puntaje para acreditar tu participación en el ejercicio.</b>
+      </div>
+      <div style="text-align:center">
+        <button class="b4" id="btnCopiar">Copiar las preguntas</button>
+        <span id="copiado" class="sub" style="font-size:13px"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIGURACIÓN (puede editarse sin tocar el resto) ===== */
+var TITULO_CURSO = "Ciberseguridad para Todos";
+var NOMBRE_EJERCICIO = "Código rojo en la oficina";
+var PUNTOS = { b: 10, a: 5, w: 0, d: -5 };
+var ETIQUETA = { b: "MEJOR RESPUESTA", a: "ACEPTABLE", w: "DÉBIL", d: "PELIGROSA" };
+var PREGUNTAS = [
+  "¿Qué decisión de los primeros minutos (8:03 a 8:10) le pareció más difícil y por qué importa tanto actuar rápido y con orden al principio de un incidente?",
+  "¿Cuál fue su respuesta más débil o peligrosa y qué haría distinto ahora que conoce la explicación?",
+  "En su trabajo o en su casa, ¿dónde están las copias de seguridad de lo importante, están desconectadas del equipo y cuándo comprobó por última vez que se pueden restaurar?",
+  "Si descubre un incidente, ¿a quién avisaría primero y por qué canal? ¿Conoce hoy el número de emergencia de TI o de Seguridad de su organización?",
+  "¿Cómo puede contribuir a que, en su equipo, avisar rápido de un error o de una sospecha no se castigue sino que se agradezca?"
+];
+
+var FASES = ["Fase 1 · Detección y aislamiento", "Fase 2 · Escalamiento y contención", "Fase 3 · Comunicación, decisión y reporte", "Fase 4 · Recuperación y lecciones"];
+var FASE_TXT = [
+  "<b>Fase 1 · Detección y aislamiento.</b> Los primeros minutos deciden cuánto se propaga el ataque. Mire el mapa: cada decisión puede frenar el avance o dejarlo correr.",
+  "<b>Fase 2 · Escalamiento y contención.</b> Hay que avisar a quien puede actuar, cortar los accesos del atacante y proteger las copias de seguridad.",
+  "",
+  "<b>Fase 4 · Recuperación y lecciones.</b> Ahora se trata de volver a operar sin reinfectarse y de aprender del caso."
+];
+
+/* Mapa: 12 puntos de la oficina. Se cifran en este orden. */
+var NODOS = [
+  { n: "Contabilidad 1", i: "🖥️" }, { n: "Contabilidad 2", i: "🖥️" }, { n: "Servidor de archivos", i: "🗄️" },
+  { n: "Ventas 1", i: "🖥️" }, { n: "Ventas 2", i: "🖥️" }, { n: "Talento Humano", i: "🖥️" },
+  { n: "Gerencia", i: "🖥️" }, { n: "Recepción", i: "🖥️" }, { n: "Compras", i: "🖥️" },
+  { n: "TI", i: "🖥️" }, { n: "Servidor de nómina", i: "🗄️" }, { n: "Servidor de copias", i: "💾" }
+];
+
+/* ===== DECISIONES (todo ficticio)
+   ef = nuevos equipos cifrados según el tipo de respuesta | op: t = texto, c = tipo (b, a, w, d), why = explicación, cons = lo que habría pasado ===== */
+var turnos = [
+ { f: 0, hora: "Lunes · 8:03 a. m.", ef: { b: 0, a: 0, w: 2, d: 1 },
+   ctx: "Suena su teléfono de guardia. Es Sandra, de Contabilidad: «En mi pantalla apareció un mensaje que dice que mis archivos fueron cifrados y que tengo que pagar para recuperarlos. Todos mis documentos tienen una extensión rara. ¡Estoy asustada!». Es la primera señal del incidente.",
+   preg: "¿Qué le indica a Sandra que haga?",
+   op: [
+    { c: "b", t: "Que desconecte el cable de red y el Wi-Fi del equipo, sin apagarlo ni reiniciarlo, y que no toque nada más.",
+      why: "Desconectar de la red corta el avance hacia otros equipos y conserva la evidencia que está en la memoria del equipo. Es el primer paso de la contención." },
+    { c: "a", t: "Que apague el equipo con el botón de encendido y se quede atenta a las nuevas instrucciones que usted le dé.",
+      why: "Apagar también frena el avance, pero se pierde evidencia valiosa que está en la memoria. Es la alternativa cuando no se puede desconectar; lo ideal era desconectar de la red sin apagar.",
+      cons: "Se perdió evidencia útil para investigar cómo entró el ataque." },
+    { c: "w", t: "Que espere unos minutos a ver si el mensaje desaparece solo y mientras tanto siga trabajando en otros archivos.",
+      why: "Esperar le regala tiempo al ataque: mientras el equipo siga conectado, el cifrado puede avanzar hacia otras carpetas y equipos.",
+      cons: "El cifrado siguió avanzando por la red mientras se esperaba." },
+    { c: "d", t: "Que haga clic en el enlace del mensaje para ver cuánto piden y cómo contactar a quienes lo enviaron, antes de decidir nada.",
+      why: "Nunca se interactúa con el mensaje ni con el enlace del atacante: puede traer más software dañino y confirma que el equipo está activo y atendido.",
+      cons: "Interactuó con el enlace del atacante, lo que pudo agravar el incidente." }
+   ] },
+ { f: 0, hora: "Lunes · 8:06 a. m.", ef: { b: 0, a: 1, w: 1, d: 2 },
+   ctx: "Sandra ya desconectó el equipo. Recuerda algo: poco antes de ver el mensaje abrió un adjunto de un correo de «Facturación», de un remitente que no conocía. El correo sigue en su buzón y también llegó a otros compañeros.",
+   preg: "¿Qué hace con ese correo?",
+   op: [
+    { c: "b", t: "Pide que nadie lo abra, lo borre ni lo reenvíe: se anotan remitente y hora y se guarda como evidencia.",
+      why: "El correo es la pista del origen. Conservarlo sin abrirlo permite a Seguridad analizarlo y retirarlo de todos los buzones." },
+    { c: "a", t: "Anota remitente y hora, y lo borra del buzón de Sandra para que ella no vuelva a abrirlo por error ni lo reenvíe.",
+      why: "Protege a Sandra, pero borrarlo destruye evidencia y no lo retira de los buzones de los demás.",
+      cons: "Se perdió evidencia y el correo siguió en los buzones de otros compañeros." },
+    { c: "w", t: "No hace nada con el correo por ahora; ya se revisará cuando pase la emergencia y haya más calma.",
+      why: "El correo sigue en los buzones de otros compañeros y cualquiera puede abrir el adjunto.",
+      cons: "Otros compañeros pudieron abrir el mismo adjunto." },
+    { c: "d", t: "Lo reenvía a todo el equipo con la advertencia de que no abran el adjunto, para que lo tengan presente.",
+      why: "Reenviar un correo malicioso lo multiplica: basta que alguien abra el adjunto por curiosidad. Se reporta a Seguridad, no se reenvía.",
+      cons: "Distribuyó el correo malicioso a todo el equipo." }
+   ] },
+ { f: 0, hora: "Lunes · 8:10 a. m.", ef: { b: 0, a: 0, w: 2, d: 1 }, auto: 2,
+   autoMsg: "⚠ Mientras usted atendía, el cifrado avanzó: ya afectó a Contabilidad 2 y al servidor de archivos.",
+   ctx: "Dos compañeros más escriben: no pueden abrir archivos del servidor compartido, que ahora aparecen con una extensión extraña. Hay que contener el incidente antes de que alcance más equipos.",
+   preg: "¿Qué decide?",
+   op: [
+    { c: "b", t: "Pide a TI que aísle de la red los equipos y servidores afectados y que no formatee ni restaure nada todavía.",
+      why: "Aislar lo afectado frena la propagación sin destruir evidencia. No se formatea ni se restaura todavía, porque primero hay que saber qué pasó." },
+    { c: "a", t: "Pide a todo el personal que apague sus computadores hasta que se aclare qué está pasando en la red.",
+      why: "Apagar todo frena la propagación, pero paraliza la operación entera y pierde evidencia; no es necesario si se puede aislar solo lo afectado.",
+      cons: "La empresa paró por completo y se perdió evidencia que estaba en memoria." },
+    { c: "w", t: "Pide que todos sigan trabajando con normalidad mientras se reúne más información sobre lo ocurrido y se decide qué hacer.",
+      why: "Mientras tanto, el cifrado sigue avanzando por la red compartida.",
+      cons: "El ataque siguió propagándose por la red compartida." },
+    { c: "d", t: "Pide reiniciar el servidor de archivos para que los equipos vuelvan a abrir los documentos con normalidad.",
+      why: "Reiniciar no deshace el cifrado y puede dañar evidencia o activar más procesos del programa dañino.",
+      cons: "El reinicio no recuperó nada y dañó evidencia." }
+   ] },
+ { f: 1, hora: "Lunes · 8:14 a. m.", ef: { b: 0, a: 1, w: 2, d: 2 },
+   ctx: "Ya está claro que no es una falla aislada. Hay que alertar a quienes pueden actuar. Usted sospecha que el correo corporativo podría estar comprometido y que el atacante podría estar vigilando las comunicaciones.",
+   preg: "¿Cómo escala el incidente?",
+   op: [
+    { c: "b", t: "Llama por teléfono al número de emergencia de Seguridad y activa el comité de crisis, sin depender del correo.",
+      why: "Cuando el correo o la red pueden estar comprometidos, se avisa por un canal alterno, como una llamada, y se activa el plan de respuesta. Así no se alerta al atacante y se gana tiempo." },
+    { c: "a", t: "Envía un correo a Seguridad de la Información con todo lo que sabe hasta este momento sobre el incidente.",
+      why: "Avisar por correo es mejor que no avisar, pero si el correo está comprometido, el mensaje puede demorarse o ser visto por quien ataca.",
+      cons: "El aviso pudo demorarse o ser visto por quien estaba atacando." },
+    { c: "w", t: "Avisa solo a su jefe directo y espera a que él decida a quién más hay que informar en la empresa.",
+      why: "Una cadena de avisos lenta hace que el comité de crisis y Seguridad se enteren tarde, y el ataque sigue.",
+      cons: "Seguridad y la dirección se enteraron tarde." },
+    { c: "d", t: "Intenta resolverlo por su cuenta, sin avisar a la dirección, para no alarmar a nadie ni generar pánico en la empresa.",
+      why: "Ocultar el incidente lo agrava: nadie con autoridad toma decisiones y se pierde un tiempo crítico.",
+      cons: "El incidente se manejó sin autoridad ni recursos y se agravó." }
+   ] },
+ { f: 1, hora: "Lunes · 8:18 a. m.", ef: { b: 0, a: 1, w: 1, d: 2 },
+   ctx: "Seguridad sospecha que, antes de cifrar, el atacante pudo robar contraseñas de Sandra y de cuentas de administración. Hay que cortar ese acceso para que no vuelva a entrar.",
+   preg: "¿Qué se hace con las credenciales?",
+   op: [
+    { c: "b", t: "Cambiar las contraseñas de las cuentas afectadas y de administración desde un equipo limpio y cerrar las sesiones abiertas.",
+      why: "Si hay credenciales robadas, el atacante podría volver. Se cambian desde un equipo no afectado y se cierran las sesiones; idealmente se activa también la verificación en dos pasos." },
+    { c: "a", t: "Cambiar únicamente la contraseña de Sandra, desde un equipo limpio, y seguir adelante con los demás pendientes.",
+      why: "Es un buen primer paso, pero se dejan expuestas las cuentas de administración que el atacante también pudo ver.",
+      cons: "Las cuentas de administración siguieron expuestas." },
+    { c: "w", t: "Esperar a que termine toda la investigación para tocar cualquier contraseña, y así no perder pistas del ataque.",
+      why: "Mientras se investiga, el atacante conserva el acceso a las cuentas.",
+      cons: "El atacante conservó el acceso a las cuentas." },
+    { c: "d", t: "Cambiar las contraseñas desde el computador infectado de Sandra, para ahorrar tiempo en el proceso de contención.",
+      why: "Un equipo infectado puede registrar lo que se escribe en él: las contraseñas nuevas quedarían en manos del atacante.",
+      cons: "Las contraseñas nuevas quedaron en manos del atacante." }
+   ] },
+ { f: 1, hora: "Lunes · 8:22 a. m.", ef: { b: 0, a: 1, w: 2, d: 0 },
+   ctx: "La recuperación depende de las copias de seguridad. El servidor de copias está conectado a la misma red que los equipos afectados, y muchos programas de este tipo buscan las copias para cifrarlas o borrarlas.",
+   preg: "¿Qué hace con las copias de seguridad?",
+   op: [
+    { c: "b", t: "Aislar el servidor de copias de la red y verificar, en un entorno limpio, que estén sanas antes de usarlas.",
+      why: "Las copias son la mejor salida: se protegen primero, aislándolas de la red, y se comprueba que estén limpias antes de restaurar." },
+    { c: "a", t: "Confirmar cuál es la última copia disponible, dejando el servidor de copias conectado por ahora.",
+      why: "Saber cuál es la última copia sirve, pero con el servidor conectado el programa dañino puede llegar también a las copias.",
+      cons: "Las copias quedaron expuestas a que el ataque las alcanzara." },
+    { c: "w", t: "Dejar que el servidor de copias siga funcionando con normalidad y revisarlo más adelante, cuando haya más tiempo y calma.",
+      why: "Si las copias están conectadas, el ataque puede cifrarlas también, y entonces no habría de dónde recuperar.",
+      cons: "Las copias quedaron en riesgo de cifrarse también." },
+    { c: "d", t: "Borrar las copias antiguas para liberar espacio y lanzar una copia nueva de los archivos ya cifrados.",
+      why: "Borrar copias buenas y guardar encima archivos cifrados destruye la mejor opción de recuperación.",
+      cons: "Perdió las copias buenas: sin ellas, recuperar es mucho más lento y difícil." }
+   ] },
+ { f: 2, hora: "Lunes · 8:30 a. m.", ef: { b: 0, a: 0, w: 0, d: 0 },
+   ctx: "En el servidor aparece una nota: exige un pago en criptomonedas en 48 horas y amenaza con publicar los archivos. La gerencia, nerviosa, le pregunta: «¿Pagamos?».",
+   preg: "¿Qué recomienda?",
+   op: [
+    { c: "b", t: "No pagar ni responder por ahora; decidir con el comité de crisis, Jurídica y las autoridades, priorizando las copias.",
+      why: "Pagar no garantiza recuperar los archivos, no impide que publiquen datos ya robados y financia al delito. Se decide con el comité, Jurídica y las autoridades, y se prioriza la recuperación desde copias." },
+    { c: "a", t: "No responder por ahora y esperar a que Seguridad indique qué hacer, sin reunir todavía al comité de crisis ni a nadie más.",
+      why: "No responder es correcto, pero esperar sin un plan retrasa las decisiones: conviene reunir ya al comité de crisis y a Jurídica.",
+      cons: "Se demoró la decisión por no tener un plan claro." },
+    { c: "w", t: "Que la gerencia decida sola, sin consultar a Seguridad ni al área jurídica, porque es un asunto de dinero.",
+      why: "Es una decisión con implicaciones legales, financieras y de reputación: no debe tomarse sin Seguridad y Jurídica.",
+      cons: "La decisión se tomó sin criterios técnicos ni legales." },
+    { c: "d", t: "Pagar de inmediato para recuperar los archivos lo antes posible, antes de que venza el plazo que dan.",
+      why: "No hay garantía de recibir una herramienta que funcione, puede haber nuevos cobros y se incentiva el delito. Además, pagar no impide que los datos ya robados se publiquen.",
+      cons: "Habría pagado sin garantía de recuperar nada, y los datos robados podrían publicarse igual." }
+   ] },
+ { f: 2, hora: "Lunes · 8:35 a. m.", ef: { b: 0, a: 0, w: 0, d: 0 },
+   ctx: "Un cliente importante llama: «Su sistema no responde, ¿qué está pasando? ¿Están seguros mis datos?». Hay que comunicar con cuidado, sin inventar y sin dar detalles que ayuden al atacante.",
+   preg: "¿Cómo responde?",
+   op: [
+    { c: "b", t: "Responde por medio del vocero designado: se detectó un incidente, se investiga y se informará lo confirmado.",
+      why: "La comunicación debe ser única, veraz y prudente: se reconoce el incidente, se evitan detalles técnicos que ayuden al atacante y se promete informar lo confirmado." },
+    { c: "a", t: "Pide al cliente que espere una llamada cuando Seguridad confirme qué datos se vieron afectados.",
+      why: "Es prudente esperar a tener datos confirmados, pero conviene dar de inmediato un mensaje breve y veraz y no dejar al cliente sin respuesta.",
+      cons: "El cliente quedó sin información oportuna." },
+    { c: "w", t: "Que cada integrante del equipo responda lo que sepa cuando le pregunten los clientes, para ser ágiles.",
+      why: "Muchas voces generan versiones distintas, rumores y filtración de detalles.",
+      cons: "Circularon versiones distintas y rumores." },
+    { c: "d", t: "Niega que haya un incidente y atribuye la demora a una falla menor, para no perder la confianza del cliente en la empresa.",
+      why: "Negar un incidente es engañar: cuando se sepa, se perderá más confianza y puede haber consecuencias legales.",
+      cons: "Al conocerse la verdad, se perdió la confianza del cliente." }
+   ] },
+ { f: 2, hora: "Lunes · 8:50 a. m.", ef: { b: 0, a: 0, w: 0, d: 0 },
+   ctx: "Seguridad confirma que el servidor de archivos cifrado contenía hojas de nómina y datos de clientes. Hay que dejar todo documentado y cumplir con los reportes.",
+   preg: "¿Qué hace ahora?",
+   op: [
+    { c: "b", t: "Documenta hora y hechos, conserva la evidencia y reporta a las autoridades y, por ser datos personales, a la SIC.",
+      why: "Se documenta todo y se reportan los incidentes que afectan datos personales: la Superintendencia de Industria y Comercio tiene un canal para informar fallas de seguridad en el tratamiento de datos personales. También se denuncia ante las autoridades, por ejemplo en el CAI Virtual de la Policía." },
+    { c: "a", t: "Reporta únicamente a la dirección de la empresa y deja los demás reportes para más adelante, con más calma y tiempo.",
+      why: "El reporte interno es necesario, pero no basta cuando hay datos personales comprometidos.",
+      cons: "Quedaron pendientes los reportes a las autoridades." },
+    { c: "w", t: "Espera a ver si los atacantes publican los datos antes de reportar el incidente a alguien más fuera de la empresa.",
+      why: "Esperar a que los datos se publiquen demora el reporte cuando más importa y puede agravar la situación legal.",
+      cons: "El reporte llegó tarde, cuando el daño ya estaba hecho." },
+    { c: "d", t: "No reporta nada: si nadie se entera del incidente, el problema no crece ni afecta a la empresa ni a sus clientes.",
+      why: "Ocultar un incidente con datos personales es una falta grave: las personas afectadas no pueden protegerse y la empresa se expone a sanciones.",
+      cons: "Las personas afectadas no pudieron protegerse y la empresa quedó expuesta a sanciones." }
+   ] },
+ { f: 3, hora: "Martes · 9:00 a. m.", ef: { b: 0, a: 0, w: 0, d: 0 },
+   ctx: "El ataque quedó contenido. Ahora toca recuperar la operación.",
+   ctxCopias: { seguras: "Las copias aisladas están sanas y verificadas. Ahora toca recuperar la operación.",
+                riesgo: "Las copias quedaron expuestas durante el incidente: hay que verificar con mucho cuidado cuáles siguen sanas antes de usarlas.",
+                perdidas: "Las copias de seguridad se perdieron: la recuperación será mucho más lenta y difícil, y exige cuidado extra." },
+   preg: "¿Cómo se recupera la operación?",
+   op: [
+    { c: "b", t: "Restaura desde copias verificadas y limpias, en equipos reinstalados, y confirma que no queden accesos del atacante.",
+      why: "Se restaura desde copias sanas sobre equipos limpios o reinstalados, y se verifica que no queden accesos del atacante; así no se reinfecta." },
+    { c: "a", t: "Restaura desde copias verificadas, pero sobre los mismos equipos sin reinstalarlos, para volver a operar cuanto antes.",
+      why: "Restaurar sobre los mismos equipos sin reinstalar puede dejar el programa dañino o accesos del atacante.",
+      cons: "Pudo quedar software dañino y reinfectarse." },
+    { c: "w", t: "Espera a que termine toda la investigación para empezar cualquier recuperación, aunque eso tarde semanas.",
+      why: "Esperar semanas mantiene paralizada la operación. La investigación y la recuperación se hacen en paralelo, con orden.",
+      cons: "La operación siguió paralizada durante semanas." },
+    { c: "d", t: "Descarga un programa gratuito de «descifrado» de un foro de Internet para recuperar los archivos más rápido.",
+      why: "Los «descifradores» gratuitos de foros suelen ser más software dañino, o no funcionan. Solo se usan herramientas de fuentes confiables, con apoyo de especialistas y de las autoridades.",
+      cons: "Pudo instalar más software dañino en la empresa." }
+   ] },
+ { f: 3, hora: "Miércoles · 10:00 a. m.", ef: { b: 0, a: 0, w: 0, d: 0 },
+   ctx: "La investigación concluye: el ataque entró por un adjunto malicioso y aprovechó equipos sin actualizaciones pendientes. Hay que cerrar la puerta para que no vuelva a pasar.",
+   preg: "¿Qué se refuerza?",
+   op: [
+    { c: "b", t: "Aplica las actualizaciones pendientes, refuerza el filtro de correo y activa la verificación en dos pasos.",
+      why: "Se corrige la causa de raíz con varias capas: actualizaciones, filtro de correo, doble verificación y permisos mínimos." },
+    { c: "a", t: "Aplica las actualizaciones solo al equipo de Sandra, que fue donde empezó todo el incidente, y da por cerrado el asunto.",
+      why: "El problema de las actualizaciones pendientes afecta a muchos equipos, no solo a uno.",
+      cons: "Otros equipos siguieron con las mismas vulnerabilidades." },
+    { c: "w", t: "Cambia de antivirus por otro producto y da por cerrado el caso, porque ya se recuperó la operación.",
+      why: "Cambiar una herramienta no corrige la causa: el adjunto, las actualizaciones y las contraseñas siguen siendo puertas abiertas.",
+      cons: "Las causas del ataque siguieron abiertas." },
+    { c: "d", t: "Desactiva temporalmente el antivirus y el cortafuegos para que no vuelvan a bloquear el trabajo diario.",
+      why: "Quitar defensas deja la empresa más expuesta que antes del ataque.",
+      cons: "La empresa quedó con menos defensas que antes del ataque." }
+   ] },
+ { f: 3, hora: "Una semana después", ef: { b: 0, a: 0, w: 0, d: 0 },
+   ctx: "Sandra, la compañera que abrió el adjunto, está avergonzada y piensa en renunciar. Pero fue ella quien avisó a los pocos minutos, y eso ayudó a contener el ataque.",
+   preg: "¿Cómo se manejan las lecciones aprendidas?",
+   op: [
+    { c: "b", t: "Se le agradece haber avisado a tiempo, no se buscan culpables y el caso sirve para capacitar y mejorar controles.",
+      why: "Una cultura sin miedo hace que la gente avise rápido, y avisar rápido es lo que más reduce el daño. El caso se convierte en capacitación para todos." },
+    { c: "a", t: "Se capacita solo a Sandra para que no vuelva a abrir un adjunto de ese tipo en el futuro.",
+      why: "Capacitar es bueno, pero el error pudo cometerlo cualquiera: la mejora debe ser para toda la organización.",
+      cons: "El resto del personal no aprendió del caso." },
+    { c: "w", t: "No se vuelve a hablar del tema para no incomodar a nadie ni dañar el ambiente de trabajo del equipo.",
+      why: "Sin lecciones aprendidas, el siguiente incidente se repetirá igual.",
+      cons: "No se aprendió nada y el riesgo se mantuvo." },
+    { c: "d", t: "Se sanciona a Sandra públicamente para que todos aprendan la lección y tengan más cuidado de ahora en adelante.",
+      why: "Castigar a quien avisa enseña a callar: la próxima vez, la persona escondería el problema y el daño sería mayor.",
+      cons: "En el siguiente incidente, el personal ocultaría el problema por miedo." }
+   ] }
+];
+
+/* ===== ESTADO ===== */
+var nombre = "", sesion = 0, tur = 0, puntos = 0, infectados = 1, decCopias = null, bloqueo = false;
+var registro = [], perdidas = [], puntosFase = [0, 0, 0, 0], ordenOp = [], autoHecho = {};
+var MAX = turnos.length * PUNTOS.b;
+
+function $(id) { return document.getElementById(id); }
+function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (txt !== undefined) { e.textContent = txt; } return e; }
+function mostrarPantalla(id) {
+  var p = document.querySelectorAll(".pantalla");
+  for (var i = 0; i < p.length; i++) { p[i].className = "pantalla"; }
+  $(id).className = "pantalla activa";
+  window.scrollTo(0, 0);
+}
+function mezclar(n) {
+  var a = [];
+  for (var i = 0; i < n; i++) { a.push(i); }
+  for (var j = n - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t; }
+  return a;
+}
+function signo(n) { return (n > 0 ? "+" : (n < 0 ? "−" : "")) + Math.abs(n); }
+
+/* ===== COPIAS DE SEGURIDAD ===== */
+function estadoCopias() {
+  if (infectados >= 12 || decCopias === "d") { return "perdidas"; }
+  if (decCopias === "b") { return "seguras"; }
+  return "riesgo";
+}
+var TXT_COPIAS = { seguras: "Copias: aisladas y seguras", riesgo: "Copias: conectadas, en riesgo", perdidas: "Copias: perdidas" };
+
+/* ===== MAPA ===== */
+function pintarMapa(contId, nuevos) {
+  var c = $(contId); c.innerHTML = "";
+  for (var i = 0; i < NODOS.length; i++) {
+    var d = mk("div", "nodo");
+    var est = "";
+    if (i === 11) {
+      var cs = estadoCopias();
+      d.className = "nodo cs-" + cs;
+      est = cs === "seguras" ? "Aislado y seguro" : (cs === "riesgo" ? "Conectado, en riesgo" : "Cifrado o perdido");
+    } else if (i < infectados) {
+      d.className = "nodo inf" + ((nuevos && nuevos.indexOf(i) !== -1) ? " nuevo" : "");
+      est = "Cifrado";
+    } else {
+      d.className = "nodo ok"; est = "Limpio";
+    }
+    d.appendChild(mk("span", "i", NODOS[i].i));
+    d.appendChild(mk("span", "n", NODOS[i].n));
+    d.appendChild(mk("span", "e", est));
+    c.appendChild(d);
+  }
+}
+function actualizarContadores(idEq, idCo) {
+  $(idEq).textContent = "Equipos cifrados: " + infectados + " de 12";
+  var cs = estadoCopias(); var el = $(idCo);
+  el.textContent = TXT_COPIAS[cs];
+  el.className = cs === "seguras" ? "verde" : (cs === "riesgo" ? "amar" : "rojo");
+}
+function refrescarMapa(nuevos) {
+  pintarMapa("mapa", nuevos);
+  actualizarContadores("cEquipos", "cCopias");
+}
+
+/* ===== PORTADA ===== */
+$("btnComenzar").onclick = comenzar;
+$("nombre").onkeydown = function (e) { if (e.key === "Enter") { comenzar(); } };
+
+function comenzar() {
+  var n = $("nombre").value.replace(/\s+/g, " ").trim();
+  if (n.length < 3) { $("error").textContent = "Por favor escriba su nombre completo para continuar."; return; }
+  nombre = n; sesion = sesion + 1;
+  tur = 0; puntos = 0; infectados = 1; decCopias = null; bloqueo = false; autoHecho = {};
+  registro = []; perdidas = []; puntosFase = [0, 0, 0, 0]; ordenOp = [];
+  for (var a = 0; a < turnos.length; a++) { ordenOp.push(mezclar(turnos[a].op.length)); }
+  $("barraNombre").textContent = nombre;
+  mostrarPantalla("juego");
+  mostrarTurno();
+}
+
+function actualizarBarra() {
+  $("barraFase").textContent = "Fase " + (turnos[tur].f + 1) + " de 4";
+  $("barraDec").textContent = tur + 1;
+  $("barraPuntos").textContent = puntos;
+}
+
+/* ===== DECISIONES ===== */
+function ctxDe(t) { return t.ctxCopias ? t.ctxCopias[estadoCopias()] : t.ctx; }
+
+function textoFase3() {
+  var cs = estadoCopias();
+  var tc = cs === "seguras" ? "las copias de seguridad están a salvo" : (cs === "riesgo" ? "las copias quedaron expuestas" : "las copias de seguridad se perdieron");
+  return "<b>Fase 3 · Comunicación, decisión y reporte.</b> La contención terminó: <b>" + infectados + " de 12 equipos cifrados</b> y " + tc + ". Ahora toca decidir con la cabeza fría y comunicar con cuidado.";
+}
+
+function mostrarTurno() {
+  var t = turnos[tur], nuevos = null;
+  bloqueo = false;
+  actualizarBarra();
+  if (t.auto && !autoHecho[tur]) {
+    autoHecho[tur] = true;
+    var antes = infectados; infectados = Math.min(12, infectados + t.auto);
+    nuevos = []; for (var i = antes; i < infectados; i++) { nuevos.push(i); }
+  }
+  refrescarMapa(nuevos);
+  var banner = $("faseBanner");
+  if (tur % 3 === 0) { banner.innerHTML = (t.f === 2) ? textoFase3() : FASE_TXT[t.f]; banner.style.display = "block"; }
+  else { banner.style.display = "none"; }
+  $("faseEt").textContent = FASES[t.f];
+  var ev = $("evento");
+  if (t.autoMsg) { ev.textContent = t.autoMsg; ev.style.display = "block"; } else { ev.style.display = "none"; }
+  $("hora").textContent = t.hora;
+  $("ctx").textContent = ctxDe(t);
+  $("preg").textContent = t.preg;
+  $("feedback").innerHTML = ""; $("zonaSig").innerHTML = "";
+  var lista = $("lista"); lista.innerHTML = "";
+  var orden = ordenOp[tur];
+  for (var k = 0; k < orden.length; k++) {
+    var b = mk("button", "opc", t.op[orden[k]].t);
+    b.setAttribute("data-i", orden[k]);
+    b.onclick = function () { elegir(parseInt(this.getAttribute("data-i"), 10)); };
+    lista.appendChild(b);
+  }
+  window.scrollTo(0, 0);
+}
+
+function elegir(i) {
+  if (bloqueo) { return; }
+  bloqueo = true;
+  var t = turnos[tur], o = t.op[i], pts = PUNTOS[o.c];
+  var mejor = null;
+  for (var k = 0; k < t.op.length; k++) { if (t.op[k].c === "b") { mejor = t.op[k]; } }
+  puntos = puntos + pts; puntosFase[t.f] = puntosFase[t.f] + pts;
+  registro.push({ tur: tur, hora: t.hora, elegida: o.t, c: o.c, pts: pts, mejor: mejor.t });
+  if (o.cons) { perdidas.push({ hora: t.hora, txt: o.cons }); }
+  if (tur === 5) { decCopias = o.c; }
+
+  var ef = t.ef[o.c], antes = infectados, nuevos = [];
+  infectados = Math.min(12, infectados + ef);
+  for (var n = antes; n < infectados; n++) { nuevos.push(n); }
+  var msgMapa = "";
+  if (tur <= 5) {
+    if (ef === 0) { msgMapa = "En el mapa: el ataque no avanzó con esta decisión."; }
+    else if (antes >= 12) { msgMapa = "En el mapa: ya estaban todos los equipos cifrados."; }
+    else { msgMapa = "En el mapa: +" + (infectados - antes) + " equipo(s) cifrado(s) (ahora " + infectados + " de 12)."; }
+  }
+  actualizarBarra();
+  refrescarMapa(nuevos);
+
+  var btns = $("lista").querySelectorAll("button");
+  for (var m = 0; m < btns.length; m++) {
+    var bi = parseInt(btns[m].getAttribute("data-i"), 10);
+    btns[m].disabled = true;
+    if (bi === i) { btns[m].className = "opc sel-" + o.c; }
+    else if (t.op[bi].c === "b" && o.c !== "b") { btns[m].className = "opc era"; }
+  }
+  var f = $("feedback"); f.innerHTML = "";
+  var caja = mk("div", "fb fb-" + o.c);
+  caja.appendChild(mk("span", "chip c-" + o.c, ETIQUETA[o.c] + " · " + signo(pts) + " PUNTOS"));
+  caja.appendChild(mk("div", "", o.why));
+  if (msgMapa) { caja.appendChild(mk("div", "mapa-ef", msgMapa)); }
+  if (o.c !== "b") { caja.appendChild(mk("div", "mejor", "La mejor respuesta era: “" + mejor.t + "” (+" + PUNTOS.b + ")")); }
+  f.appendChild(caja);
+
+  var ultimo = (tur === turnos.length - 1);
+  var btn = mk("button", "grande", ultimo ? "Ver mi resultado" : (turnos[tur + 1].f !== t.f ? "Pasar a la fase siguiente" : "Continuar"));
+  btn.onclick = function () { if (ultimo) { terminar(); } else { tur = tur + 1; mostrarTurno(); } };
+  $("zonaSig").appendChild(btn);
+  if (f.scrollIntoView) { f.scrollIntoView({ behavior: "smooth", block: "center" }); }
+}
+
+/* ===== RESULTADO ===== */
+function titulo(pct) {
+  if (pct >= 80) { return "Líder de respuesta"; }
+  if (pct >= 50) { return "Respondiente atento"; }
+  return "Aprendiz en formación";
+}
+function contarTipo(c) { var n = 0; for (var i = 0; i < registro.length; i++) { if (registro[i].c === c) { n++; } } return n; }
+
+function terminar() {
+  var nb = contarTipo("b"), na = contarTipo("a"), nw = contarTipo("w"), nd = contarTipo("d");
+  var bruto = nb * PUNTOS.b + na * PUNTOS.a + nw * PUNTOS.w + nd * PUNTOS.d;
+  var total = Math.max(0, bruto);
+  var pct = Math.round((total / MAX) * 100);
+  var tit = titulo(pct);
+  $("resTitulo").textContent = "Resultado: " + tit;
+  $("resNombre").textContent = nombre;
+  $("resPuntos").textContent = total + " / " + MAX;
+  $("resDetalle").textContent = "Aprovechamiento: " + pct + " %" + (bruto < 0 ? "  ·  (su puntaje real fue negativo; se muestra 0)" : "");
+  var rc = $("resChips"); rc.innerHTML = "";
+  var datos = ["Fase 1: " + puntosFase[0] + " de 30", "Fase 2: " + puntosFase[1] + " de 30", "Fase 3: " + puntosFase[2] + " de 30", "Fase 4: " + puntosFase[3] + " de 30"];
+  for (var d = 0; d < datos.length; d++) { rc.appendChild(mk("span", "", datos[d])); }
+  $("resCuenta").textContent = "Así se calculó: mejores " + nb + " × " + PUNTOS.b + " = " + (nb * PUNTOS.b) +
+    "  ·  aceptables " + na + " × " + PUNTOS.a + " = " + (na * PUNTOS.a) +
+    "  ·  débiles " + nw + " × 0 = 0" +
+    "  ·  peligrosas " + nd + " × (" + PUNTOS.d + ") = " + (nd * PUNTOS.d) + "  →  total " + bruto + (bruto < 0 ? " (se muestra 0)" : "") + ".";
+
+  pintarMapa("mapaFinal", null);
+  actualizarContadores("rEquipos", "rCopias");
+  var cs = estadoCopias();
+  $("rTexto").textContent = "Equipos salvados: " + (12 - infectados) + " de 12. " +
+    (cs === "seguras" ? "Las copias de seguridad se salvaron y permitieron recuperar la operación." :
+     (cs === "riesgo" ? "Las copias quedaron expuestas y no se pudo confirmar que estuvieran sanas." :
+      "Sin copias limpias, recuperar es mucho más lento y difícil.")) + " Recuerde: el mapa ilustra las consecuencias, no suma ni resta puntos.";
+
+  var pd = $("pendiente"); pd.innerHTML = "";
+  if (perdidas.length === 0) {
+    pd.appendChild(mk("div", "pend-ok", "Nada: con sus decisiones el ataque se contuvo a tiempo, se protegieron las copias, se comunicó con prudencia y se aprendió del caso. ¡Excelente trabajo!"));
+  } else {
+    var caja = mk("div", "pend-mal");
+    caja.appendChild(mk("b", "", "Con sus decisiones, esto es lo que habría pasado en la vida real:"));
+    for (var p = 0; p < perdidas.length; p++) { caja.appendChild(mk("div", "", "• " + perdidas[p].hora + " — " + perdidas[p].txt)); }
+    pd.appendChild(caja);
+  }
+
+  var tabla = $("tabla"); tabla.innerHTML = "";
+  var cab = document.createElement("tr");
+  var cabs = ["#", "Momento", "Su respuesta", "Resultado", "Pts.", "Mejor respuesta"];
+  for (var h = 0; h < cabs.length; h++) { cab.appendChild(mk("th", "", cabs[h])); }
+  tabla.appendChild(cab);
+  for (var r = 0; r < registro.length; r++) {
+    var g = registro[r], tr = document.createElement("tr");
+    var vals = [String(r + 1), g.hora, g.elegida, ETIQUETA[g.c], signo(g.pts), g.c === "b" ? "✔ Fue la mejor" : g.mejor];
+    for (var c = 0; c < vals.length; c++) { tr.appendChild(mk("td", "", vals[c])); }
+    tabla.appendChild(tr);
+  }
+
+  var ol = $("preguntas"); ol.innerHTML = "";
+  for (var q = 0; q < PREGUNTAS.length; q++) { ol.appendChild(mk("li", "", PREGUNTAS[q])); }
+  dibujarImagen(tit, pct, total, nb);
+  mostrarPantalla("final");
+  window.finalPuntos = total;
+}
+
+function dibujarImagen(tit, pct, total, nb) {
+  var cv = $("lienzo"), x = cv.getContext("2d");
+  var W = 1080, H = 1350;
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#f3e3e1");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#fff3cd"; x.fillRect(0, 0, W, 70);
+  x.fillStyle = "#664d03"; x.font = "bold 26px Arial"; x.textAlign = "center";
+  x.fillText("SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD", W / 2, 45);
+  x.fillStyle = "#5b6b7f"; x.font = "30px Arial";
+  x.fillText(TITULO_CURSO, W / 2, 140);
+  x.fillStyle = "#9b1c12"; x.font = "bold 58px Arial";
+  x.fillText(NOMBRE_EJERCICIO, W / 2, 215);
+  x.fillStyle = "#5b6b7f"; x.font = "28px Arial";
+  x.fillText("Participante", W / 2, 320);
+  var tam = 64; x.font = "bold " + tam + "px Arial";
+  while (x.measureText(nombre).width > 940 && tam > 24) { tam = tam - 2; x.font = "bold " + tam + "px Arial"; }
+  x.fillStyle = "#1d2b3a"; x.fillText(nombre, W / 2, 400);
+  x.fillStyle = "#9b1c12"; x.font = "bold 190px Arial";
+  x.fillText(String(total), W / 2, 640);
+  x.fillStyle = "#5b6b7f"; x.font = "bold 44px Arial";
+  x.fillText("de " + MAX + " puntos  ·  " + pct + " %", W / 2, 710);
+  x.fillStyle = "#1e8a4c"; x.font = "bold 62px Arial";
+  x.fillText(tit, W / 2, 830);
+  var cs = estadoCopias();
+  x.fillStyle = "#1d2b3a"; x.font = "bold 34px Arial";
+  x.fillText("Mejores respuestas: " + nb + " de " + registro.length, W / 2, 935);
+  x.fillText("Equipos salvados: " + (12 - infectados) + " de 12", W / 2, 990);
+  x.fillText(TXT_COPIAS[cs], W / 2, 1045);
+  x.fillStyle = "#5b6b7f"; x.font = "28px Arial";
+  x.fillText(new Date().toLocaleString("es-CO"), W / 2, 1130);
+  x.fillStyle = "#138a44"; x.font = "bold 30px Arial";
+  x.fillText("Adjunta esta imagen en el grupo de WhatsApp", W / 2, 1255);
+  x.fillStyle = "#5b6b7f"; x.font = "24px Arial";
+  x.fillText("Todos los datos y personajes de este ejercicio son ficticios", W / 2, 1305);
+}
+
+$("btnDescargar").onclick = function () {
+  var cv = $("lienzo");
+  var limpio = nombre.replace(/[^A-Za-z0-9ÁÉÍÓÚÑáéíóúñ]+/g, "_");
+  cv.toBlob(function (blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "Puntaje_" + limpio + ".png";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }, "image/png");
+};
+
+$("btnCopiar").onclick = function () {
+  var txt = "Participante: " + nombre + " - Puntaje: " + Math.max(0, puntos) + "/" + MAX + "\n\nPara pensar:\n";
+  for (var i = 0; i < PREGUNTAS.length; i++) { txt = txt + (i + 1) + ". " + PREGUNTAS[i] + "\n"; }
+  function listo() { $("copiado").textContent = " Copiado. Péguelo en WhatsApp y responda."; }
+  function respaldo() {
+    var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); listo(); } catch (e) { $("copiado").textContent = " No se pudo copiar; seleccione y copie el texto manualmente."; }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(listo, respaldo); } else { respaldo(); }
+};
+</script>
+</body>
+</html>
