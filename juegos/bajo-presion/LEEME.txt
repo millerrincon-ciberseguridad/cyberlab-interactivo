@@ -1,0 +1,31 @@
+BAJO PRESION - Simulador educativo de ciberseguridad (Ejercicio 3)
+
+Contenido: index.html (archivo unico, sin dependencias, sin servidores, sin guardar datos).
+Personajes, empresas, numeros, tarjetas y codigos: todos ficticios.
+
+FUNCIONAMIENTO
+- 3 escenas de chat x 5 mensajes = 15 decisiones. Sin cronometro.
+- Escena 1: el numero nuevo de la gerente (suplantacion de un jefe).
+- Escena 2: el falso soporte tecnico (acceso remoto, codigos de verificacion, pago).
+- Escena 3: el audio de un familiar en problemas (voz imitada, secreto, transferencia).
+- En cada mensaje hay 4 respuestas, una de cada tipo, que se mezclan al azar:
+  MEJOR RESPUESTA +10 | ACEPTABLE +5 | DEBIL 0 | PELIGROSA -5. Maximo: 150 (el minimo mostrado es 0).
+- Al final: resultado, "Lo que habria perdido", imagen descargable con el nombre,
+  bitacora de decisiones, 5 reglas de oro y 5 preguntas "Para pensar" para WhatsApp.
+
+INSTALACION EN GITHUB
+1. Copie esta carpeta completa (bajo-presion) dentro de su carpeta "Juegos" del repositorio.
+2. Suba los cambios (commit y push).
+3. Con GitHub Pages activo, la direccion queda asi:
+   https://USUARIO.github.io/REPOSITORIO/Juegos/bajo-presion/
+   (Respete mayusculas y minusculas: GitHub Pages las distingue.)
+
+ENLACE EN GOOGLE SITES
+- Inserte un boton o texto con enlace y pegue la direccion anterior (recomendado: abre en pestana nueva).
+
+CONFIGURACION RAPIDA (inicio del bloque <script> de index.html)
+- DEMORA: milisegundos de "escribiendo..." (750 por defecto).
+- TITULO_CURSO y NOMBRE_EJERCICIO: textos de la imagen del puntaje.
+- PUNTOS: puntos de cada tipo de respuesta (el maximo se recalcula solo).
+- PREGUNTAS: las 5 preguntas de "Para pensar".
+- escenas: todos los mensajes y respuestas (cada mensaje debe conservar una respuesta de cada tipo b, a, w, d).

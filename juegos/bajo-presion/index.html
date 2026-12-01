@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bajo presión - Ciberseguridad para Todos</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; background: #e9eef4; color: #1d2b3a; margin: 0; }
+.aviso { background: #fff3cd; color: #664d03; text-align: center; padding: 8px; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ecd98a; }
+.pantalla { display: none; }
+.pantalla.activa { display: block; }
+.marco { max-width: 760px; margin: 0 auto; padding: 14px; }
+.tarjeta { background: #fff; border: 1px solid #d5dee9; border-radius: 14px; padding: 22px; margin-top: 14px; box-shadow: 0 2px 8px rgba(30,60,100,.08); }
+h1 { margin: 0 0 6px 0; font-size: 28px; color: #12365f; }
+h2 { margin-top: 0; color: #12365f; }
+h3 { color: #12365f; }
+.sub { color: #5b6b7f; margin-top: 0; }
+.reglas li { margin-bottom: 8px; line-height: 1.4; }
+.alcance { background: #e8f7ee; border-left: 5px solid #2e9e5b; padding: 12px 14px; border-radius: 6px; margin: 14px 0; font-size: 14px; line-height: 1.5; color: #124a2a; }
+.wa { background: #e9f9ef; border: 2px dashed #25a85a; padding: 14px; border-radius: 8px; margin: 14px 0; font-size: 15px; line-height: 1.5; color: #0d3d22; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px 0; }
+.chip { font-size: 13px; font-weight: bold; padding: 6px 10px; border-radius: 8px; color: #fff; }
+.c-b { background: #1e8a4c; }
+.c-a { background: #0f7f86; }
+.c-w { background: #6b7a8c; }
+.c-d { background: #b42318; }
+label { font-weight: bold; display: block; margin-top: 18px; }
+input[type=text] { width: 100%; padding: 12px; margin-top: 6px; border-radius: 8px; border: 1px solid #b8c4d4; font-size: 17px; color: #1d2b3a; }
+input[type=text]:focus { outline: 2px solid #1769c2; border-color: #1769c2; }
+button { padding: 11px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin: 6px 6px 0 0; }
+.grande { background: #1769c2; color: #fff; font-size: 17px; padding: 14px 26px; margin-top: 18px; }
+.b4 { background: #e3e9f2; color: #1d2b3a; }
+.b5 { background: #1faa59; color: #fff; }
+#error { color: #b42318; margin-top: 8px; min-height: 18px; font-size: 14px; }
+.barra { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #fff; flex-wrap: wrap; gap: 8px; font-size: 14px; border-bottom: 2px solid #c9d6e6; box-shadow: 0 2px 6px rgba(30,60,100,.08); }
+.escena-cab { display: flex; gap: 14px; align-items: center; }
+.escena-ico { font-size: 44px; }
+.contexto { background: #eef4fb; border-left: 5px solid #1769c2; padding: 12px 14px; border-radius: 6px; line-height: 1.5; font-size: 15px; margin: 12px 0; }
+.chat { background: #fff; border: 1px solid #d5dee9; border-radius: 14px; margin-top: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(30,60,100,.08); }
+.chat-cab { background: #1b4f8a; color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.chat-cab .av { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.chat-cab .nom { font-weight: bold; }
+.chat-cab .est { font-size: 12px; opacity: .85; }
+.mensajes { background: #e6edf5; padding: 14px; min-height: 200px; display: flex; flex-direction: column; gap: 8px; }
+.burbuja { max-width: 82%; padding: 9px 12px; border-radius: 12px; font-size: 15px; line-height: 1.45; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.recv { background: #fff; align-self: flex-start; border-top-left-radius: 2px; }
+.sent { background: #cfe3ff; align-self: flex-end; border-top-right-radius: 2px; }
+.sistema { align-self: center; background: #d4dce7; color: #44556a; font-size: 12px; padding: 5px 10px; border-radius: 10px; }
+.escribiendo { align-self: flex-start; background: #fff; padding: 9px 14px; border-radius: 12px; font-size: 18px; letter-spacing: 3px; color: #7a8798; }
+.opciones { padding: 12px; background: #fff; border-top: 1px solid #d5dee9; }
+.opciones p { margin: 0 0 8px 0; font-size: 13px; color: #5b6b7f; font-weight: bold; }
+.opc { display: block; width: 100%; text-align: left; background: #f3f7fc; border: 2px solid #c5d3e4; color: #1d2b3a; font-weight: normal; font-size: 15px; line-height: 1.4; padding: 11px 13px; margin: 0 0 8px 0; }
+.opc:hover { border-color: #1769c2; background: #e8f1fd; }
+.fb { margin-top: 14px; border-radius: 12px; padding: 16px; line-height: 1.5; font-size: 15px; border: 2px solid; }
+.fb-b { background: #e6f7ec; border-color: #1e8a4c; }
+.fb-a { background: #e3f4f5; border-color: #0f7f86; }
+.fb-w { background: #eef1f5; border-color: #6b7a8c; }
+.fb-d { background: #fdeceb; border-color: #b42318; }
+.fb .chip { display: inline-block; margin-bottom: 8px; }
+.fb .mejor { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #9aa8b8; font-size: 14px; }
+.resultado-cab { text-align: center; }
+.punt { font-size: 56px; font-weight: bold; color: #1769c2; margin: 4px 0; }
+.escenas-res { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.escenas-res span { background: #eef4fb; border: 1px solid #c9d6e6; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: bold; }
+canvas { max-width: 100%; width: 320px; border: 1px solid #d5dee9; border-radius: 10px; display: block; margin: 10px auto; }
+.preguntas li { margin-bottom: 10px; line-height: 1.45; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+th, td { border: 1px solid #d5dee9; padding: 6px 8px; text-align: left; vertical-align: top; line-height: 1.4; }
+th { background: #e8f1fd; color: #12365f; }
+.perdio { background: #fdeceb; border-left: 5px solid #b42318; padding: 12px 14px; border-radius: 6px; line-height: 1.6; font-size: 15px; }
+.nada { background: #e6f7ec; border-left: 5px solid #1e8a4c; padding: 12px 14px; border-radius: 6px; line-height: 1.6; font-size: 15px; }
+.oro li { margin-bottom: 8px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="aviso">SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD – PERSONAJES, NÚMEROS Y DATOS FICTICIOS – NO SE GUARDA NI SE ENVÍA NINGÚN DATO</div>
+
+<!-- PORTADA -->
+<div class="pantalla activa" id="portada">
+  <div class="marco">
+    <div class="tarjeta">
+      <h1>Bajo presión</h1>
+      <p class="sub">Ciberseguridad para Todos · Ejercicio individual</p>
+      <p>Los engaños digitales rara vez fallan por la tecnología: funcionan porque <b>presionan</b>. Usan urgencia, miedo, culpa, autoridad o cariño para que usted no se detenga a pensar. En este ejercicio vivirá <b>tres conversaciones de chat</b> en las que alguien intenta presionarlo. En cada mensaje usted decide cómo responder.</p>
+
+      <div class="alcance">
+        <b>Alcance del ejercicio:</b> es una simulación 100 % local con personajes, números, empresas y datos <b>ficticios</b>. Usted solo elige respuestas; no escribe datos reales ni contraseñas. Su nombre solo se usa para mostrarlo en su resultado. No se guarda ni se envía a ningún sitio.
+      </div>
+
+      <h2>Reglas</h2>
+      <ol class="reglas">
+        <li>Son <b>3 escenas</b> de <b>5 mensajes</b> cada una: <b>15 decisiones</b> en total. No hay cronómetro, pero en la vida real el reloj lo pone quien lo presiona.</li>
+        <li>En cada mensaje verá <b>4 posibles respuestas</b>. Elija la que usted daría. La decisión es definitiva.</li>
+        <li><b>Así se califica cada respuesta:</b>
+          <div class="chips">
+            <span class="chip c-b">MEJOR RESPUESTA: +10</span>
+            <span class="chip c-a">ACEPTABLE: +5</span>
+            <span class="chip c-w">DÉBIL: 0</span>
+            <span class="chip c-d">PELIGROSA: −5</span>
+          </div>
+          En cada mensaje hay <b>una sola respuesta de cada tipo</b>. Al elegir verá enseguida qué tipo era y por qué. El puntaje máximo es <b>150</b> y el mínimo que se muestra es 0.
+        </li>
+        <li>Al final verá su <b>puntaje</b>, <b>lo que habría perdido</b> con sus decisiones y una <b>imagen con su nombre y resultado</b>.</li>
+        <li><b>Para acreditar su participación:</b> responda las 5 preguntas de reflexión en el <b>grupo de WhatsApp del curso</b>, adjuntando la imagen de su puntaje.</li>
+      </ol>
+
+      <label for="nombre">Escriba su nombre completo</label>
+      <input type="text" id="nombre" maxlength="40" placeholder="Ej.: María Pérez" autocomplete="off">
+      <div id="error"></div>
+      <button class="grande" id="btnComenzar">Comenzar</button>
+    </div>
+  </div>
+</div>
+
+<!-- JUEGO -->
+<div class="pantalla" id="juego">
+  <div class="barra">
+    <div>Participante: <b id="barraNombre"></b></div>
+    <div id="barraEscena">Escena 1 de 3</div>
+    <div>Decisión: <b id="barraDec">0</b> de 15</div>
+    <div>Puntos: <b id="barraPuntos">0</b></div>
+  </div>
+  <div class="marco">
+    <div class="tarjeta" id="intro">
+      <div class="escena-cab"><div class="escena-ico" id="introIco"></div><div><h2 id="introTit" style="margin-bottom:4px"></h2><p class="sub" id="introSub"></p></div></div>
+      <div class="contexto" id="introCtx"></div>
+      <div id="introPrev" class="sub" style="font-weight:bold"></div>
+      <button class="grande" id="btnAbrir">Abrir el chat</button>
+    </div>
+
+    <div class="chat" id="chat" style="display:none">
+      <div class="chat-cab"><div class="av" id="chatIco"></div><div><div class="nom" id="chatNom"></div><div class="est" id="chatEst"></div></div></div>
+      <div class="mensajes" id="mensajes"></div>
+      <div class="opciones" id="opciones" style="display:none"><p>¿Qué responde usted?</p><div id="listaOpc"></div></div>
+    </div>
+    <div id="feedback"></div>
+    <div id="zonaSig" style="text-align:center"></div>
+    <div id="fondo"></div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pantalla" id="final">
+  <div class="marco">
+    <div class="tarjeta resultado-cab">
+      <h2 id="resTitulo"></h2>
+      <p class="sub">Participante: <b id="resNombre"></b></p>
+      <div class="punt" id="resPuntos"></div>
+      <p id="resDetalle"></p>
+      <div class="escenas-res" id="resEscenas"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Lo que habría perdido</h2>
+      <div id="perdio"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su imagen de puntaje</h2>
+      <canvas id="lienzo" width="1080" height="1350"></canvas>
+      <div style="text-align:center">
+        <button class="b5" id="btnDescargar">Descargar imagen de mi puntaje</button>
+        <p class="sub" style="font-size:13px">Si el botón no descarga la imagen en su celular, mantenga presionada la imagen y guárdela, o tome una captura de pantalla.</p>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su bitácora de decisiones</h2>
+      <table id="tabla"></table>
+    </div>
+
+    <div class="tarjeta">
+      <h2>5 reglas de oro para no caer bajo presión</h2>
+      <ol class="oro">
+        <li><b>Pare.</b> La urgencia, el secreto y la amenaza son alarmas, no razones para actuar.</li>
+        <li><b>Verifique por un canal que usted ya conocía</b>: el número de siempre, otra persona de confianza o el área oficial. Nunca por el canal que le da quien lo contacta.</li>
+        <li><b>No comparta claves ni códigos de verificación</b> con nadie, ni siquiera con un supuesto jefe o soporte técnico.</li>
+        <li><b>No instale programas ni dé acceso remoto</b> a su equipo por solicitudes inesperadas.</li>
+        <li><b>Reporte y avise.</b> Su aviso protege a sus compañeros y a su familia.</li>
+      </ol>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Para pensar</h2>
+      <ol class="preguntas" id="preguntas"></ol>
+      <div class="wa">
+        <b>Responde a estas preguntas en el grupo de WhatsApp adjuntando esta imagen de tu puntaje para acreditar tu participación en el ejercicio.</b>
+      </div>
+      <div style="text-align:center">
+        <button class="b4" id="btnCopiar">Copiar las preguntas</button>
+        <span id="copiado" class="sub" style="font-size:13px"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIGURACIÓN (puede editarse sin tocar el resto) ===== */
+var DEMORA = 750;                       /* milisegundos de "escribiendo..." */
+var TITULO_CURSO = "Ciberseguridad para Todos";
+var NOMBRE_EJERCICIO = "Bajo presión";
+var PUNTOS = { b: 10, a: 5, w: 0, d: -5 };
+var ETIQUETA = { b: "MEJOR RESPUESTA", a: "ACEPTABLE", w: "DÉBIL", d: "PELIGROSA" };
+var PREGUNTAS = [
+  "¿En cuál de las tres escenas estuvo más cerca de caer y qué lo presionó más: la urgencia, el miedo, la culpa, la autoridad o el cariño?",
+  "¿Cuál fue su respuesta más débil o peligrosa y qué habría respondido con más calma?",
+  "Si alguien le pide un favor urgente y secreto, ¿a qué canal que usted ya conocía acudiría para verificarlo (número de siempre, otra persona de confianza, área oficial)?",
+  "¿Sabía que los códigos de verificación nunca se comparten y que hoy una voz puede imitarse? ¿A quién de su familia o trabajo se lo contará esta semana?",
+  "¿Qué acuerdo sencillo podría establecer con su familia o su equipo (por ejemplo, una palabra clave) para confirmar una emergencia por otro canal?"
+];
+
+/* ===== ESCENAS (todo ficticio). Cada opción: t = texto, c = tipo (b, a, w, d), re = reacción, why = explicación, leak = lo que se perdió ===== */
+var escenas = [
+ { ico: "👩‍💼", titulo: "Escena 1 · El número nuevo de la gerente", contacto: "Marcela Ejemplo (número nuevo)", estado: "Este número no está en sus contactos",
+   ctx: "Es martes, 3:40 p. m. Usted trabaja en Empresa Ejemplo S.A.S. y le escribe alguien desde un número que no tiene guardado, diciendo ser la gerente.",
+   turnos: [
+    { msg: "Hola, soy Marcela Ejemplo, la gerente 👋 Cambié de número, guárdalo por favor. ¿Tienes un minuto?",
+      op: [
+       { c: "b", t: "Antes de seguir, la llamo a su número de siempre para confirmar que es usted.", re: "No hace falta, estoy en una reunión y no puedo contestar llamadas.", why: "Un cambio de número se confirma por un canal que usted ya conocía. Que la otra persona evite la llamada es una señal de alerta." },
+       { c: "a", t: "Disculpe, no tengo este número. ¿Me confirma su nombre completo y su cargo, por favor?", re: "Soy Marcela, la gerente. ¿No ves mi foto de perfil?", why: "Dudar es prudente, pero preguntarle al propio desconocido no confirma nada: cualquiera puede decir un nombre o copiar una foto." },
+       { c: "w", t: "Hola, claro que sí, con gusto. ¿En qué le puedo ayudar? Estoy atento al celular.", re: "Gracias, necesito tu ayuda con algo urgente.", why: "Seguir la conversación sin verificar le da confianza a quien escribe y lo anima a continuar." },
+       { c: "d", t: "¡Claro! Ya guardé su nuevo número y ahora mismo se lo aviso a todo el equipo.", re: "Perfecto, gracias. Es mejor que todos me escriban aquí.", why: "Difundir un número sin verificar multiplica el engaño: ahora más compañeros podrían caer.", leak: "Difundió el número falso entre sus compañeros" }
+      ] },
+    { msg: "Estoy en una reunión y no puedo hablar. Necesito que compres 4 tarjetas de regalo de $200.000 hoy para unos clientes. Es confidencial, no le cuentes a nadie. Mañana te las reembolso.",
+      op: [
+       { c: "b", t: "No hago compras por este medio. Lo confirmo con usted por su número de siempre.", re: "No tenemos tiempo para eso, el cliente está esperando.", why: "Las compras se autorizan por canales formales. Pedir secreto, urgencia y tarjetas de regalo es el patrón clásico de este engaño." },
+       { c: "a", t: "Si es una compra de la empresa, necesito la orden de compra formal y su aprobación.", re: "No hay tiempo para formalidades, hazlo y luego lo legalizamos.", why: "Exigir el trámite formal es correcto. Sumaría más si además confirmara con la persona real por su número conocido." },
+       { c: "w", t: "Es bastante dinero para adelantarlo. ¿Podría consignarme primero el valor de las tarjetas?", re: "No puedo ahora, hazlo con tu tarjeta y yo te pago mañana.", why: "Negociar mantiene abierta la puerta al engaño. La pregunta correcta no es cómo pagar, sino si la persona es quien dice ser." },
+       { c: "d", t: "Listo, voy ahora mismo al almacén y las compro con mi tarjeta. Le aviso apenas las tenga.", re: "¡Gracias! Eres un sol.", why: "Comprar tarjetas de regalo a pedido de un mensaje urgente y secreto es una estafa muy conocida; el dinero casi nunca se recupera.", leak: "$800.000 en tarjetas de regalo" }
+      ] },
+    { msg: "Estoy muy decepcionada de que dudes de mí. Esto es urgente y confidencial. El cliente espera y me estás dejando mal.",
+      op: [
+       { c: "b", t: "Entiendo la urgencia, pero verificar es una norma de la empresa. Seguiré el procedimiento.", re: "Haz lo que quieras, entonces.", why: "Mantener la calma ante la presión emocional es clave: quien manipula usa la culpa y la urgencia para que usted no verifique." },
+       { c: "a", t: "No quiero malentendidos; lo resolveré directamente con usted cuando la vea en la oficina.", re: "No puedo esperar a eso, es hoy.", why: "Postergar para verificar es razonable. Lo ideal sería además confirmar hoy mismo por su número habitual." },
+       { c: "w", t: "Perdón, no quise ofenderla ni dejarla mal con el cliente. Veamos qué puedo hacer.", re: "Gracias por entender, hagamos algo rápido.", why: "Disculparse ante la presión es natural, pero es justo lo que busca quien engaña: que la culpa reemplace la verificación." },
+       { c: "d", t: "Tiene razón, perdone mi desconfianza. Dígame cómo le ayudo ya mismo, no hay problema.", re: "Así me gusta. Te voy diciendo qué sigue.", why: "Ceder ante la presión emocional abre la puerta a pedidos cada vez más delicados.", leak: "Cedió a la presión y siguió el guion del estafador" }
+      ] },
+    { msg: "Entonces haz algo: envíame tu usuario y clave de la intranet y lo hago yo desde mi computador.",
+      op: [
+       { c: "b", t: "No comparto mi clave con nadie, ni con la gerente. Reporto este mensaje a Seguridad.", re: "No seas exagerado, solo es una vez.", why: "Las claves son personales e intransferibles. Ninguna persona legítima de la empresa se las pedirá por chat." },
+       { c: "a", t: "Mi clave es personal e intransferible, así que no puedo dársela. Lo siento mucho.", re: "Entonces no me sirves de nada hoy.", why: "Negarse es lo correcto. Falta avisar al área de Seguridad para proteger a otros compañeros." },
+       { c: "w", t: "Le doy mi usuario de la intranet para que avance, pero la clave no se la puedo dar.", re: "Con el usuario me sirve por ahora, gracias.", why: "El usuario también es un dato útil: facilita intentos de ingreso y engaños más personalizados.", leak: "Su usuario de la intranet" },
+       { c: "d", t: "Claro, aquí tiene mi usuario y mi clave de la intranet. Avíseme cuando termine.", re: "Recibido. Gracias.", why: "Entregar la clave da acceso total a sus cuentas y a la información de la empresa.", leak: "Usuario y clave de la intranet" }
+      ] },
+    { msg: "Bueno, olvida todo esto y no le digas a nadie que hablamos.",
+      op: [
+       { c: "b", t: "Reporto el chat a Seguridad con captura de pantalla, bloqueo el número y aviso a la gerente real.", re: "(El contacto dejó de responder)", why: "Reportar protege a toda la empresa: con su aviso, otros compañeros no caerán y se pueden bloquear los números." },
+       { c: "a", t: "Bloqueo el número y borro el chat para no volver a recibir mensajes de esa persona.", re: "(El contacto dejó de responder)", why: "Bloquear lo protege a usted, pero al no reportar no protege a sus compañeros, que pueden recibir el mismo mensaje." },
+       { c: "w", t: "No pasó nada grave, no di ningún dato. Lo dejo así y sigo con mi trabajo del día.", re: "(El contacto dejó de responder)", why: "Ignorar el intento deja a otros expuestos y no deja rastro para que la empresa actúe." },
+       { c: "d", t: "Le sigo la corriente un rato más para averiguar quién es realmente esta persona.", re: "Perfecto, entonces dime tu número de cédula para el reembolso.", why: "Investigar por su cuenta alimenta al estafador con más información suya y puede escalar el riesgo. Lo correcto es reportar.", leak: "Siguió la conversación y quedó expuesto a pedirle más datos" }
+      ] }
+   ] },
+
+ { ico: "🛠️", titulo: "Escena 2 · El soporte técnico que lo llamó a usted", contacto: "Soporte Técnico Ejemplo", estado: "Número oculto · usted no solicitó ayuda",
+   ctx: "Es miércoles, 10:15 a. m. Usted está trabajando en su computador cuando recibe un mensaje de alguien que dice ser del soporte técnico. Usted no ha abierto ningún caso de ayuda.",
+   turnos: [
+    { msg: "Buenos días, le habla Soporte Técnico de Sistemas Ejemplo. Detectamos que su computador tiene un virus y está enviando información. Debe actuar ahora.",
+      op: [
+       { c: "b", t: "No he solicitado soporte. Dejo de responder y llamo a la mesa de ayuda oficial de mi empresa.", re: "No pierda tiempo, mientras usted llama el virus sigue copiando datos.", why: "El soporte real no contacta a nadie sin un caso abierto. Verifique llamando usted a un número que ya conocía, no al que le dan." },
+       { c: "a", t: "¿Con quién hablo? Deme su nombre completo y el número de caso que dice haber abierto.", re: "Soy Andrés, caso 4471. No hay tiempo.", why: "Pedir identificación es sensato, pero un nombre y un número dichos por el desconocido no prueban nada." },
+       { c: "w", t: "¡Ay, no! Qué susto, no entiendo mucho de computadores. ¿Qué debo hacer ahora mismo?", re: "Tranquilo, yo le guío paso a paso.", why: "El pánico es la herramienta del engaño. Entrar en el juego le da el control de la conversación." },
+       { c: "d", t: "Sí, justo hoy el computador va muy lento y se cuelga. Dígame qué hago para arreglarlo.", re: "Entonces es seguro que está infectado.", why: "Confirmarle síntomas refuerza la mentira y le da credibilidad al falso soporte.", leak: "Confirmó información sobre su equipo" }
+      ] },
+    { msg: "Para limpiarlo, descargue este programa de ayuda remota desde este enlace: ayuda-remota.ejemplo.invalid y deme el acceso para entrar a su equipo.",
+      op: [
+       { c: "b", t: "No instalo programas ni doy acceso remoto a mi equipo por una solicitud inesperada.", re: "Entonces no podré ayudarle y perderá sus archivos.", why: "El acceso remoto da control total del computador. Solo se instala lo que su área de TI indique por canales oficiales." },
+       { c: "a", t: "Antes de hacer nada, prefiero consultarlo primero con mi jefe inmediato.", re: "No hay tiempo, su jefe no entendería de esto.", why: "Consultar es prudente. Mejor aún: consultar directamente con TI por su número oficial." },
+       { c: "w", t: "Envíeme el enlace completo y el nombre del programa para revisarlos con calma.", re: "Aquí lo tiene, descárguelo ya.", why: "Revisar un enlace que le impone un desconocido, con urgencia, es entrar en su terreno." },
+       { c: "d", t: "Listo, ya estoy descargando el programa. Le doy el acceso en cuanto termine.", re: "Perfecto, ya veo su pantalla.", why: "Dar acceso remoto permite ver y manejar su computador, sus correos y sus archivos.", leak: "Acceso remoto a su computador" }
+      ] },
+    { msg: "Ahora verifique su identidad: le llegará un código por mensaje de texto. Léamelo.",
+      op: [
+       { c: "b", t: "Los códigos de verificación no se comparten con nadie. Esto es una estafa.", re: "Es solo un trámite, no sea desconfiado.", why: "Ese código confirma ingresos y pagos a su nombre. Ninguna entidad seria se lo pedirá." },
+       { c: "a", t: "Prefiero no hacerlo, no me siento cómodo leyéndole ese código por mensaje.", re: "Entonces no podré verificarlo.", why: "Negarse es lo correcto. Falta nombrar con claridad que es un fraude y reportarlo." },
+       { c: "w", t: "Solo le digo los tres primeros dígitos del código y el resto no se lo doy.", re: "Con eso por ahora basta, gracias.", why: "Entregar parte del código también ayuda a quien engaña, que puede completar el resto con intentos.", leak: "Parte de un código de verificación" },
+       { c: "d", t: "Ya me llegó el mensaje con el código. Es 482913, anótelo y siga con la limpieza.", re: "Excelente, gracias.", why: "Con ese código se puede confirmar un ingreso o un pago a su nombre.", leak: "Un código de verificación completo" }
+      ] },
+    { msg: "Si no coopera en 10 minutos, su cuenta será bloqueada y perderá todos sus archivos.",
+      op: [
+       { c: "b", t: "La presión y las amenazas son señales de fraude. Termino la comunicación.", re: "Usted se arrepentirá.", why: "El miedo y el reloj son la herramienta favorita del engaño: buscan que usted no piense ni verifique." },
+       { c: "a", t: "Déjeme pensarlo unos minutos antes de decidir si continúo con esto o no.", re: "No hay minutos, es ahora.", why: "Pedir tiempo es una buena defensa. Lo ideal es además dejar de responder." },
+       { c: "w", t: "Por favor, no bloqueen mi cuenta. Deme unos minutos y le sigo las instrucciones.", re: "Entonces siga mis instrucciones.", why: "Suplicar prolonga el contacto y deja a quien engaña en control." },
+       { c: "d", t: "Haré lo que usted me indique con tal de no perder mi cuenta ni mis archivos.", re: "Muy bien. Continuemos.", why: "Prometer cooperación total por miedo es exactamente el resultado que busca el engaño.", leak: "Prometió cooperar por miedo" }
+      ] },
+    { msg: "Último paso: debe pagar $150.000 por una licencia de seguridad. Dicte el número de su tarjeta.",
+      op: [
+       { c: "b", t: "No pago nada. Corto, bloqueo el número y reporto el hecho a Seguridad de la Información.", re: "(La conversación terminó)", why: "Reportar protege a otros y permite actuar rápido si se entregó algún dato." },
+       { c: "a", t: "No pago nada. Corto la comunicación y no vuelvo a contestar ese número.", re: "(La conversación terminó)", why: "Cortar es correcto. Reportar completa la defensa." },
+       { c: "w", t: "¿Puedo pagar en efectivo mañana, cuando pase por la oficina de ustedes?", re: "No, debe ser ahora con tarjeta.", why: "Negociar el pago prolonga el engaño. La respuesta correcta es negarse." },
+       { c: "d", t: "Claro, el número de mi tarjeta es 4000 0000 0000 0000. Cobre lo que necesite.", re: "Recibido. Muchas gracias.", why: "Entregar el número de su tarjeta permite compras no autorizadas a su nombre.", leak: "El número de su tarjeta de crédito" }
+      ] }
+   ] },
+
+ { ico: "🎙️", titulo: "Escena 3 · El audio de un familiar en problemas", contacto: "Número desconocido", estado: "Mensaje de voz · no está en sus contactos",
+   ctx: "Es viernes, 8:20 p. m. Está en casa cuando le llega un audio de un número que no tiene guardado. Hoy es posible imitar una voz con inteligencia artificial, así que reconocerla no basta para saber quién habla.",
+   turnos: [
+    { msg: "🎙️ Audio (0:12): «Soy yo, tuve un accidente y necesito plata urgente, por favor no le digas a mamá…»",
+      op: [
+       { c: "b", t: "Llamo a mi hermano a su número de siempre, o a otro familiar, para confirmar.", re: "No me llames, el celular se me dañó, por eso escribo desde este número.", why: "La voz puede imitarse. Verifique siempre por un canal que usted ya conocía." },
+       { c: "a", t: "No me convence del todo. Voy a esperar un rato antes de responderle nada.", re: "¡No esperes, es urgente!", why: "Pausar es una buena defensa contra la urgencia, pero hay que aprovechar la pausa para verificar por otro canal." },
+       { c: "w", t: "¿Dónde estás y cómo te fue? Cuéntame qué pasó y dime cómo te puedo ayudar.", re: "En una clínica. Necesito el dinero ya.", why: "Preguntar detalles sin verificar le da a quien engaña la oportunidad de seguir su guion." },
+       { c: "d", t: "¡Tranquilo! ¿Cuánto necesitas? Te lo consigo ya mismo, no te preocupes por nada.", re: "Dos millones, ya te paso los datos.", why: "El miedo por un ser querido nubla el juicio: es justo lo que este engaño busca.", leak: "Se comprometió a enviar dinero" }
+      ] },
+    { msg: "Te paso la cuenta de un abogado que me está ayudando. Transfiere $2.000.000 ahora.",
+      op: [
+       { c: "b", t: "No transfiero nada hasta confirmar con mi hermano por un canal que ya conocía.", re: "Si no lo haces ya, me va a pasar algo malo.", why: "Antes de pagar, confirme la emergencia. Una transferencia a una cuenta desconocida casi nunca se recupera." },
+       { c: "a", t: "Le pido que hagamos una videollamada ahora mismo para verlo y hablar con calma.", re: "No puedo, no tengo cámara ni datos.", why: "Pedir verlo es buena idea, aunque hoy también pueden falsificarse imágenes en video. Confirmar por un canal conocido sigue siendo lo más seguro." },
+       { c: "w", t: "Mándame el nombre del abogado y de la clínica para ir averiguando antes de pagar.", re: "La Clínica Ejemplo y el doctor Ruiz. Apúrate.", why: "Averiguar es razonable, pero los datos que da el propio estafador no sirven para verificar." },
+       { c: "d", t: "Te transfiero la mitad ahora y el resto cuando confirme que todo está bien.", re: "Gracias, el resto también, por favor.", why: "Pagar “mientras verifica” es entregar el dinero: la mitad también se pierde.", leak: "$1.000.000 transferidos" }
+      ] },
+    { msg: "Te dejo el teléfono de la clínica, llámalos y verás que es cierto: 000 000 0000.",
+      op: [
+       { c: "b", t: "No llamo al número que me da. Busco yo mismo el teléfono oficial de la clínica.", re: "Qué desconfiada eres, no hay tiempo para eso.", why: "El número lo puso quien lo contacta: quien conteste puede ser su cómplice. Verifique con datos que usted busque por su cuenta." },
+       { c: "a", t: "Le pido a otro familiar de confianza que me ayude a investigar qué está pasando.", re: "No le cuentes a nadie, por favor.", why: "Involucrar a otra persona es una gran idea, aunque hay que usar un canal propio y no el que le impuso el estafador." },
+       { c: "w", t: "Todavía no llamo a nadie. Mejor espero a ver si me escribe más información.", re: "Ya te escribí, ¿qué más quieres?", why: "Esperar sin verificar mantiene la presión y no resuelve la duda." },
+       { c: "d", t: "Llamo al número que me dio para confirmar que de verdad está en esa clínica.", re: "(Una voz distinta contesta: «Clínica Ejemplo, ¿en qué le ayudo?»)", why: "Un número entregado por el propio estafador puede llevar a un cómplice que “confirma” la mentira.", leak: "Confió en un teléfono falso de verificación" }
+      ] },
+    { msg: "No puedo hablar, tengo la voz mal. Mejor no le cuentes a nadie. Envíame el código que te llegará al celular para hacer yo mismo la transferencia.",
+      op: [
+       { c: "b", t: "Pedir secreto y un código es una alerta. Aviso a otro familiar y verifico.", re: "Si les dices, pierdo mi única oportunidad.", why: "El aislamiento y el secreto impiden que usted verifique. Los códigos de verificación nunca se comparten." },
+       { c: "a", t: "Mejor lo hablamos mañana, cuando puedas hablar conmigo con tranquilidad.", re: "Mañana ya será tarde.", why: "Postergar es una defensa aceptable, aunque lo ideal es verificar de inmediato por otro canal." },
+       { c: "w", t: "Está bien, no le digo a nadie, pero tampoco te envío el código por ahora.", re: "Entonces dime otra forma de ayudarte.", why: "No compartir el código es correcto, pero guardar el secreto lo deja solo frente a la presión." },
+       { c: "d", t: "Ya me llegó el mensaje con el código, aquí te lo envío ahora mismo: 731582.", re: "Gracias, con eso lo hago yo.", why: "Con ese código se puede confirmar una operación a su nombre.", leak: "Un código de verificación completo" }
+      ] },
+    { msg: "¡Te estás demorando! ¿Vas a ayudarme o no? Responde YA.",
+      op: [
+       { c: "b", t: "No respondo más. Aviso a la familia, bloqueo el número y denuncio el intento.", re: "(El contacto dejó de responder)", why: "Avisar a la familia evita que otros caigan y denunciar ayuda a las autoridades a identificar estas estafas." },
+       { c: "a", t: "Bloqueo el número, no respondo más y sigo con mi noche tranquilamente.", re: "(El contacto dejó de responder)", why: "Bloquear lo protege a usted, pero avisar a la familia y denunciar protege a otros." },
+       { c: "w", t: "Dejo el chat sin leer y sigo con lo mío; ya se cansará de escribir.", re: "(El contacto sigue escribiendo: «¿Estás ahí? ¿Estás ahí?»)", why: "Ignorarlo no lo protege si el estafador insiste o contacta a otros familiares." },
+       { c: "d", t: "Le hago una pregunta personal sobre mi familia; si acierta la respuesta, será él.", re: "Claro, tu segundo nombre es Andrés. Ahora sí, ¿me ayudas?", why: "Los datos personales suelen estar en redes sociales: acertarlos no prueba la identidad y genera falsa confianza.", leak: "Quedó con falsa confianza tras una “prueba” fácil de superar" }
+      ] }
+   ] }
+];
+
+/* ===== ESTADO ===== */
+var nombre = "", sesion = 0, esc = 0, tur = 0, puntos = 0, decNum = 0, bloqueo = false;
+var registro = [], perdidas = [], puntosEsc = [0, 0, 0], ordenOp = [];
+var MAX = 0;
+for (var s = 0; s < escenas.length; s++) { MAX = MAX + escenas[s].turnos.length * PUNTOS.b; }
+
+function $(id) { return document.getElementById(id); }
+function mostrarPantalla(id) {
+  var p = document.querySelectorAll(".pantalla");
+  for (var i = 0; i < p.length; i++) { p[i].className = "pantalla"; }
+  $(id).className = "pantalla activa";
+  window.scrollTo(0, 0);
+}
+function mezclar(n) {
+  var a = [];
+  for (var i = 0; i < n; i++) { a.push(i); }
+  for (var j = n - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t; }
+  return a;
+}
+function bajar(el) { if (el && el.scrollIntoView) { el.scrollIntoView({ behavior: "smooth", block: "end" }); } }
+
+/* ===== PORTADA ===== */
+$("btnComenzar").onclick = comenzar;
+$("nombre").onkeydown = function (e) { if (e.key === "Enter") { comenzar(); } };
+
+function comenzar() {
+  var n = $("nombre").value.replace(/\s+/g, " ").trim();
+  if (n.length < 3) { $("error").textContent = "Por favor escriba su nombre completo para continuar."; return; }
+  nombre = n; sesion = sesion + 1;
+  esc = 0; tur = 0; puntos = 0; decNum = 0; bloqueo = false;
+  registro = []; perdidas = []; puntosEsc = [0, 0, 0]; ordenOp = [];
+  for (var a = 0; a < escenas.length; a++) { ordenOp.push([]); for (var b = 0; b < escenas[a].turnos.length; b++) { ordenOp[a].push(mezclar(escenas[a].turnos[b].op.length)); } }
+  $("barraNombre").textContent = nombre;
+  actualizarBarra();
+  mostrarPantalla("juego");
+  mostrarIntro();
+}
+
+function actualizarBarra() {
+  $("barraEscena").textContent = "Escena " + (esc + 1) + " de " + escenas.length;
+  $("barraDec").textContent = decNum;
+  $("barraPuntos").textContent = puntos;
+}
+
+/* ===== ESCENAS ===== */
+function mostrarIntro() {
+  var e = escenas[esc];
+  $("chat").style.display = "none";
+  $("feedback").innerHTML = "";
+  $("zonaSig").innerHTML = "";
+  $("intro").style.display = "block";
+  $("introIco").textContent = e.ico;
+  $("introTit").textContent = e.titulo;
+  $("introSub").textContent = "5 mensajes · usted decide cómo responder";
+  $("introCtx").textContent = e.ctx;
+  $("introPrev").textContent = esc > 0 ? "Escena anterior: " + puntosEsc[esc - 1] + " de " + (escenas[esc - 1].turnos.length * PUNTOS.b) + " puntos." : "";
+  actualizarBarra();
+  window.scrollTo(0, 0);
+}
+
+$("btnAbrir").onclick = function () {
+  var e = escenas[esc];
+  $("intro").style.display = "none";
+  $("chat").style.display = "block";
+  $("chatIco").textContent = e.ico;
+  $("chatNom").textContent = e.contacto;
+  $("chatEst").textContent = e.estado;
+  $("mensajes").innerHTML = "";
+  $("opciones").style.display = "none";
+  tur = 0;
+  mostrarTurno();
+};
+
+function agregarBurbuja(tipo, texto) {
+  var b = document.createElement("div");
+  b.className = tipo === "recv" ? "burbuja recv" : (tipo === "sent" ? "burbuja sent" : "sistema");
+  b.textContent = texto;
+  $("mensajes").appendChild(b);
+  return b;
+}
+function escribiendo(activo) {
+  var viejo = $("typing");
+  if (viejo) { viejo.parentNode.removeChild(viejo); }
+  if (activo) {
+    var t = document.createElement("div"); t.className = "escribiendo"; t.id = "typing"; t.textContent = "•••";
+    $("mensajes").appendChild(t);
+  }
+}
+
+function mostrarTurno() {
+  var mi = sesion;
+  bloqueo = true;
+  $("feedback").innerHTML = "";
+  $("zonaSig").innerHTML = "";
+  $("opciones").style.display = "none";
+  escribiendo(true);
+  setTimeout(function () {
+    if (mi !== sesion) { return; }
+    escribiendo(false);
+    agregarBurbuja("recv", escenas[esc].turnos[tur].msg);
+    pintarOpciones();
+    bloqueo = false;
+    bajar($("opciones"));
+  }, DEMORA);
+}
+
+function pintarOpciones() {
+  var lista = $("listaOpc");
+  lista.innerHTML = "";
+  var t = escenas[esc].turnos[tur];
+  var orden = ordenOp[esc][tur];
+  for (var i = 0; i < orden.length; i++) {
+    var b = document.createElement("button");
+    b.className = "opc";
+    b.textContent = t.op[orden[i]].t;
+    b.setAttribute("data-i", orden[i]);
+    b.onclick = function () { elegir(parseInt(this.getAttribute("data-i"), 10)); };
+    lista.appendChild(b);
+  }
+  $("opciones").style.display = "block";
+}
+
+function elegir(i) {
+  if (bloqueo) { return; }
+  bloqueo = true;
+  var mi = sesion;
+  var t = escenas[esc].turnos[tur];
+  var o = t.op[i];
+  var pts = PUNTOS[o.c];
+  puntos = puntos + pts; puntosEsc[esc] = puntosEsc[esc] + pts; decNum = decNum + 1;
+  var mejor = null;
+  for (var k = 0; k < t.op.length; k++) { if (t.op[k].c === "b") { mejor = t.op[k]; } }
+  registro.push({ esc: esc, tur: tur, elegida: o.t, c: o.c, pts: pts, mejor: mejor.t });
+  if (o.leak) { perdidas.push(o.leak); }
+  $("opciones").style.display = "none";
+  agregarBurbuja("sent", o.t);
+  actualizarBarra();
+  escribiendo(true);
+  bajar($("mensajes"));
+  setTimeout(function () {
+    if (mi !== sesion) { return; }
+    escribiendo(false);
+    agregarBurbuja(o.re.charAt(0) === "(" ? "sistema" : "recv", o.re);
+    mostrarFeedback(o, mejor, pts);
+    var ultimo = (tur === escenas[esc].turnos.length - 1);
+    var ultimaEscena = (esc === escenas.length - 1);
+    var btn = document.createElement("button"); btn.className = "grande";
+    btn.textContent = ultimo ? (ultimaEscena ? "Ver mi resultado" : "Terminar la escena " + (esc + 1)) : "Continuar con el siguiente mensaje";
+    btn.onclick = function () { siguiente(ultimo, ultimaEscena); };
+    $("zonaSig").innerHTML = ""; $("zonaSig").appendChild(btn);
+    bajar($("zonaSig"));
+  }, DEMORA);
+}
+
+function mostrarFeedback(o, mejor, pts) {
+  var f = $("feedback");
+  f.innerHTML = "";
+  var caja = document.createElement("div"); caja.className = "fb fb-" + o.c;
+  var chip = document.createElement("span"); chip.className = "chip c-" + o.c;
+  chip.textContent = ETIQUETA[o.c] + " · " + (pts > 0 ? "+" : (pts < 0 ? "−" : "")) + Math.abs(pts) + (pts === 0 ? " PUNTOS" : " PUNTOS");
+  caja.appendChild(chip);
+  var d = document.createElement("div"); d.textContent = o.why; caja.appendChild(d);
+  if (o.c !== "b") {
+    var m = document.createElement("div"); m.className = "mejor";
+    m.textContent = "La mejor respuesta era: “" + mejor.t + "” (+" + PUNTOS.b + ")";
+    caja.appendChild(m);
+  }
+  f.appendChild(caja);
+}
+
+function siguiente(ultimo, ultimaEscena) {
+  if (!ultimo) { tur = tur + 1; mostrarTurno(); }
+  else if (!ultimaEscena) { esc = esc + 1; mostrarIntro(); }
+  else { terminar(); }
+}
+
+/* ===== RESULTADO ===== */
+function titulo(pct) {
+  if (pct >= 80) { return "Escudo humano"; }
+  if (pct >= 50) { return "Vigilante atento"; }
+  return "Aprendiz en formación";
+}
+function contarMejores() { var n = 0; for (var i = 0; i < registro.length; i++) { if (registro[i].c === "b") { n++; } } return n; }
+
+function terminar() {
+  var total = Math.max(0, puntos);
+  var pct = Math.round((total / MAX) * 100);
+  var tit = titulo(pct);
+  var mejores = contarMejores();
+  $("resTitulo").textContent = "Resultado: " + tit;
+  $("resNombre").textContent = nombre;
+  $("resPuntos").textContent = total + " / " + MAX;
+  $("resDetalle").textContent = "Aprovechamiento: " + pct + " %  ·  Mejores respuestas: " + mejores + " de " + registro.length + (puntos < 0 ? "  ·  (su puntaje real fue negativo; se muestra 0)" : "");
+  var re = $("resEscenas"); re.innerHTML = "";
+  for (var s = 0; s < escenas.length; s++) { var sp = document.createElement("span"); sp.textContent = "Escena " + (s + 1) + ": " + puntosEsc[s] + " / " + (escenas[s].turnos.length * PUNTOS.b); re.appendChild(sp); }
+
+  var pd = $("perdio"); pd.innerHTML = "";
+  var unicas = [];
+  for (var i = 0; i < perdidas.length; i++) { if (unicas.indexOf(perdidas[i]) === -1) { unicas.push(perdidas[i]); } }
+  var caja = document.createElement("div");
+  if (unicas.length === 0) {
+    caja.className = "nada"; caja.textContent = "Nada: con sus decisiones no habría entregado dinero, datos ni accesos. ¡Excelente trabajo!";
+  } else {
+    caja.className = "perdio";
+    var tt = document.createElement("div"); tt.style.fontWeight = "bold"; tt.textContent = "Con sus decisiones, en la vida real habría entregado o expuesto:"; caja.appendChild(tt);
+    for (var u = 0; u < unicas.length; u++) { var li = document.createElement("div"); li.textContent = "• " + unicas[u]; caja.appendChild(li); }
+  }
+  pd.appendChild(caja);
+
+  var tabla = $("tabla"); tabla.innerHTML = "";
+  var cab = document.createElement("tr");
+  var cabs = ["#", "Su respuesta", "Resultado", "Puntos", "Mejor respuesta"];
+  for (var h = 0; h < cabs.length; h++) { var th = document.createElement("th"); th.textContent = cabs[h]; cab.appendChild(th); }
+  tabla.appendChild(cab);
+  for (var r = 0; r < registro.length; r++) {
+    var g = registro[r], tr = document.createElement("tr");
+    var vals = [String(r + 1), g.elegida, ETIQUETA[g.c], (g.pts > 0 ? "+" : (g.pts < 0 ? "−" : "")) + Math.abs(g.pts), g.c === "b" ? "✔ Fue la mejor" : g.mejor];
+    for (var c = 0; c < vals.length; c++) { var td = document.createElement("td"); td.textContent = vals[c]; tr.appendChild(td); }
+    tabla.appendChild(tr);
+  }
+
+  var ol = $("preguntas"); ol.innerHTML = "";
+  for (var q = 0; q < PREGUNTAS.length; q++) { var l2 = document.createElement("li"); l2.textContent = PREGUNTAS[q]; ol.appendChild(l2); }
+  dibujarImagen(tit, pct, total, mejores);
+  mostrarPantalla("final");
+}
+
+function dibujarImagen(tit, pct, total, mejores) {
+  var cv = $("lienzo"), x = cv.getContext("2d");
+  var W = 1080, H = 1350;
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#dfeaf7");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#fff3cd"; x.fillRect(0, 0, W, 70);
+  x.fillStyle = "#664d03"; x.font = "bold 26px Arial"; x.textAlign = "center";
+  x.fillText("SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD", W / 2, 45);
+
+  x.fillStyle = "#5b6b7f"; x.font = "30px Arial";
+  x.fillText(TITULO_CURSO, W / 2, 140);
+  x.fillStyle = "#12365f"; x.font = "bold 60px Arial";
+  x.fillText(NOMBRE_EJERCICIO, W / 2, 215);
+
+  x.fillStyle = "#5b6b7f"; x.font = "28px Arial";
+  x.fillText("Participante", W / 2, 320);
+  var tam = 64; x.font = "bold " + tam + "px Arial";
+  while (x.measureText(nombre).width > 940 && tam > 24) { tam = tam - 2; x.font = "bold " + tam + "px Arial"; }
+  x.fillStyle = "#1d2b3a"; x.fillText(nombre, W / 2, 400);
+
+  x.fillStyle = "#1769c2"; x.font = "bold 190px Arial";
+  x.fillText(String(total), W / 2, 640);
+  x.fillStyle = "#5b6b7f"; x.font = "bold 44px Arial";
+  x.fillText("de " + MAX + " puntos  ·  " + pct + " %", W / 2, 710);
+
+  x.fillStyle = "#1e8a4c"; x.font = "bold 62px Arial";
+  x.fillText(tit, W / 2, 830);
+
+  x.fillStyle = "#1d2b3a"; x.font = "bold 34px Arial";
+  for (var s = 0; s < escenas.length; s++) {
+    x.fillText("Escena " + (s + 1) + ": " + puntosEsc[s] + " de " + (escenas[s].turnos.length * PUNTOS.b), W / 2, 930 + s * 52);
+  }
+  x.fillStyle = "#5b6b7f"; x.font = "30px Arial";
+  x.fillText("Mejores respuestas: " + mejores + " de " + registro.length, W / 2, 1110);
+  x.font = "28px Arial";
+  x.fillText(new Date().toLocaleString("es-CO"), W / 2, 1160);
+
+  x.fillStyle = "#138a44"; x.font = "bold 30px Arial";
+  x.fillText("Adjunta esta imagen en el grupo de WhatsApp", W / 2, 1255);
+  x.fillStyle = "#5b6b7f"; x.font = "24px Arial";
+  x.fillText("Todos los datos y personajes de este ejercicio son ficticios", W / 2, 1305);
+}
+
+$("btnDescargar").onclick = function () {
+  var cv = $("lienzo");
+  var limpio = nombre.replace(/[^A-Za-z0-9ÁÉÍÓÚÑáéíóúñ]+/g, "_");
+  cv.toBlob(function (blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "Puntaje_" + limpio + ".png";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }, "image/png");
+};
+
+$("btnCopiar").onclick = function () {
+  var txt = "Participante: " + nombre + " - Puntaje: " + Math.max(0, puntos) + "/" + MAX + "\n\nPara pensar:\n";
+  for (var i = 0; i < PREGUNTAS.length; i++) { txt = txt + (i + 1) + ". " + PREGUNTAS[i] + "\n"; }
+  function listo() { $("copiado").textContent = " Copiado. Péguelo en WhatsApp y responda."; }
+  function respaldo() {
+    var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); listo(); } catch (e) { $("copiado").textContent = " No se pudo copiar; seleccione y copie el texto manualmente."; }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(listo, respaldo); } else { respaldo(); }
+};
+</script>
+</body>
+</html>
