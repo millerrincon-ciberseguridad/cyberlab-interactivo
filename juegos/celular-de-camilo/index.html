@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El celular de Camilo - Ciberseguridad para Todos</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; background: #e9eef4; color: #1d2b3a; margin: 0; }
+.aviso { background: #fff3cd; color: #664d03; text-align: center; padding: 8px; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ecd98a; }
+.pantalla { display: none; }
+.pantalla.activa { display: block; }
+.marco { max-width: 760px; margin: 0 auto; padding: 14px; }
+.tarjeta { background: #fff; border: 1px solid #d5dee9; border-radius: 14px; padding: 22px; margin-top: 14px; box-shadow: 0 2px 8px rgba(30,60,100,.08); }
+h1 { margin: 0 0 6px 0; font-size: 28px; color: #12365f; }
+h2 { margin-top: 0; color: #12365f; }
+h3 { color: #12365f; margin: 18px 0 8px 0; }
+.sub { color: #5b6b7f; margin-top: 0; }
+.reglas li { margin-bottom: 8px; line-height: 1.4; }
+.alcance { background: #e8f7ee; border-left: 5px solid #2e9e5b; padding: 12px 14px; border-radius: 6px; margin: 14px 0; font-size: 14px; line-height: 1.5; color: #124a2a; }
+.wa { background: #e9f9ef; border: 2px dashed #25a85a; padding: 14px; border-radius: 8px; margin: 14px 0; font-size: 15px; line-height: 1.5; color: #0d3d22; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 8px 0; }
+.chip { display: inline-block; font-size: 12px; font-weight: bold; padding: 5px 10px; border-radius: 8px; color: #fff; }
+.c-ok { background: #1e8a4c; }
+.c-pen { background: #6b7a8c; }
+.c-mal { background: #b42318; }
+.c-con { background: #1e8a4c; }
+.c-par { background: #f2c14e; color: #3d2c00; }
+label { font-weight: bold; display: block; margin-top: 18px; }
+input[type=text] { width: 100%; padding: 12px; margin-top: 6px; border-radius: 8px; border: 1px solid #b8c4d4; font-size: 17px; color: #1d2b3a; }
+input[type=text]:focus { outline: 2px solid #1769c2; border-color: #1769c2; }
+button { padding: 11px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin: 6px 6px 0 0; }
+.grande { background: #1769c2; color: #fff; font-size: 17px; padding: 14px 26px; margin-top: 18px; }
+.b4 { background: #e3e9f2; color: #1d2b3a; }
+.b5 { background: #1faa59; color: #fff; }
+#error { color: #b42318; margin-top: 8px; min-height: 18px; font-size: 14px; }
+.barra { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #fff; flex-wrap: wrap; gap: 8px; font-size: 14px; border-bottom: 2px solid #c9d6e6; box-shadow: 0 2px 6px rgba(30,60,100,.08); }
+.mision { background: #eef4fb; border-left: 5px solid #1769c2; padding: 12px 14px; border-radius: 6px; line-height: 1.5; font-size: 14px; margin-top: 14px; }
+
+/* ===== Teléfono simulado ===== */
+.escena { display: flex; justify-content: center; margin-top: 16px; }
+.telefono { width: 100%; max-width: 380px; background: #111a27; border-radius: 38px; padding: 14px 12px 18px 12px; box-shadow: 0 10px 30px rgba(10,30,60,.35); }
+.notch { width: 90px; height: 8px; background: #2a3a50; border-radius: 6px; margin: 0 auto 10px auto; }
+.tel-pantalla { background: #f4f7fb; border-radius: 26px; min-height: 560px; overflow: hidden; display: flex; flex-direction: column; }
+.status { display: flex; justify-content: space-between; padding: 10px 18px 6px 18px; font-size: 12px; color: #44556a; font-weight: bold; }
+.tel-cab { padding: 6px 16px 12px 16px; }
+.tel-cab h2 { margin: 0; font-size: 20px; color: #12365f; }
+.tel-cab p { margin: 4px 0 0 0; font-size: 12px; color: #5b6b7f; }
+.iconos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 6px 16px 18px 16px; }
+.ico { background: #fff; border: 1px solid #d5dee9; border-radius: 18px; padding: 16px 8px; text-align: center; margin: 0; color: #1d2b3a; box-shadow: 0 1px 4px rgba(30,60,100,.08); }
+.ico:hover { border-color: #1769c2; }
+.ico .e { font-size: 34px; display: block; margin-bottom: 6px; }
+.ico .n { font-size: 13px; font-weight: bold; display: block; }
+.ico .v { font-size: 11px; color: #1e8a4c; display: block; margin-top: 4px; min-height: 14px; }
+.volver { background: transparent; color: #1769c2; padding: 4px 0; margin: 0 0 6px 0; font-size: 13px; }
+.fila { display: flex; align-items: center; gap: 10px; background: #fff; border-bottom: 1px solid #e3e9f2; padding: 12px 16px; }
+.fila .tx { flex: 1; }
+.fila .t { font-size: 14px; font-weight: bold; color: #1d2b3a; line-height: 1.3; }
+.fila .h { font-size: 12px; color: #5b6b7f; margin-top: 3px; line-height: 1.35; }
+.sw-caja { text-align: center; min-width: 74px; }
+.sw { position: relative; width: 52px; height: 30px; border-radius: 16px; background: #aab6c6; padding: 0; margin: 0 auto; border: none; transition: background .2s; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: left .2s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.sw.on { background: #1769c2; }
+.sw.on::after { left: 25px; }
+.sw-et { font-size: 11px; margin-top: 3px; color: #44556a; font-weight: bold; }
+.pie-tel { margin-top: auto; padding: 10px 16px 14px 16px; font-size: 12px; color: #5b6b7f; text-align: center; }
+.contadores { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; }
+.contadores span { background: #fff; border: 1px solid #d5dee9; border-radius: 10px; padding: 6px 12px; }
+.zona-entrega { text-align: center; }
+#msgEntrega { min-height: 20px; margin-top: 10px; font-size: 14px; color: #8a5a00; font-weight: bold; }
+
+/* ===== Resultado ===== */
+.resultado-cab { text-align: center; }
+.punt { font-size: 56px; font-weight: bold; color: #1769c2; margin: 4px 0; }
+.resumen-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.resumen-chips span { background: #eef4fb; border: 1px solid #c9d6e6; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: bold; }
+.cuenta { background: #eef4fb; border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.6; margin-top: 12px; text-align: left; }
+.cfg { border: 1px solid #d5dee9; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: #fff; line-height: 1.45; font-size: 14px; }
+.cfg .cab { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
+.cfg .nom { font-weight: bold; }
+.cfg .est { font-size: 12px; color: #5b6b7f; }
+.cfg.k-ok { border-left: 6px solid #1e8a4c; }
+.cfg.k-con { border-left: 6px solid #1e8a4c; }
+.cfg.k-pen { border-left: 6px solid #6b7a8c; }
+.cfg.k-mal { border-left: 6px solid #b42318; }
+.fuego { border: 2px solid; border-radius: 12px; padding: 14px; margin-bottom: 12px; line-height: 1.5; font-size: 14px; }
+.fuego.f-pro { background: #e6f7ec; border-color: #1e8a4c; }
+.fuego.f-par { background: #fff7de; border-color: #d6a21a; }
+.fuego.f-exp { background: #fdeceb; border-color: #b42318; }
+.fuego .tt { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; font-weight: bold; font-size: 15px; }
+.fuego ul { margin: 6px 0 0 0; padding-left: 0; list-style: none; }
+.fuego li { margin-bottom: 4px; }
+canvas { max-width: 100%; width: 320px; border: 1px solid #d5dee9; border-radius: 10px; display: block; margin: 10px auto; }
+.preguntas li, .oro li { margin-bottom: 10px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="aviso">SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD – PERSONAJE, TELÉFONO Y DATOS FICTICIOS – NO SE GUARDA NI SE ENVÍA NINGÚN DATO</div>
+
+<!-- PORTADA -->
+<div class="pantalla activa" id="portada">
+  <div class="marco">
+    <div class="tarjeta">
+      <h1>El celular de Camilo</h1>
+      <p class="sub">Ciberseguridad para Todos · Ejercicio individual</p>
+      <p>Usted es <b>técnico/a de seguridad digital</b>. <b>Camilo Ejemplo</b>, un compañero ficticio que acaba de empezar a trabajar, le entrega su celular con una petición: <b>“revíselo y déjelo seguro antes de que me pase algo”</b>. El teléfono está en pantalla: usted lo abre, revisa sus <b>6 áreas</b> y cambia lo que considere inseguro.</p>
+
+      <div class="alcance">
+        <b>Alcance del ejercicio:</b> es una simulación 100 % local. El teléfono, la persona, las aplicaciones y los datos son <b>inventados</b>. No se le pide ninguna contraseña ni dato real, y <b>no se toca su celular de verdad</b>. Su nombre solo se usa para mostrarlo en su resultado. No se guarda ni se envía a ningún sitio.
+      </div>
+
+      <h2>Reglas</h2>
+      <ol class="reglas">
+        <li>El celular tiene <b>6 áreas</b> con <b>4 configuraciones</b> cada una: <b>24 en total</b>. Cada una es un interruptor que usted puede activar o desactivar. No hay cronómetro.</li>
+        <li>Toque un área, lea cada configuración y <b>cambie el interruptor solo si cree que es inseguro</b>. Si cree que está bien, déjelo como está. Puede cambiar de opinión hasta que entregue el celular.</li>
+        <li><b>Regla simple:</b> cada configuración vale <b>5 puntos si, al entregar, queda en el estado seguro</b>, sea porque usted la corrigió o porque ya estaba bien y la respetó. Así se califica cada una:
+          <div class="chips">
+            <span class="chip c-ok">CORREGIDA: +5 (era insegura y la cambió)</span>
+            <span class="chip c-con">BIEN CONSERVADA: +5 (estaba bien y no la tocó)</span>
+            <span class="chip c-pen">PENDIENTE: 0 (era insegura y no la cambió)</span>
+            <span class="chip c-mal">EMPEORÓ: −5 (estaba bien y la dejó insegura)</span>
+          </div>
+          De las 24 configuraciones, <b>15 son inseguras</b> y <b>9 están bien</b>. El máximo es <b>120 puntos</b> y el mínimo que se muestra es 0.
+        </li>
+        <li>Al final verá, configuración por configuración, qué hizo y por qué, y una <b>prueba de fuego</b>: 6 situaciones de la vida real para ver qué habría pasado con el celular tal como usted lo dejó.</li>
+        <li>También recibirá su <b>puntaje</b> y una <b>imagen con su nombre y resultado</b>.</li>
+        <li><b>Para acreditar su participación:</b> responda las 5 preguntas de reflexión en el <b>grupo de WhatsApp del curso</b>, adjuntando la imagen de su puntaje.</li>
+      </ol>
+
+      <label for="nombre">Escriba su nombre completo</label>
+      <input type="text" id="nombre" maxlength="40" placeholder="Ej.: María Pérez" autocomplete="off">
+      <div id="error"></div>
+      <button class="grande" id="btnComenzar">Recibir el celular</button>
+    </div>
+  </div>
+</div>
+
+<!-- REVISIÓN -->
+<div class="pantalla" id="juego">
+  <div class="barra">
+    <div>Participante: <b id="barraNombre"></b></div>
+    <div>Áreas revisadas: <b id="barraAreas">0</b> de 6</div>
+    <div>Cambios hechos: <b id="barraCambios">0</b></div>
+  </div>
+  <div class="marco">
+    <div class="mision"><b>Misión:</b> abra cada área del celular y cambie el interruptor <b>solo de lo que sea inseguro</b>. Calificación: <b>+5</b> por cada configuración que quede segura (corregida o bien conservada), <b>0</b> por una insegura que no corrigió y <b>−5</b> por dejar insegura una que estaba bien.</div>
+
+    <div class="escena">
+      <div class="telefono">
+        <div class="notch"></div>
+        <div class="tel-pantalla">
+          <div class="status"><span>9:41</span><span>Teléfono Ejemplo · de Camilo</span></div>
+          <div id="contenidoTel"></div>
+          <div class="pie-tel" id="pieTel"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contadores">
+      <span>Pendiente por revisar: <b id="faltan">6</b> áreas</span>
+    </div>
+    <div class="zona-entrega">
+      <button class="b5 grande" id="btnEntregar">Entregar el celular</button>
+      <div id="msgEntrega"></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pantalla" id="final">
+  <div class="marco">
+    <div class="tarjeta resultado-cab">
+      <h2 id="resTitulo"></h2>
+      <p class="sub">Participante: <b id="resNombre"></b></p>
+      <div class="punt" id="resPuntos"></div>
+      <p id="resDetalle"></p>
+      <div class="resumen-chips" id="resChips"></div>
+      <div class="cuenta" id="resCuenta"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Prueba de fuego</h2>
+      <p class="sub">Esta prueba <b>no suma ni resta puntos</b>: solo le muestra qué habría pasado en 6 situaciones reales con el celular tal como usted lo dejó.</p>
+      <div id="fuegos"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su imagen de puntaje</h2>
+      <canvas id="lienzo" width="1080" height="1350"></canvas>
+      <div style="text-align:center">
+        <button class="b5" id="btnDescargar">Descargar imagen de mi puntaje</button>
+        <p class="sub" style="font-size:13px">Si el botón no descarga la imagen en su celular, mantenga presionada la imagen y guárdela, o tome una captura de pantalla.</p>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su revisión, configuración por configuración</h2>
+      <div id="detalle"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>5 reglas de oro para su propio celular</h2>
+      <ol class="oro">
+        <li><b>Bloquéelo bien:</b> PIN, bloqueo automático y notificaciones sin contenido visible en la pantalla bloqueada.</li>
+        <li><b>Active la verificación en dos pasos</b> en el correo y en la mensajería, y no guarde claves en una nota.</li>
+        <li><b>Instale aplicaciones solo desde la tienda oficial</b> y retire los permisos que no necesitan.</li>
+        <li><b>Mantenga todo actualizado</b> y con copia de seguridad cifrada.</li>
+        <li><b>Active “Buscar mi dispositivo”</b> antes de que lo necesite.</li>
+      </ol>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Para pensar</h2>
+      <ol class="preguntas" id="preguntas"></ol>
+      <div class="wa">
+        <b>Responde a estas preguntas en el grupo de WhatsApp adjuntando esta imagen de tu puntaje para acreditar tu participación en el ejercicio.</b>
+      </div>
+      <div style="text-align:center">
+        <button class="b4" id="btnCopiar">Copiar las preguntas</button>
+        <span id="copiado" class="sub" style="font-size:13px"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIGURACIÓN (puede editarse sin tocar el resto) ===== */
+var TITULO_CURSO = "Ciberseguridad para Todos";
+var NOMBRE_EJERCICIO = "El celular de Camilo";
+var PTS_CORREGIDA = 5;
+var PTS_CONSERVADA = 5;
+var PTS_EMPEORO = -5;
+var PREGUNTAS = [
+  "¿Qué configuración del celular de Camilo lo sorprendió más y por qué podía ser peligrosa?",
+  "¿Qué riesgos dejó pendientes en su revisión y por qué cree que no los cambió?",
+  "Piense en su propio celular, sin compartir datos sensibles: ¿cuáles 3 de estas 15 configuraciones corregirá esta semana?",
+  "En la prueba de fuego, ¿qué situación (pérdida del celular, Wi-Fi público, app falsa, grupo de desconocidos, clave filtrada o daño del equipo) le preocupa más en su vida diaria y qué hará distinto?",
+  "¿A quién de su familia o de su trabajo le ayudará a revisar el celular esta semana y qué le recomendará primero?"
+];
+
+/* ===== ÁREAS Y CONFIGURACIONES (todo ficticio)
+   ini = estado inicial (true = activado) | ideal = estado seguro | t = nombre | h = lo que muestra el teléfono | why = explicación ===== */
+var areas = [
+ { id: "a", ico: "🔒", nombre: "Pantalla y bloqueo", items: [
+   { id: "a1", t: "Bloqueo con PIN de 6 dígitos", h: "Se pide un PIN para abrir el teléfono", ini: false, ideal: true, why: "Sin PIN, cualquiera que tenga el teléfono en la mano accede a sus correos, su mensajería y su banca. El bloqueo es la primera barrera." },
+   { id: "a2", t: "Mostrar mensajes con la pantalla bloqueada", h: "El texto de los mensajes aparece sin desbloquear", ini: true, ideal: false, why: "Con el contenido visible, cualquiera puede leer mensajes y códigos de verificación sin desbloquear el teléfono. Conviene ocultarlo." },
+   { id: "a3", t: "Desbloqueo con huella", h: "Abre el teléfono con la huella, además del PIN", ini: true, ideal: true, why: "La huella, junto con el PIN, es cómoda y segura. No hacía falta cambiarla." },
+   { id: "a4", t: "Bloqueo automático a los 30 segundos", h: "El teléfono se bloquea solo tras 30 segundos de inactividad", ini: true, ideal: true, why: "Bloquear tras pocos segundos evita que un teléfono olvidado quede abierto. Estaba bien." }
+ ]},
+ { id: "b", ico: "📲", nombre: "Aplicaciones y permisos", items: [
+   { id: "b1", t: "Linterna Súper Brillo: acceso a contactos y mensajes", h: "La app de linterna puede leer sus contactos y mensajes", ini: true, ideal: false, why: "Una linterna no necesita leer contactos ni mensajes. Los permisos excesivos son una señal de alerta: conviene retirarlos." },
+   { id: "b2", t: "Instalar apps de fuentes desconocidas", h: "Permite instalar apps descargadas fuera de la tienda oficial", ini: true, ideal: false, why: "Las apps de fuentes desconocidas no pasan por la revisión de la tienda oficial. Lo seguro es instalar solo desde la tienda oficial." },
+   { id: "b3", t: "Mapas Ejemplo: ubicación solo mientras se usa", h: "La app usa la ubicación únicamente cuando está abierta", ini: true, ideal: true, why: "Permitir la ubicación solo mientras se usa la app es el nivel adecuado para un mapa. Estaba bien." },
+   { id: "b4", t: "Análisis de seguridad de aplicaciones", h: "Revisa las apps instaladas en busca de comportamientos dañinos", ini: true, ideal: true, why: "Este análisis ayuda a detectar apps dañinas. Debe seguir activo." }
+ ]},
+ { id: "c", ico: "📶", nombre: "Wi-Fi y conexiones", items: [
+   { id: "c1", t: "Conexión automática a Wi-Fi abiertas", h: "El teléfono se une solo a cualquier red abierta que encuentre", ini: true, ideal: false, why: "Unirse sin pedir permiso a redes abiertas expone su tráfico. Es mejor elegir manualmente las redes en las que confía." },
+   { id: "c2", t: "Bluetooth visible para todos", h: "Cualquier dispositivo cercano puede ver su teléfono", ini: true, ideal: false, why: "Con el Bluetooth visible, cualquier dispositivo cercano puede verlo e intentar conectarse. Déjelo oculto." },
+   { id: "c3", t: "Zona Wi-Fi con clave de 12 caracteres", h: "Comparte internet protegido con una clave de 12 caracteres", ini: true, ideal: true, why: "Una zona Wi-Fi con una clave de 12 caracteres es razonable. Estaba bien." },
+   { id: "c4", t: "VPN de la empresa en redes públicas", h: "Conecta la VPN de la empresa al usar redes públicas", ini: false, ideal: true, why: "En redes públicas conviene usar la VPN de la empresa para que la conexión viaje cifrada." }
+ ]},
+ { id: "d", ico: "💬", nombre: "Mensajería", items: [
+   { id: "d1", t: "Verificación en dos pasos de la mensajería", h: "Pide un PIN adicional al registrar el número en otro teléfono", ini: false, ideal: true, why: "Con la verificación en dos pasos, nadie puede registrar su número en otro teléfono solo con un código de verificación." },
+   { id: "d2", t: "Descarga automática de archivos", h: "Se descargan fotos, documentos y archivos de cualquier contacto", ini: true, ideal: false, why: "La descarga automática permite que lleguen archivos peligrosos sin que usted decida abrirlos. Conviene desactivarla." },
+   { id: "d3", t: "Ocultar foto y última conexión a desconocidos", h: "Solo sus contactos ven su foto y su última conexión", ini: true, ideal: true, why: "Ocultar esos datos a desconocidos reduce lo que alguien puede averiguar de usted. Estaba bien." },
+   { id: "d4", t: "Cualquiera puede agregarme a grupos", h: "Cualquier persona puede incluirlo en un grupo", ini: true, ideal: false, why: "Si cualquiera puede agregarlo a grupos, desconocidos pueden enviarle enlaces y archivos. Conviene limitarlo a sus contactos." }
+ ]},
+ { id: "e", ico: "🔑", nombre: "Cuentas y claves", items: [
+   { id: "e1", t: "Verificación en dos pasos del correo", h: "Pide un segundo factor además de la contraseña del correo", ini: false, ideal: true, why: "Con la verificación en dos pasos, aunque se filtre la contraseña, nadie entra al correo sin el segundo factor. El correo permite recuperar casi todas sus cuentas." },
+   { id: "e2", t: "Misma contraseña en correo, redes y banca", h: "Una sola contraseña sirve para el correo, las redes y la banca", ini: true, ideal: false, why: "Si usa la misma contraseña en todas partes, una filtración en un sitio abre todas sus cuentas. Use una contraseña distinta por cuenta." },
+   { id: "e3", t: "Alertas de inicio de sesión en dispositivos nuevos", h: "Avisa cuando alguien inicia sesión desde un dispositivo nuevo", ini: true, ideal: true, why: "Las alertas le avisan a tiempo de un acceso extraño. Debe dejarlas activas." },
+   { id: "e4", t: "Contraseñas guardadas en una nota del celular", h: "Hay una nota llamada “Claves” con las contraseñas escritas", ini: true, ideal: false, why: "Una nota con las claves es lo primero que se vería si alguien accede al teléfono. Use un administrador de contraseñas." }
+ ]},
+ { id: "f", ico: "🔄", nombre: "Actualizaciones y copias", items: [
+   { id: "f1", t: "Actualizaciones automáticas de seguridad", h: "El sistema instala por sí solo las correcciones de seguridad", ini: true, ideal: true, why: "Las actualizaciones corrigen fallos de seguridad conocidos. Debe seguir activado." },
+   { id: "f2", t: "Copia de seguridad automática cifrada", h: "Guarda fotos, contactos y chats cifrados en la nube", ini: false, ideal: true, why: "Con una copia de seguridad cifrada, sus fotos, contactos y chats se recuperan si el teléfono se daña o se pierde." },
+   { id: "f3", t: "Buscar mi dispositivo", h: "Permite ubicar, bloquear o borrar el teléfono a distancia", ini: false, ideal: true, why: "Si pierde el teléfono, puede localizarlo, bloquearlo o borrarlo a distancia. Debe activarse antes de necesitarlo." },
+   { id: "f4", t: "Cifrado del almacenamiento", h: "Los datos del teléfono se guardan cifrados", ini: true, ideal: true, why: "El cifrado protege los datos si el teléfono cae en otras manos. Debe seguir activado." }
+ ]}
+];
+
+/* ===== PRUEBA DE FUEGO: cada chequeo = [id de configuración, texto si queda mal, texto si queda bien] ===== */
+var fuegos = [
+ { ico: "🚌", t: "Se le pierde el celular en el transporte público", c: [
+   ["a1", "Sin PIN, quien lo encuentre entra directo a todo.", "Con PIN, quien lo encuentre no puede abrirlo."],
+   ["a2", "Los mensajes y códigos se leen sin desbloquear el teléfono.", "Los mensajes y códigos no se ven con la pantalla bloqueada."],
+   ["a4", "El teléfono podría quedar abierto mucho tiempo.", "El teléfono se bloquea solo a los pocos segundos."],
+   ["f3", "No puede localizarlo, bloquearlo ni borrarlo a distancia.", "Puede localizarlo, bloquearlo o borrarlo a distancia."]
+ ]},
+ { ico: "📶", t: "Se conecta al Wi-Fi gratuito de un centro comercial", c: [
+   ["c1", "El teléfono se une solo a redes abiertas sin que usted decida.", "Usted decide a qué redes se conecta."],
+   ["c4", "Su tráfico viaja sin la protección de la VPN de la empresa.", "Su tráfico viaja protegido por la VPN de la empresa."],
+   ["f1", "Pueden faltarle correcciones de seguridad recientes.", "El sistema tiene al día sus correcciones de seguridad."]
+ ]},
+ { ico: "📲", t: "Instala una app “milagrosa” que le llegó por un enlace", c: [
+   ["b2", "El teléfono permite instalarla desde fuera de la tienda oficial.", "Solo permite instalar desde la tienda oficial."],
+   ["b4", "Nadie analiza si la app es dañina.", "El análisis de seguridad puede detectar apps dañinas."],
+   ["b1", "La linterna sigue leyendo sus contactos y mensajes sin necesitarlo.", "Ninguna app conserva permisos que no necesita."]
+ ]},
+ { ico: "💬", t: "Un desconocido lo agrega a un grupo y le envía un archivo", c: [
+   ["d4", "Cualquiera puede agregarlo a grupos.", "Solo sus contactos pueden agregarlo a grupos."],
+   ["d2", "El archivo se descarga solo.", "El archivo no se descarga hasta que usted lo decida."],
+   ["d3", "El desconocido puede ver su foto y su última conexión.", "El desconocido no ve su foto ni su última conexión."]
+ ]},
+ { ico: "🔑", t: "Se filtra una contraseña de un sitio donde usted se registró", c: [
+   ["e2", "Esa misma contraseña abre su correo, sus redes y su banca.", "Esa contraseña no sirve en sus otras cuentas."],
+   ["e1", "Sin segundo factor, quien tenga la clave entra a su correo.", "Aunque tengan la clave, no entran al correo sin el segundo factor."],
+   ["e3", "No recibiría alerta de un acceso desde un dispositivo nuevo.", "Recibiría una alerta de un acceso desde un dispositivo nuevo."],
+   ["e4", "Sus claves siguen escritas en una nota del teléfono.", "Sus claves no están escritas en el teléfono."]
+ ]},
+ { ico: "💾", t: "El celular se daña o se lo roban definitivamente", c: [
+   ["f2", "Pierde sus fotos, contactos y chats.", "Recupera sus fotos, contactos y chats desde la copia."],
+   ["f4", "Los datos podrían leerse si el teléfono llega a otras manos.", "Los datos del teléfono están cifrados."],
+   ["d1", "Con solo un código, alguien podría registrar su número de mensajería en otro teléfono.", "No pueden registrar su número en otro teléfono sin su PIN."]
+ ]}
+];
+
+/* ===== ESTADO ===== */
+var nombre = "", estado = {}, visitadas = {}, areaActual = null, orden = {}, avisado = false;
+var res = null, puntos = 0, MAX = 0, TOTAL = 0, NECESARIAS = 0;
+var porId = {};
+(function () {
+  for (var i = 0; i < areas.length; i++) {
+    for (var j = 0; j < areas[i].items.length; j++) {
+      var it = areas[i].items[j]; porId[it.id] = it; it.area = areas[i].nombre; TOTAL++;
+      if (it.ini !== it.ideal) { NECESARIAS++; }
+    }
+  }
+  MAX = NECESARIAS * PTS_CORREGIDA + (TOTAL - NECESARIAS) * PTS_CONSERVADA;
+})();
+
+function $(id) { return document.getElementById(id); }
+function mostrarPantalla(id) {
+  var p = document.querySelectorAll(".pantalla");
+  for (var i = 0; i < p.length; i++) { p[i].className = "pantalla"; }
+  $(id).className = "pantalla activa";
+  window.scrollTo(0, 0);
+}
+function mezclar(n) {
+  var a = [];
+  for (var i = 0; i < n; i++) { a.push(i); }
+  for (var j = n - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t; }
+  return a;
+}
+function contarVisitadas() { var n = 0; for (var k in visitadas) { if (visitadas[k]) { n++; } } return n; }
+function contarCambios() { var n = 0; for (var k in estado) { if (estado[k] !== porId[k].ini) { n++; } } return n; }
+
+/* ===== PORTADA ===== */
+$("btnComenzar").onclick = comenzar;
+$("nombre").onkeydown = function (e) { if (e.key === "Enter") { comenzar(); } };
+
+function comenzar() {
+  var n = $("nombre").value.replace(/\s+/g, " ").trim();
+  if (n.length < 3) { $("error").textContent = "Por favor escriba su nombre completo para continuar."; return; }
+  nombre = n; estado = {}; visitadas = {}; areaActual = null; avisado = false; orden = {};
+  for (var i = 0; i < areas.length; i++) {
+    orden[areas[i].id] = mezclar(areas[i].items.length);
+    for (var j = 0; j < areas[i].items.length; j++) { estado[areas[i].items[j].id] = areas[i].items[j].ini; }
+  }
+  $("barraNombre").textContent = nombre;
+  $("msgEntrega").textContent = "";
+  actualizarBarra();
+  pintarInicio();
+  mostrarPantalla("juego");
+}
+
+function actualizarBarra() {
+  var v = contarVisitadas();
+  $("barraAreas").textContent = v;
+  $("barraCambios").textContent = contarCambios();
+  $("faltan").textContent = areas.length - v;
+}
+
+/* ===== TELÉFONO ===== */
+function pintarInicio() {
+  areaActual = null;
+  var c = $("contenidoTel"); c.innerHTML = "";
+  var cab = document.createElement("div"); cab.className = "tel-cab";
+  var h = document.createElement("h2"); h.textContent = "Ajustes y seguridad";
+  var p = document.createElement("p"); p.textContent = "Toque un área para revisarla";
+  cab.appendChild(h); cab.appendChild(p); c.appendChild(cab);
+  var g = document.createElement("div"); g.className = "iconos";
+  for (var i = 0; i < areas.length; i++) {
+    var b = document.createElement("button"); b.className = "ico";
+    var e = document.createElement("span"); e.className = "e"; e.textContent = areas[i].ico;
+    var n = document.createElement("span"); n.className = "n"; n.textContent = areas[i].nombre;
+    var v = document.createElement("span"); v.className = "v"; v.textContent = visitadas[areas[i].id] ? "✔ Revisada" : "";
+    b.appendChild(e); b.appendChild(n); b.appendChild(v);
+    b.setAttribute("data-a", areas[i].id);
+    b.onclick = function () { abrirArea(this.getAttribute("data-a")); };
+    g.appendChild(b);
+  }
+  c.appendChild(g);
+  $("pieTel").textContent = "Camilo le pidió dejar el teléfono seguro";
+}
+
+function buscarArea(id) { for (var i = 0; i < areas.length; i++) { if (areas[i].id === id) { return areas[i]; } } return null; }
+
+function abrirArea(id) {
+  areaActual = id; visitadas[id] = true;
+  actualizarBarra(); pintarArea();
+  window.scrollTo(0, 0);
+}
+
+function pintarArea() {
+  var a = buscarArea(areaActual);
+  var c = $("contenidoTel"); c.innerHTML = "";
+  var cab = document.createElement("div"); cab.className = "tel-cab";
+  var vb = document.createElement("button"); vb.className = "volver"; vb.textContent = "‹ Volver a Ajustes"; vb.id = "btnVolver";
+  vb.onclick = function () { actualizarBarra(); pintarInicio(); };
+  var h = document.createElement("h2"); h.textContent = a.ico + " " + a.nombre;
+  var p = document.createElement("p"); p.textContent = "Cambie el interruptor solo de lo que sea inseguro";
+  cab.appendChild(vb); cab.appendChild(h); cab.appendChild(p); c.appendChild(cab);
+  for (var k = 0; k < orden[a.id].length; k++) {
+    var it = a.items[orden[a.id][k]];
+    var f = document.createElement("div"); f.className = "fila"; f.setAttribute("data-id", it.id);
+    var tx = document.createElement("div"); tx.className = "tx";
+    var t = document.createElement("div"); t.className = "t"; t.textContent = it.t;
+    var hh = document.createElement("div"); hh.className = "h"; hh.textContent = it.h;
+    tx.appendChild(t); tx.appendChild(hh);
+    var caja = document.createElement("div"); caja.className = "sw-caja";
+    var sw = document.createElement("button"); sw.className = "sw" + (estado[it.id] ? " on" : ""); sw.setAttribute("data-id", it.id);
+    sw.setAttribute("role", "switch"); sw.setAttribute("aria-checked", estado[it.id] ? "true" : "false"); sw.setAttribute("aria-label", it.t);
+    sw.onclick = function () { alternar(this.getAttribute("data-id")); };
+    var et = document.createElement("div"); et.className = "sw-et"; et.id = "et-" + it.id; et.textContent = estado[it.id] ? "Activado" : "Desactivado";
+    caja.appendChild(sw); caja.appendChild(et);
+    f.appendChild(tx); f.appendChild(caja); c.appendChild(f);
+  }
+  $("pieTel").textContent = "Cambios hechos en todo el teléfono: " + contarCambios();
+}
+
+function alternar(id) {
+  estado[id] = !estado[id];
+  avisado = false; $("msgEntrega").textContent = "";
+  actualizarBarra();
+  if (areaActual === null) { return; }
+  var y = window.pageYOffset;
+  pintarArea();
+  window.scrollTo(0, y);
+}
+
+/* ===== ENTREGA ===== */
+$("btnEntregar").onclick = function () {
+  var v = contarVisitadas();
+  if (v < areas.length && !avisado) {
+    var falt = [];
+    for (var i = 0; i < areas.length; i++) { if (!visitadas[areas[i].id]) { falt.push(areas[i].nombre); } }
+    $("msgEntrega").textContent = "Aún no ha abierto: " + falt.join(", ") + ". Pulse otra vez para entregar de todos modos.";
+    avisado = true; return;
+  }
+  terminar();
+};
+
+/* ===== RESULTADO ===== */
+function evaluar() {
+  var r = { corregidas: 0, pendientes: 0, empeoradas: 0, conservadas: 0, lista: [] };
+  for (var i = 0; i < areas.length; i++) {
+    for (var j = 0; j < areas[i].items.length; j++) {
+      var it = areas[i].items[j], cambio = (estado[it.id] !== it.ini), necesitaba = (it.ini !== it.ideal), k;
+      if (necesitaba && cambio) { k = "ok"; r.corregidas++; }
+      else if (necesitaba) { k = "pen"; r.pendientes++; }
+      else if (cambio) { k = "mal"; r.empeoradas++; }
+      else { k = "con"; r.conservadas++; }
+      r.lista.push({ it: it, k: k, cambio: cambio, area: areas[i] });
+    }
+  }
+  return r;
+}
+var ETQ = {
+  ok: "CORREGIDA · +5",
+  con: "BIEN CONSERVADA · +5",
+  pen: "PENDIENTE · 0 (sigue insegura)",
+  mal: "EMPEORÓ · −5 (estaba bien y la dejó insegura)"
+};
+function textoEstado(b) { return b ? "Activado" : "Desactivado"; }
+function titulo(pct) {
+  if (pct >= 80) { return "Guardián de dispositivos"; }
+  if (pct >= 50) { return "Técnico atento"; }
+  return "Aprendiz en formación";
+}
+
+function terminar() {
+  res = evaluar();
+  var bruto = res.corregidas * PTS_CORREGIDA + res.conservadas * PTS_CONSERVADA + res.empeoradas * PTS_EMPEORO;
+  puntos = Math.max(0, bruto);
+  var pct = Math.round((puntos / MAX) * 100);
+  var tit = titulo(pct);
+  $("resTitulo").textContent = "Resultado: " + tit;
+  $("resNombre").textContent = nombre;
+  $("resPuntos").textContent = puntos + " / " + MAX;
+  $("resDetalle").textContent = "Aprovechamiento: " + pct + " %" + (bruto < 0 ? "  ·  (su puntaje real fue negativo; se muestra 0)" : "");
+  var rc = $("resChips"); rc.innerHTML = "";
+  var datos = ["Corregidas: " + res.corregidas + " de " + NECESARIAS, "Bien conservadas: " + res.conservadas + " de " + (TOTAL - NECESARIAS), "Pendientes: " + res.pendientes, "Empeoradas: " + res.empeoradas];
+  for (var d = 0; d < datos.length; d++) { var s = document.createElement("span"); s.textContent = datos[d]; rc.appendChild(s); }
+  var cu = $("resCuenta");
+  cu.textContent = "Así se calculó: corregidas " + res.corregidas + " × " + PTS_CORREGIDA + " = " + (res.corregidas * PTS_CORREGIDA) +
+    "  ·  bien conservadas " + res.conservadas + " × " + PTS_CONSERVADA + " = " + (res.conservadas * PTS_CONSERVADA) +
+    "  ·  pendientes " + res.pendientes + " × 0 = 0" +
+    "  ·  empeoradas " + res.empeoradas + " × (" + PTS_EMPEORO + ") = " + (res.empeoradas * PTS_EMPEORO) +
+    "  →  total " + bruto + (bruto < 0 ? " (se muestra 0)" : "") + ".";
+
+  pintarFuegos();
+  pintarDetalle();
+
+  var ol = $("preguntas"); ol.innerHTML = "";
+  for (var q = 0; q < PREGUNTAS.length; q++) { var li = document.createElement("li"); li.textContent = PREGUNTAS[q]; ol.appendChild(li); }
+  dibujarImagen(tit, pct);
+  mostrarPantalla("final");
+}
+
+var protegidas = 0;
+function pintarFuegos() {
+  var cont = $("fuegos"); cont.innerHTML = ""; protegidas = 0;
+  for (var i = 0; i < fuegos.length; i++) {
+    var f = fuegos[i], fallos = 0;
+    for (var j = 0; j < f.c.length; j++) { if (estado[f.c[j][0]] !== porId[f.c[j][0]].ideal) { fallos++; } }
+    var cls, etq, chipc;
+    if (fallos === 0) { cls = "f-pro"; etq = "PROTEGIDO"; chipc = "c-ok"; protegidas++; }
+    else if (fallos === 1) { cls = "f-par"; etq = "PARCIALMENTE EXPUESTO"; chipc = "c-par"; }
+    else { cls = "f-exp"; etq = "EXPUESTO"; chipc = "c-mal"; }
+    var caja = document.createElement("div"); caja.className = "fuego " + cls;
+    var tt = document.createElement("div"); tt.className = "tt";
+    var ico = document.createElement("span"); ico.textContent = f.ico + " " + f.t;
+    var chip = document.createElement("span"); chip.className = "chip " + chipc; chip.textContent = etq;
+    tt.appendChild(ico); tt.appendChild(chip); caja.appendChild(tt);
+    var ul = document.createElement("ul");
+    for (var k = 0; k < f.c.length; k++) {
+      var ok = (estado[f.c[k][0]] === porId[f.c[k][0]].ideal);
+      var li = document.createElement("li"); li.textContent = (ok ? "✔ " : "✖ ") + (ok ? f.c[k][2] : f.c[k][1]);
+      ul.appendChild(li);
+    }
+    caja.appendChild(ul); cont.appendChild(caja);
+  }
+}
+
+function pintarDetalle() {
+  var cont = $("detalle"); cont.innerHTML = "";
+  for (var a = 0; a < areas.length; a++) {
+    var h = document.createElement("h3"); h.textContent = areas[a].ico + " " + areas[a].nombre; cont.appendChild(h);
+    for (var i = 0; i < res.lista.length; i++) {
+      var x = res.lista[i];
+      if (x.area.id !== areas[a].id) { continue; }
+      var caja = document.createElement("div"); caja.className = "cfg k-" + x.k;
+      var cab = document.createElement("div"); cab.className = "cab";
+      var chip = document.createElement("span"); chip.className = "chip " + (x.k === "ok" ? "c-ok" : (x.k === "con" ? "c-con" : (x.k === "pen" ? "c-pen" : "c-mal"))); chip.textContent = ETQ[x.k];
+      var nom = document.createElement("span"); nom.className = "nom"; nom.textContent = x.it.t;
+      cab.appendChild(chip); cab.appendChild(nom); caja.appendChild(cab);
+      var est = document.createElement("div"); est.className = "est";
+      est.textContent = "Estaba: " + textoEstado(x.it.ini) + "  →  Usted la dejó: " + textoEstado(estado[x.it.id]) + "  ·  Lo seguro era: " + textoEstado(x.it.ideal) +
+        (estado[x.it.id] === x.it.ideal ? "  ·  Quedó segura ✔" : "  ·  Quedó insegura ✖");
+      caja.appendChild(est);
+      var w = document.createElement("div"); w.textContent = x.it.why; caja.appendChild(w);
+      cont.appendChild(caja);
+    }
+  }
+}
+
+function dibujarImagen(tit, pct) {
+  var cv = $("lienzo"), x = cv.getContext("2d");
+  var W = 1080, H = 1350;
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#dfeaf7");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#fff3cd"; x.fillRect(0, 0, W, 70);
+  x.fillStyle = "#664d03"; x.font = "bold 26px Arial"; x.textAlign = "center";
+  x.fillText("SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD", W / 2, 45);
+  x.fillStyle = "#5b6b7f"; x.font = "30px Arial";
+  x.fillText(TITULO_CURSO, W / 2, 140);
+  x.fillStyle = "#12365f"; x.font = "bold 58px Arial";
+  x.fillText(NOMBRE_EJERCICIO, W / 2, 215);
+  x.fillStyle = "#5b6b7f"; x.font = "28px Arial";
+  x.fillText("Participante", W / 2, 320);
+  var tam = 64; x.font = "bold " + tam + "px Arial";
+  while (x.measureText(nombre).width > 940 && tam > 24) { tam = tam - 2; x.font = "bold " + tam + "px Arial"; }
+  x.fillStyle = "#1d2b3a"; x.fillText(nombre, W / 2, 400);
+  x.fillStyle = "#1769c2"; x.font = "bold 190px Arial";
+  x.fillText(String(puntos), W / 2, 640);
+  x.fillStyle = "#5b6b7f"; x.font = "bold 44px Arial";
+  x.fillText("de " + MAX + " puntos  ·  " + pct + " %", W / 2, 710);
+  x.fillStyle = "#1e8a4c"; x.font = "bold 62px Arial";
+  x.fillText(tit, W / 2, 830);
+  x.fillStyle = "#1d2b3a"; x.font = "bold 34px Arial";
+  x.fillText("Corregidas: " + res.corregidas + " de " + NECESARIAS, W / 2, 925);
+  x.fillText("Bien conservadas: " + res.conservadas + " de " + (TOTAL - NECESARIAS), W / 2, 975);
+  x.fillText("Pendientes: " + res.pendientes + "  ·  Empeoradas: " + res.empeoradas, W / 2, 1025);
+  x.fillText("Pruebas de fuego superadas: " + protegidas + " de " + fuegos.length, W / 2, 1075);
+  x.fillStyle = "#5b6b7f"; x.font = "28px Arial";
+  x.fillText(new Date().toLocaleString("es-CO"), W / 2, 1150);
+  x.fillStyle = "#138a44"; x.font = "bold 30px Arial";
+  x.fillText("Adjunta esta imagen en el grupo de WhatsApp", W / 2, 1255);
+  x.fillStyle = "#5b6b7f"; x.font = "24px Arial";
+  x.fillText("Todos los datos y personajes de este ejercicio son ficticios", W / 2, 1305);
+}
+
+$("btnDescargar").onclick = function () {
+  var cv = $("lienzo");
+  var limpio = nombre.replace(/[^A-Za-z0-9ÁÉÍÓÚÑáéíóúñ]+/g, "_");
+  cv.toBlob(function (blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "Puntaje_" + limpio + ".png";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }, "image/png");
+};
+
+$("btnCopiar").onclick = function () {
+  var txt = "Participante: " + nombre + " - Puntaje: " + puntos + "/" + MAX + "\n\nPara pensar:\n";
+  for (var i = 0; i < PREGUNTAS.length; i++) { txt = txt + (i + 1) + ". " + PREGUNTAS[i] + "\n"; }
+  function listo() { $("copiado").textContent = " Copiado. Péguelo en WhatsApp y responda."; }
+  function respaldo() {
+    var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); listo(); } catch (e) { $("copiado").textContent = " No se pudo copiar; seleccione y copie el texto manualmente."; }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(listo, respaldo); } else { respaldo(); }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+EL CELULAR DE CAMILO - Simulador educativo de ciberseguridad (Ejercicio 4) - VERSION CORREGIDA
+
+Contenido: index.html (archivo unico, sin dependencias, sin servidores, sin guardar datos).
+Camilo Ejemplo, el telefono, las apps y los datos: todos ficticios. No se toca ningun celular real.
+
+CAMBIO DE ESTA VERSION
+- Antes, una configuracion que ya estaba bien y el participante respetaba (BIEN CONSERVADA) valia 0.
+  Ahora vale +5. Regla unica: cada configuracion que QUEDA SEGURA al entregar suma 5 puntos.
+- Maximo: 120 (antes 75). El resultado muestra la cuenta completa ("Asi se calculo: ...").
+
+FUNCIONAMIENTO
+- Un celular simulado con 6 areas x 4 configuraciones (interruptores) = 24 configuraciones.
+  Areas: Pantalla y bloqueo | Aplicaciones y permisos | Wi-Fi y conexiones | Mensajeria | Cuentas y claves | Actualizaciones y copias.
+- 15 configuraciones son inseguras y 9 estan bien. El participante cambia solo lo que cree inseguro.
+- Puntaje por configuracion:
+    CORREGIDA        +5  (era insegura y la cambio)
+    BIEN CONSERVADA  +5  (estaba bien y no la toco)
+    PENDIENTE         0  (era insegura y no la cambio)
+    EMPEORO          -5  (estaba bien y la dejo insegura)
+  Maximo 120. El minimo mostrado es 0. Dejarlo todo como esta da 45 (las 9 que ya estaban bien).
+- Sin cronometro. El orden de las configuraciones dentro de cada area cambia en cada intento.
+- Al entregar: resultado, "Prueba de fuego" (6 situaciones segun como dejo el celular; no suma ni resta),
+  imagen descargable con el nombre, detalle configuracion por configuracion, 5 reglas de oro y
+  5 preguntas "Para pensar" para WhatsApp.
+
+INSTALACION EN GITHUB
+1. Copie esta carpeta completa (celular-de-camilo) dentro de su carpeta "Juegos" del repositorio.
+   Si ya habia subido la version anterior, reemplace el index.html.
+2. Suba los cambios (commit y push).
+3. Con GitHub Pages activo, la direccion queda asi:
+   https://USUARIO.github.io/REPOSITORIO/Juegos/celular-de-camilo/
+   (Respete mayusculas y minusculas: GitHub Pages las distingue.)
+
+ENLACE EN GOOGLE SITES
+- Inserte un boton o texto con enlace y pegue la direccion anterior (recomendado: abre en pestana nueva).
+
+CONFIGURACION RAPIDA (inicio del bloque <script> de index.html)
+- TITULO_CURSO y NOMBRE_EJERCICIO: textos de la imagen del puntaje.
+- PTS_CORREGIDA, PTS_CONSERVADA y PTS_EMPEORO: puntos de cada caso (el maximo se recalcula solo).
+- PREGUNTAS: las 5 preguntas de "Para pensar".
+- areas: las configuraciones (ini = estado inicial, ideal = estado seguro, why = explicacion).
+- fuegos: las 6 situaciones de la "Prueba de fuego" (cada chequeo apunta al id de una configuracion).
