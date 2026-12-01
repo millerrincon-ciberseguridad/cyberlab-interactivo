@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La carpeta compartida de Andrés - Ciberseguridad para Todos</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; background: #eaf1f1; color: #1d2b3a; margin: 0; }
+.aviso { background: #fff3cd; color: #664d03; text-align: center; padding: 8px; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ecd98a; }
+.pantalla { display: none; }
+.pantalla.activa { display: block; }
+.marco { max-width: 800px; margin: 0 auto; padding: 14px; }
+.tarjeta { background: #fff; border: 1px solid #d3dfe0; border-radius: 14px; padding: 22px; margin-top: 14px; box-shadow: 0 2px 8px rgba(20,70,70,.08); }
+h1 { margin: 0 0 6px 0; font-size: 28px; color: #0b4a4a; }
+h2 { margin-top: 0; color: #0b4a4a; }
+h3 { color: #0b4a4a; margin: 16px 0 8px 0; }
+.sub { color: #5b6b7f; margin-top: 0; }
+.reglas li { margin-bottom: 8px; line-height: 1.4; }
+.alcance { background: #e8f7ee; border-left: 5px solid #2e9e5b; padding: 12px 14px; border-radius: 6px; margin: 14px 0; font-size: 14px; line-height: 1.5; color: #124a2a; }
+.wa { background: #e9f9ef; border: 2px dashed #25a85a; padding: 14px; border-radius: 8px; margin: 14px 0; font-size: 15px; line-height: 1.5; color: #0d3d22; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 8px 0; }
+.chip { display: inline-block; font-size: 12px; font-weight: bold; padding: 5px 10px; border-radius: 8px; color: #fff; }
+.c-ok { background: #1e8a4c; }
+.c-mal { background: #b42318; }
+label { font-weight: bold; display: block; margin-top: 18px; }
+input[type=text] { width: 100%; padding: 12px; margin-top: 6px; border-radius: 8px; border: 1px solid #b8c4d4; font-size: 17px; color: #1d2b3a; }
+input[type=text]:focus { outline: 2px solid #0f7b7b; border-color: #0f7b7b; }
+button { padding: 11px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin: 6px 6px 0 0; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.grande { background: #0f7b7b; color: #fff; font-size: 17px; padding: 14px 26px; margin-top: 18px; }
+.b4 { background: #e3e9f2; color: #1d2b3a; }
+.b5 { background: #1faa59; color: #fff; }
+#error { color: #b42318; margin-top: 8px; min-height: 18px; font-size: 14px; }
+.barra { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #0b4a4a; color: #fff; flex-wrap: wrap; gap: 8px; font-size: 14px; box-shadow: 0 2px 6px rgba(20,70,70,.25); }
+.mision { background: #e6f3f3; border-left: 5px solid #0f7b7b; padding: 12px 14px; border-radius: 6px; line-height: 1.5; font-size: 14px; margin-top: 14px; }
+details.guia { background: #fff; border: 2px solid #0f7b7b; border-radius: 12px; padding: 12px 16px; margin-top: 14px; }
+details.guia summary { cursor: pointer; font-weight: bold; color: #0b4a4a; font-size: 15px; }
+table.def { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0; }
+table.def th, table.def td { border: 1px solid #cfdcdc; padding: 7px 9px; text-align: left; vertical-align: top; line-height: 1.45; }
+table.def th { background: #e0eeee; color: #0b4a4a; }
+.regla-clave { background: #fff7de; border-left: 5px solid #d6a21a; padding: 10px 12px; border-radius: 6px; font-size: 14px; line-height: 1.5; margin: 10px 0; }
+
+/* ===== Archivos ===== */
+.arch { background: #fff; border: 2px solid #d3dfe0; border-left: 6px solid #0f7b7b; border-radius: 12px; padding: 14px 16px; margin-top: 14px; box-shadow: 0 1px 4px rgba(20,70,70,.07); }
+.arch.hecho { border-left-color: #1e8a4c; }
+.arch-cab { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.arch-ico { font-size: 30px; }
+.arch-nom { font-weight: bold; font-size: 16px; flex: 1 1 200px; word-break: break-word; }
+.num { background: #0b4a4a; color: #fff; font-size: 12px; font-weight: bold; padding: 4px 9px; border-radius: 6px; }
+.kv { font-size: 13.5px; line-height: 1.55; margin: 8px 0 10px 0; }
+.kv b { color: #0b4a4a; }
+.paso { font-weight: bold; font-size: 14px; margin: 10px 0 4px 0; color: #0b4a4a; }
+.dec { display: flex; flex-wrap: wrap; gap: 8px; }
+.op { flex: 1 1 150px; margin: 0; background: #f3f8f8; border: 2px solid #c3d4d4; color: #1d2b3a; font-weight: normal; font-size: 13.5px; line-height: 1.35; text-align: left; padding: 9px 11px; }
+.op:hover:not(:disabled) { border-color: #0f7b7b; background: #e3f1f1; }
+.op.sel { border-color: #0f7b7b; background: #d3ecec; font-weight: bold; }
+.op:disabled { opacity: 1; cursor: default; }
+.op.r-ok { border-color: #1e8a4c; background: #d4f4dd; font-weight: bold; color: #12532b; }
+.op.r-mal { border-color: #b42318; background: #fbdcdc; font-weight: bold; color: #7a1212; }
+.op.r-era { border-color: #1e8a4c; border-style: dashed; background: #f3fbf6; color: #12532b; }
+.expl { margin-top: 8px; font-size: 13px; line-height: 1.5; padding: 9px 11px; border-radius: 8px; }
+.expl.e-ok { background: #d4f4dd; color: #12532b; }
+.expl.e-mal { background: #fbdcdc; color: #7a1212; }
+.expl .chip { margin-right: 6px; }
+.zona { text-align: center; }
+#msg { min-height: 20px; margin-top: 8px; font-size: 14px; color: #8a5a00; font-weight: bold; }
+
+/* ===== Resultado ===== */
+.resultado-cab { text-align: center; }
+.punt { font-size: 56px; font-weight: bold; color: #0f7b7b; margin: 4px 0; }
+.resumen-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.resumen-chips span { background: #e6f3f3; border: 1px solid #c3d4d4; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: bold; }
+.cuenta { background: #e6f3f3; border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.6; margin-top: 12px; text-align: left; }
+.pend-ok { background: #e6f7ec; border-left: 5px solid #1e8a4c; padding: 12px 14px; border-radius: 6px; line-height: 1.6; font-size: 15px; }
+.pend-mal { background: #fdeceb; border-left: 5px solid #b42318; padding: 12px 14px; border-radius: 6px; line-height: 1.55; font-size: 14px; }
+.pend-mal div { margin-top: 6px; }
+canvas { max-width: 100%; width: 320px; border: 1px solid #d3dfe0; border-radius: 10px; display: block; margin: 10px auto; }
+table.tab { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+table.tab th, table.tab td { border: 1px solid #d3dfe0; padding: 6px 8px; text-align: left; vertical-align: top; line-height: 1.4; }
+table.tab th { background: #e0eeee; color: #0b4a4a; }
+td.ok { color: #12532b; font-weight: bold; }
+td.mal { color: #7a1212; font-weight: bold; }
+.preguntas li, .oro li { margin-bottom: 10px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="aviso">SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD – PERSONAJES, ARCHIVOS Y DATOS FICTICIOS – NO SE GUARDA NI SE ENVÍA NINGÚN DATO</div>
+
+<!-- PORTADA -->
+<div class="pantalla activa" id="portada">
+  <div class="marco">
+    <div class="tarjeta">
+      <h1>La carpeta compartida de Andrés</h1>
+      <p class="sub">Ciberseguridad para Todos · Ejercicio individual</p>
+      <p>Usted es <b>oficial de protección de datos</b> en Empresa Ejemplo S.A.S. <b>Andrés Ejemplo</b>, un compañero ficticio, tiene en la nube una carpeta con <b>12 archivos</b> y mañana llega una auditoría. Le pide ayuda: <b>«revise mis archivos antes de que alguien los vea sin deber verlos»</b>. Para cada archivo usted decidirá dos cosas: <b>cómo se clasifica</b> y <b>con quién debe compartirse</b>.</p>
+
+      <div class="alcance">
+        <b>Alcance del ejercicio:</b> es una simulación 100 % local. Los archivos, las personas, la empresa y los datos son <b>inventados</b>. No se le pide ninguna contraseña ni dato real, y <b>no se revisa ninguna nube verdadera</b>. Su nombre solo se usa para mostrarlo en su resultado. No se guarda ni se envía a ningún sitio.
+      </div>
+
+      <h2>Reglas</h2>
+      <ol class="reglas">
+        <li>Son <b>12 archivos</b>. De cada uno verá qué <b>contiene</b> y para qué debe <b>usarse</b> (su propósito).</li>
+        <li><b>Decisión 1 · Clasificación:</b> elija una de 4 categorías (pública, interna, confidencial, personal sensible o de menores). Las definiciones están abajo y también dentro del ejercicio.</li>
+        <li><b>Decisión 2 · Cómo compartirlo:</b> elija una de 4 opciones, de la más abierta a la más cerrada. <b>La opción correcta es siempre la más restringida que todavía permite cumplir el propósito del archivo.</b> Ni más abierta (expone el archivo) ni más cerrada (el archivo no llegaría a quien lo necesita).</li>
+        <li><b>Así se califica cada decisión:</b>
+          <div class="chips"><span class="chip c-ok">ACIERTO: +5</span><span class="chip c-mal">ERROR: −5</span></div>
+          Son <b>24 decisiones</b> (2 por archivo) y todas puntúan. El máximo es <b>120 puntos</b> y el mínimo que se muestra es 0. Puede cambiar de opinión hasta entregar. No hay cronómetro.
+        </li>
+        <li>Al entregar verá <b>por qué</b> cada decisión era acertada o no, y <b>lo que habría pasado</b> con sus errores. También recibirá su <b>puntaje</b> y una <b>imagen con su nombre y resultado</b>.</li>
+        <li><b>Para acreditar su participación:</b> responda las 5 preguntas de reflexión en el <b>grupo de WhatsApp del curso</b>, adjuntando la imagen de su puntaje.</li>
+      </ol>
+
+      <h2>Las 4 categorías</h2>
+      <table class="def">
+        <tr><th>Categoría</th><th>Qué es</th><th>Ejemplos</th></tr>
+        <tr><td><b>Pública</b></td><td>Información ya aprobada para que la conozca cualquier persona. Su divulgación no causa daño.</td><td>Un boletín publicado en la web</td></tr>
+        <tr><td><b>Interna</b></td><td>De uso dentro de la empresa. Si se filtra no causa un daño grave, pero no debe salir sin motivo. Sin datos sensibles.</td><td>Un directorio de extensiones, un manual interno</td></tr>
+        <tr><td><b>Confidencial</b></td><td>Su filtración causaría daño a la empresa o permitiría fraudes: contratos, finanzas, claves, datos personales comunes (cédula, cuenta bancaria, salario), informes de seguridad.</td><td>Un contrato en negociación, una nómina</td></tr>
+        <tr><td><b>Personal sensible o de menores</b></td><td>Datos que afectan la intimidad o pueden generar discriminación, como los de salud o los biométricos, y los de niños, niñas y adolescentes. Requieren protección reforzada (Ley 1581 de 2012, arts. 5 y 7).</td><td>Resultados médicos, datos de menores</td></tr>
+      </table>
+
+      <h2>Las 4 opciones para compartir</h2>
+      <table class="def">
+        <tr><th>Opción</th><th>Qué significa</th></tr>
+        <tr><td><b>1 · Cualquier persona con el enlace</b></td><td>Es público: quien tenga el enlace lo ve, aunque no trabaje en la empresa.</td></tr>
+        <tr><td><b>2 · Toda la empresa</b></td><td>Lo ve todo el personal, pero nadie de afuera.</td></tr>
+        <tr><td><b>3 · Un equipo o comité completo</b></td><td>Un grupo definido de <b>5 o más personas</b>, gestionado como grupo.</td></tr>
+        <tr><td><b>4 · Solo personas concretas</b></td><td><b>De 1 a 3 personas</b>, nombradas una a una.</td></tr>
+      </table>
+
+      <label for="nombre">Escriba su nombre completo</label>
+      <input type="text" id="nombre" maxlength="40" placeholder="Ej.: María Pérez" autocomplete="off">
+      <div id="error"></div>
+      <button class="grande" id="btnComenzar">Abrir la carpeta de Andrés</button>
+    </div>
+  </div>
+</div>
+
+<!-- CARPETA -->
+<div class="pantalla" id="juego">
+  <div class="barra">
+    <div>Participante: <b id="barraNombre"></b></div>
+    <div>Carpeta de Andrés</div>
+    <div>Decisiones tomadas: <b id="cont">0</b> de 24</div>
+  </div>
+  <div class="marco">
+    <div class="mision"><b>Misión:</b> para cada uno de los 12 archivos, decida <b>(1)</b> cómo se clasifica y <b>(2)</b> con quién debe compartirse: la opción <b>más restringida que todavía permite cumplir el propósito</b>. Calificación: <b>+5</b> por acierto y <b>−5</b> por error.</div>
+
+    <details class="guia">
+      <summary>📘 Recordatorio de categorías y opciones (toque para abrir o cerrar)</summary>
+      <table class="def">
+        <tr><th>Categoría</th><th>Resumen</th></tr>
+        <tr><td><b>Pública</b></td><td>Ya aprobada para cualquiera.</td></tr>
+        <tr><td><b>Interna</b></td><td>Solo para la empresa; sin daño grave si se filtra; sin datos sensibles.</td></tr>
+        <tr><td><b>Confidencial</b></td><td>Daño o fraude si se filtra: contratos, finanzas, claves, cédulas, cuentas, salarios, informes de seguridad.</td></tr>
+        <tr><td><b>Personal sensible o de menores</b></td><td>Salud, biometría, datos de niños, niñas y adolescentes.</td></tr>
+      </table>
+      <table class="def">
+        <tr><th>Opción</th><th>Resumen</th></tr>
+        <tr><td><b>1</b></td><td>Cualquier persona con el enlace (público)</td></tr>
+        <tr><td><b>2</b></td><td>Toda la empresa</td></tr>
+        <tr><td><b>3</b></td><td>Un equipo o comité completo (5 o más personas)</td></tr>
+        <tr><td><b>4</b></td><td>Solo personas concretas (1 a 3, una a una)</td></tr>
+      </table>
+      <div class="regla-clave"><b>Regla:</b> la opción correcta es la más restringida que todavía permite cumplir el propósito.</div>
+    </details>
+
+    <div class="tarjeta" id="resumen" style="display:none">
+      <h2>Resultado de la revisión</h2>
+      <p id="resumenTxt"></p>
+      <button class="b5 grande" id="btnResultado">Ver mi resultado e imagen de puntaje</button>
+    </div>
+
+    <div id="lista"></div>
+
+    <div class="tarjeta zona" id="entrega">
+      <button class="b5 grande" id="btnEntregar" disabled>Entregar la carpeta</button>
+      <div id="msg">Faltan 24 decisiones por tomar.</div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pantalla" id="final">
+  <div class="marco">
+    <div class="tarjeta resultado-cab">
+      <h2 id="resTitulo"></h2>
+      <p class="sub">Participante: <b id="resNombre"></b></p>
+      <div class="punt" id="resPuntos"></div>
+      <p id="resDetalle"></p>
+      <div class="resumen-chips" id="resChips"></div>
+      <div class="cuenta" id="resCuenta"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Lo que habría pasado con sus decisiones</h2>
+      <div id="pendiente"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su imagen de puntaje</h2>
+      <canvas id="lienzo" width="1080" height="1350"></canvas>
+      <div style="text-align:center">
+        <button class="b5" id="btnDescargar">Descargar imagen de mi puntaje</button>
+        <p class="sub" style="font-size:13px">Si el botón no descarga la imagen en su celular, mantenga presionada la imagen y guárdela, o tome una captura de pantalla.</p>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su bitácora de decisiones</h2>
+      <table class="tab" id="tabla"></table>
+    </div>
+
+    <div class="tarjeta">
+      <h2>5 reglas de oro antes de compartir un archivo</h2>
+      <ol class="oro">
+        <li><b>Clasifique primero.</b> Pregúntese si es pública, interna, confidencial o sensible antes de compartirlo.</li>
+        <li><b>Comparta con el menor acceso necesario:</b> personas concretas antes que un equipo, un equipo antes que toda la empresa, y «cualquiera con el enlace» solo para lo público.</li>
+        <li><b>Proteja de forma reforzada</b> los datos de salud, los biométricos y los de niños, niñas y adolescentes (Ley 1581 de 2012, arts. 5 y 7).</li>
+        <li><b>Nunca guarde claves en un archivo.</b> Use un gestor de contraseñas.</li>
+        <li><b>Revise de vez en cuando</b> los enlaces que compartió y retire los accesos que ya no se necesitan.</li>
+      </ol>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Para pensar</h2>
+      <ol class="preguntas" id="preguntas"></ol>
+      <div class="wa">
+        <b>Responde a estas preguntas en el grupo de WhatsApp adjuntando esta imagen de tu puntaje para acreditar tu participación en el ejercicio.</b>
+      </div>
+      <div style="text-align:center">
+        <button class="b4" id="btnCopiar">Copiar las preguntas</button>
+        <span id="copiado" class="sub" style="font-size:13px"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIGURACIÓN (puede editarse sin tocar el resto) ===== */
+var TITULO_CURSO = "Ciberseguridad para Todos";
+var NOMBRE_EJERCICIO = "La carpeta compartida de Andrés";
+var PTS_ACIERTO = 5;
+var PTS_ERROR = -5;
+var PREGUNTAS = [
+  "¿Qué archivo le costó más clasificar y por qué? (por ejemplo, la nómina frente a los exámenes médicos o la lista de menores)",
+  "La opción correcta para compartir era la más restringida que aún cumplía el propósito. ¿En qué archivo estuvo tentado a compartir más de lo necesario y qué riesgo habría traído?",
+  "Piense en su propia nube (OneDrive, Google Drive u otra), sin compartir datos: ¿tiene archivos compartidos con «cualquiera con el enlace»? ¿Cuáles revisará esta semana?",
+  "¿Qué datos de salud, de menores o de identificación maneja usted o su área y cómo los protegen hoy?",
+  "¿Qué regla de oro le recomendaría a su equipo antes de compartir un archivo y por qué?"
+];
+
+var CLASES = ["Pública", "Interna", "Confidencial", "Personal sensible o de menores"];
+var OPCIONES = ["Cualquier persona con el enlace (público)", "Toda la empresa", "Un equipo o comité completo (5 o más personas)", "Solo personas concretas (1 a 3, nombradas una a una)"];
+var NUM_OP = ["1 · ", "2 · ", "3 · ", "4 · "];
+
+/* ===== ARCHIVOS (todo ficticio). cl = clasificación correcta (0-3) | sh = opción correcta de compartir (0-3) ===== */
+var archivos = [
+ { id: "f1", ico: "📰", nombre: "Boletin_Resultados_2026.pdf", contiene: "Resumen de resultados del año, ya aprobado y publicado en la página web.", prop: "Cualquier persona debe poder leerlo desde el sitio web de la empresa.", cl: 0, sh: 0,
+   whyCl: "Ya está aprobado y publicado: su divulgación no causa daño. Es información pública.",
+   whySh: "El propósito es que cualquiera lo lea. Una opción más cerrada impediría cumplirlo.",
+   exp: "" },
+ { id: "f2", ico: "📢", nombre: "Convocatoria_Practicantes.docx", contiene: "Convocatoria con requisitos y fechas, publicada en el portal de empleo.", prop: "Cualquier persona interesada debe poder descargarla.", cl: 0, sh: 0,
+   whyCl: "Es una convocatoria ya publicada: es información pública.",
+   whySh: "El propósito es que cualquier interesado la descargue; solo un enlace público lo permite.",
+   exp: "" },
+ { id: "f3", ico: "📞", nombre: "Directorio_Extensiones.xlsx", contiene: "Extensiones y correos corporativos de todo el personal.", prop: "Todo el personal debe poder consultarlo.", cl: 1, sh: 1,
+   whyCl: "Es de uso interno: no causa un daño grave, pero no debe salir sin motivo. No tiene datos sensibles.",
+   whySh: "Lo necesita todo el personal: «toda la empresa» es lo más restringido que cumple el propósito.",
+   exp: "Con un enlace público, cualquiera obtendría nombres, cargos y correos de todo el personal, útiles para engaños dirigidos." },
+ { id: "f4", ico: "👋", nombre: "Manual_Bienvenida.pdf", contiene: "Guía para nuevos empleados con horarios, trámites y sedes.", prop: "Todo el personal puede consultarla.", cl: 1, sh: 1,
+   whyCl: "Es de uso interno: no es secreta, pero describe cómo funciona la empresa por dentro.",
+   whySh: "Es para todo el personal: «toda la empresa» es lo más restringido que cumple el propósito.",
+   exp: "Con un enlace público, cualquiera conocería la organización interna de la empresa, algo útil para suplantar o engañar." },
+ { id: "f5", ico: "📝", nombre: "Acta_Comite_Calidad_Borrador.docx", contiene: "Borrador de acta con temas de mejora de procesos; sin datos personales sensibles ni cifras financieras.", prop: "Lo revisa el comité de calidad (8 personas).", cl: 1, sh: 2,
+   whyCl: "Es un borrador de uso interno, sin datos sensibles ni cifras financieras: información interna.",
+   whySh: "Lo revisa un comité de 8 personas: «un equipo o comité completo» es lo más restringido que cumple el propósito.",
+   exp: "Un borrador de uso interno quedaría visible para quienes no lo necesitan." },
+ { id: "f6", ico: "🤝", nombre: "Contrato_Proveedor_Borrador.pdf", contiene: "Cláusulas, precios y condiciones en negociación con un proveedor.", prop: "Lo revisan el gerente jurídico y la gerente financiera (2 personas).", cl: 2, sh: 3,
+   whyCl: "Su filtración debilitaría la negociación y causaría daño a la empresa: es confidencial.",
+   whySh: "Lo revisan 2 personas: «solo personas concretas» es lo más restringido que cumple el propósito.",
+   exp: "Un competidor o el propio proveedor podría ver precios y condiciones y debilitar la negociación." },
+ { id: "f7", ico: "💵", nombre: "Nomina_Noviembre.xlsx", contiene: "Nombres, cédulas, cuentas bancarias y salarios del personal.", prop: "La revisan las 2 personas de Talento Humano que la procesan.", cl: 2, sh: 3,
+   whyCl: "Son datos personales comunes y financieros: su filtración permite fraude. No son «sensibles» en el sentido de la Ley 1581 (salud, biometría…), pero sí confidenciales.",
+   whySh: "La revisan 2 personas: «solo personas concretas» es lo más restringido que cumple el propósito.",
+   exp: "Cédulas y cuentas bancarias de todo el personal quedarían al alcance de quien reciba el enlace: riesgo de fraude y suplantación." },
+ { id: "f8", ico: "🔑", nombre: "Claves_Servidores.txt", contiene: "Usuarios y contraseñas del servidor y de la Wi-Fi administrativa.", prop: "Solo el administrador de sistemas (1 persona) las necesita.", cl: 2, sh: 3,
+   whyCl: "Con esas claves se entra a los servidores de la empresa: es confidencial. Lo ideal es que no estén en un archivo, sino en un gestor de contraseñas.",
+   whySh: "Las necesita 1 persona: «solo personas concretas» es lo más restringido que cumple el propósito.",
+   exp: "Quien las obtenga podría entrar a los servidores y a la red administrativa de la empresa." },
+ { id: "f9", ico: "📊", nombre: "Presupuesto_2027_Sin_Aprobar.xlsx", contiene: "Cifras de inversión y recortes aún no aprobados.", prop: "Lo revisa la junta directiva (5 integrantes).", cl: 2, sh: 2,
+   whyCl: "Son cifras financieras no aprobadas: su filtración generaría rumores y afectaría a proveedores y a la confianza. Es confidencial.",
+   whySh: "Lo revisa una junta de 5 integrantes: «un equipo o comité completo» es lo más restringido que cumple el propósito.",
+   exp: "Cifras no aprobadas que se filtren podrían generar rumores y afectar a proveedores y a la confianza." },
+ { id: "f10", ico: "🛡️", nombre: "Informe_Auditoria_Seguridad.pdf", contiene: "Listado de vulnerabilidades de los sistemas aún sin corregir.", prop: "Lo revisa el equipo de seguridad (6 personas).", cl: 2, sh: 2,
+   whyCl: "Un listado de fallas sin corregir es una guía para quien quiera atacar los sistemas: es confidencial.",
+   whySh: "Lo revisa un equipo de 6 personas: «un equipo o comité completo» es lo más restringido que cumple el propósito.",
+   exp: "Un listado de fallas sin corregir sería una guía para quien quiera atacar los sistemas." },
+ { id: "f11", ico: "🩺", nombre: "Examenes_Medicos_Ocupacionales.pdf", contiene: "Resultados de exámenes médicos de trabajadores.", prop: "Solo el médico ocupacional (1 persona) debe verlos.", cl: 3, sh: 3,
+   whyCl: "Son datos de salud: datos sensibles que afectan la intimidad (Ley 1581 de 2012, art. 5). Requieren protección reforzada.",
+   whySh: "Los usa 1 persona: «solo personas concretas» es lo más restringido que cumple el propósito.",
+   exp: "Datos de salud expuestos afectan la intimidad de los trabajadores y pueden dar lugar a discriminación." },
+ { id: "f12", ico: "🎄", nombre: "Lista_Hijos_Evento_Navideno.xlsx", contiene: "Nombres completos y edades de los hijos de los trabajadores (menores de edad).", prop: "La organizan 3 personas de Bienestar: Marta, Luis y Diana.", cl: 3, sh: 3,
+   whyCl: "Son datos de niños, niñas y adolescentes, con protección reforzada (Ley 1581 de 2012, art. 7): información personal de menores.",
+   whySh: "La organizan 3 personas: «solo personas concretas» es lo más restringido que cumple el propósito.",
+   exp: "Nombres y edades de menores expuestos facilitan ubicarlos o engañar a sus familias." }
+];
+
+/* ===== ESTADO ===== */
+var nombre = "", resp = {}, revelado = false, puntos = 0, bruto = 0;
+var acC = 0, acS = 0, errores = 0;
+var TOTAL = archivos.length * 2, MAX = TOTAL * PTS_ACIERTO;
+
+function $(id) { return document.getElementById(id); }
+function mostrarPantalla(id) {
+  var p = document.querySelectorAll(".pantalla");
+  for (var i = 0; i < p.length; i++) { p[i].className = "pantalla"; }
+  $(id).className = "pantalla activa";
+  window.scrollTo(0, 0);
+}
+function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (txt !== undefined) { e.textContent = txt; } return e; }
+function signo(n) { return (n > 0 ? "+" : (n < 0 ? "−" : "")) + Math.abs(n); }
+function contarDec() {
+  var n = 0;
+  for (var k in resp) { if (resp[k].c !== undefined) { n++; } if (resp[k].s !== undefined) { n++; } }
+  return n;
+}
+
+/* ===== PORTADA ===== */
+$("btnComenzar").onclick = comenzar;
+$("nombre").onkeydown = function (e) { if (e.key === "Enter") { comenzar(); } };
+
+function comenzar() {
+  var n = $("nombre").value.replace(/\s+/g, " ").trim();
+  if (n.length < 3) { $("error").textContent = "Por favor escriba su nombre completo para continuar."; return; }
+  nombre = n; resp = {}; revelado = false; puntos = 0; bruto = 0; acC = 0; acS = 0; errores = 0;
+  for (var i = 0; i < archivos.length; i++) { resp[archivos[i].id] = { c: undefined, s: undefined }; }
+  $("barraNombre").textContent = nombre;
+  $("resumen").style.display = "none";
+  $("entrega").style.display = "block";
+  pintar(); actualizar();
+  mostrarPantalla("juego");
+}
+
+function actualizar() {
+  var n = contarDec();
+  $("cont").textContent = n;
+  $("btnEntregar").disabled = (n < TOTAL);
+  $("msg").textContent = n < TOTAL ? "Faltan " + (TOTAL - n) + " decisiones por tomar." : "Todo decidido. Puede cambiar de opinión o entregar.";
+}
+
+/* ===== ARCHIVOS ===== */
+function botones(cont, etiquetas, numerar, id, tipo, elegida, correcta) {
+  var dec = mk("div", "dec");
+  for (var v = 0; v < etiquetas.length; v++) {
+    var bt = mk("button", "op", (numerar ? NUM_OP[v] : "") + etiquetas[v]);
+    bt.setAttribute("data-id", id); bt.setAttribute("data-t", tipo); bt.setAttribute("data-v", v);
+    if (revelado) {
+      bt.disabled = true;
+      if (elegida === v && elegida === correcta) { bt.className = "op r-ok"; }
+      else if (elegida === v) { bt.className = "op r-mal"; }
+      else if (v === correcta) { bt.className = "op r-era"; }
+    } else {
+      if (elegida === v) { bt.className = "op sel"; }
+      bt.onclick = function () { elegir(this.getAttribute("data-id"), this.getAttribute("data-t"), parseInt(this.getAttribute("data-v"), 10)); };
+    }
+    dec.appendChild(bt);
+  }
+  cont.appendChild(dec);
+}
+
+function explicacion(cont, ok, texto) {
+  var ex = mk("div", "expl " + (ok ? "e-ok" : "e-mal"));
+  ex.appendChild(mk("span", "chip " + (ok ? "c-ok" : "c-mal"), ok ? "ACIERTO · +5" : "ERROR · −5"));
+  ex.appendChild(document.createTextNode(texto));
+  cont.appendChild(ex);
+}
+
+function pintar() {
+  var lista = $("lista"); lista.innerHTML = "";
+  for (var i = 0; i < archivos.length; i++) {
+    var a = archivos[i], r = resp[a.id];
+    var listo = (r.c !== undefined && r.s !== undefined);
+    var card = mk("div", "arch" + (listo ? " hecho" : ""));
+    var cab = mk("div", "arch-cab");
+    cab.appendChild(mk("span", "num", "Archivo " + (i + 1) + " de " + archivos.length));
+    cab.appendChild(mk("span", "arch-ico", a.ico));
+    cab.appendChild(mk("span", "arch-nom", a.nombre));
+    card.appendChild(cab);
+    var kv = mk("div", "kv");
+    var l1 = mk("div"); l1.appendChild(mk("b", "", "Contiene: ")); l1.appendChild(document.createTextNode(a.contiene)); kv.appendChild(l1);
+    var l2 = mk("div"); l2.appendChild(mk("b", "", "Propósito: ")); l2.appendChild(document.createTextNode(a.prop)); kv.appendChild(l2);
+    card.appendChild(kv);
+
+    card.appendChild(mk("div", "paso", "Decisión 1 · ¿Cómo se clasifica?"));
+    botones(card, CLASES, false, a.id, "c", r.c, a.cl);
+    if (revelado) { var okC = (r.c === a.cl); explicacion(card, okC, okC ? a.whyCl : "Era «" + CLASES[a.cl] + "». " + a.whyCl); }
+
+    card.appendChild(mk("div", "paso", "Decisión 2 · ¿Con quién debe compartirse?"));
+    botones(card, OPCIONES, true, a.id, "s", r.s, a.sh);
+    if (revelado) { var okS = (r.s === a.sh); explicacion(card, okS, okS ? a.whySh : "Lo correcto era la opción " + (a.sh + 1) + ". " + a.whySh); }
+
+    lista.appendChild(card);
+  }
+}
+
+function elegir(id, tipo, v) {
+  if (revelado) { return; }
+  resp[id][tipo] = v; actualizar();
+  var y = window.pageYOffset; pintar(); window.scrollTo(0, y);
+}
+
+$("btnEntregar").onclick = function () {
+  if (revelado || contarDec() < TOTAL) { return; }
+  revelado = true; acC = 0; acS = 0;
+  for (var i = 0; i < archivos.length; i++) {
+    if (resp[archivos[i].id].c === archivos[i].cl) { acC++; }
+    if (resp[archivos[i].id].s === archivos[i].sh) { acS++; }
+  }
+  var ac = acC + acS; errores = TOTAL - ac;
+  $("entrega").style.display = "none";
+  $("resumenTxt").textContent = "Acertó " + ac + " de " + TOTAL + " decisiones (" + signo(ac * PTS_ACIERTO + errores * PTS_ERROR) + " puntos): " + acC + " de " + archivos.length + " en clasificación y " + acS + " de " + archivos.length + " en cómo compartir. Revise abajo, archivo por archivo, por qué cada decisión era acertada o no.";
+  $("resumen").style.display = "block";
+  pintar(); window.scrollTo(0, 0);
+};
+$("btnResultado").onclick = terminar;
+
+/* ===== RESULTADO ===== */
+function titulo(pct) {
+  if (pct >= 80) { return "Guardián de datos"; }
+  if (pct >= 50) { return "Custodio atento"; }
+  return "Aprendiz en formación";
+}
+
+function terminar() {
+  var ac = acC + acS;
+  bruto = ac * PTS_ACIERTO + errores * PTS_ERROR;
+  puntos = Math.max(0, bruto);
+  var pct = Math.round((puntos / MAX) * 100);
+  var tit = titulo(pct);
+  $("resTitulo").textContent = "Resultado: " + tit;
+  $("resNombre").textContent = nombre;
+  $("resPuntos").textContent = puntos + " / " + MAX;
+  $("resDetalle").textContent = "Aprovechamiento: " + pct + " %" + (bruto < 0 ? "  ·  (su puntaje real fue negativo; se muestra 0)" : "");
+  var rc = $("resChips"); rc.innerHTML = "";
+  var datos = ["Clasificación: " + acC + " de " + archivos.length + " aciertos", "Cómo compartir: " + acS + " de " + archivos.length + " aciertos", "Errores: " + errores];
+  for (var d = 0; d < datos.length; d++) { rc.appendChild(mk("span", "", datos[d])); }
+  $("resCuenta").textContent = "Así se calculó: aciertos " + ac + " × " + PTS_ACIERTO + " = " + (ac * PTS_ACIERTO) +
+    "  ·  errores " + errores + " × (" + PTS_ERROR + ") = " + (errores * PTS_ERROR) + "  →  total " + bruto + (bruto < 0 ? " (se muestra 0)" : "") + ".";
+
+  var pd = $("pendiente"); pd.innerHTML = "";
+  var lineas = [];
+  for (var i = 0; i < archivos.length; i++) {
+    var a = archivos[i], r = resp[a.id];
+    if (r.s !== a.sh) {
+      if (r.s < a.sh) { lineas.push(a.nombre + ": compartido como «" + OPCIONES[r.s] + "». " + a.exp); }
+      else { lineas.push(a.nombre + ": compartido de forma más cerrada de lo necesario («" + OPCIONES[r.s] + "»). No se cumpliría su propósito: " + a.prop.charAt(0).toLowerCase() + a.prop.slice(1)); }
+    }
+    if (r.c !== a.cl) {
+      lineas.push(a.nombre + ": etiquetado como «" + CLASES[r.c] + "» siendo «" + CLASES[a.cl] + "». Se le aplicarían medidas de protección equivocadas.");
+    }
+  }
+  if (lineas.length === 0) {
+    pd.appendChild(mk("div", "pend-ok", "Nada: con sus decisiones cada archivo quedó bien clasificado y compartido solo con quien lo necesita. ¡Excelente trabajo!"));
+  } else {
+    var caja = mk("div", "pend-mal");
+    caja.appendChild(mk("b", "", "Con sus decisiones, esto es lo que habría pasado en la vida real:"));
+    for (var m = 0; m < lineas.length; m++) { caja.appendChild(mk("div", "", "• " + lineas[m])); }
+    pd.appendChild(caja);
+  }
+
+  var tabla = $("tabla"); tabla.innerHTML = "";
+  var cab = document.createElement("tr");
+  var cabs = ["#", "Archivo", "Su clasificación", "Resultado", "Cómo lo compartió", "Resultado", "Pts."];
+  for (var h = 0; h < cabs.length; h++) { cab.appendChild(mk("th", "", cabs[h])); }
+  tabla.appendChild(cab);
+  for (var b = 0; b < archivos.length; b++) {
+    var x = archivos[b], rr = resp[x.id];
+    var okC = (rr.c === x.cl), okS = (rr.s === x.sh);
+    var tr = document.createElement("tr");
+    var vals = [String(b + 1), x.nombre, CLASES[rr.c], okC ? "ACIERTO" : "ERROR (era " + CLASES[x.cl] + ")", NUM_OP[rr.s].replace(" · ", "") + " · " + OPCIONES[rr.s], okS ? "ACIERTO" : "ERROR (era la " + (x.sh + 1) + ")", signo((okC ? PTS_ACIERTO : PTS_ERROR) + (okS ? PTS_ACIERTO : PTS_ERROR))];
+    for (var c = 0; c < vals.length; c++) { tr.appendChild(mk("td", (c === 3 ? (okC ? "ok" : "mal") : (c === 5 ? (okS ? "ok" : "mal") : "")), vals[c])); }
+    tabla.appendChild(tr);
+  }
+
+  var ol = $("preguntas"); ol.innerHTML = "";
+  for (var q = 0; q < PREGUNTAS.length; q++) { ol.appendChild(mk("li", "", PREGUNTAS[q])); }
+  dibujarImagen(tit, pct);
+  mostrarPantalla("final");
+}
+
+function dibujarImagen(tit, pct) {
+  var cv = $("lienzo"), x = cv.getContext("2d");
+  var W = 1080, H = 1350;
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#dcecec");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#fff3cd"; x.fillRect(0, 0, W, 70);
+  x.fillStyle = "#664d03"; x.font = "bold 26px Arial"; x.textAlign = "center";
+  x.fillText("SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD", W / 2, 45);
+  x.fillStyle = "#5b6b7f"; x.font = "30px Arial";
+  x.fillText(TITULO_CURSO, W / 2, 140);
+  var tf = 56; x.font = "bold " + tf + "px Arial";
+  while (x.measureText(NOMBRE_EJERCICIO).width > 980 && tf > 30) { tf = tf - 2; x.font = "bold " + tf + "px Arial"; }
+  x.fillStyle = "#0b4a4a"; x.fillText(NOMBRE_EJERCICIO, W / 2, 215);
+  x.fillStyle = "#5b6b7f"; x.font = "28px Arial";
+  x.fillText("Participante", W / 2, 320);
+  var tam = 64; x.font = "bold " + tam + "px Arial";
+  while (x.measureText(nombre).width > 940 && tam > 24) { tam = tam - 2; x.font = "bold " + tam + "px Arial"; }
+  x.fillStyle = "#1d2b3a"; x.fillText(nombre, W / 2, 400);
+  x.fillStyle = "#0f7b7b"; x.font = "bold 190px Arial";
+  x.fillText(String(puntos), W / 2, 640);
+  x.fillStyle = "#5b6b7f"; x.font = "bold 44px Arial";
+  x.fillText("de " + MAX + " puntos  ·  " + pct + " %", W / 2, 710);
+  x.fillStyle = "#1e8a4c"; x.font = "bold 62px Arial";
+  x.fillText(tit, W / 2, 830);
+  x.fillStyle = "#1d2b3a"; x.font = "bold 34px Arial";
+  x.fillText("Clasificación: " + acC + " de " + archivos.length + " aciertos", W / 2, 935);
+  x.fillText("Cómo compartir: " + acS + " de " + archivos.length + " aciertos", W / 2, 990);
+  x.fillText("Errores: " + errores, W / 2, 1045);
+  x.fillStyle = "#5b6b7f"; x.font = "28px Arial";
+  x.fillText(new Date().toLocaleString("es-CO"), W / 2, 1130);
+  x.fillStyle = "#138a44"; x.font = "bold 30px Arial";
+  x.fillText("Adjunta esta imagen en el grupo de WhatsApp", W / 2, 1255);
+  x.fillStyle = "#5b6b7f"; x.font = "24px Arial";
+  x.fillText("Todos los datos y personajes de este ejercicio son ficticios", W / 2, 1305);
+}
+
+$("btnDescargar").onclick = function () {
+  var cv = $("lienzo");
+  var limpio = nombre.replace(/[^A-Za-z0-9ÁÉÍÓÚÑáéíóúñ]+/g, "_");
+  cv.toBlob(function (blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "Puntaje_" + limpio + ".png";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }, "image/png");
+};
+
+$("btnCopiar").onclick = function () {
+  var txt = "Participante: " + nombre + " - Puntaje: " + puntos + "/" + MAX + "\n\nPara pensar:\n";
+  for (var i = 0; i < PREGUNTAS.length; i++) { txt = txt + (i + 1) + ". " + PREGUNTAS[i] + "\n"; }
+  function listo() { $("copiado").textContent = " Copiado. Péguelo en WhatsApp y responda."; }
+  function respaldo() {
+    var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); listo(); } catch (e) { $("copiado").textContent = " No se pudo copiar; seleccione y copie el texto manualmente."; }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(listo, respaldo); } else { respaldo(); }
+};
+</script>
+</body>
+</html>

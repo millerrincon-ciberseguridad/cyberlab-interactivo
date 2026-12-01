@@ -1,0 +1,33 @@
+LA CARPETA COMPARTIDA DE ANDRES - Simulador educativo de ciberseguridad (Ejercicio 6)
+
+Contenido: index.html (archivo unico, sin dependencias, sin servidores, sin guardar datos).
+Andres Ejemplo, la empresa, los archivos, nombres, cedulas y datos: todos ficticios. No se revisa ninguna nube real.
+
+FUNCIONAMIENTO
+- El participante es oficial de proteccion de datos. Revisa 12 archivos de una carpeta compartida.
+- Por cada archivo toma 2 decisiones (24 en total):
+  1) CLASIFICACION: Publica | Interna | Confidencial | Personal sensible o de menores.
+  2) COMO COMPARTIRLO: 1 Cualquier persona con el enlace | 2 Toda la empresa | 3 Un equipo o comite completo (5 o mas) | 4 Solo personas concretas (1 a 3).
+     Regla: la opcion correcta es la MAS RESTRINGIDA que todavia permite cumplir el proposito del archivo.
+- Puntaje: ACIERTO +5 | ERROR -5. Maximo 120 (el minimo mostrado es 0). Todas las decisiones puntuan.
+  El resultado muestra la cuenta completa ("Asi se calculo: ...").
+- Sin cronometro. Puede cambiar de opinion hasta entregar. Debe tomar las 24 decisiones para poder entregar.
+- Al final: resultado, "Lo que habria pasado con sus decisiones" (distingue compartir de mas y de menos),
+  imagen descargable con el nombre, bitacora, 5 reglas de oro y 5 preguntas "Para pensar" para WhatsApp.
+- Base normativa citada en las explicaciones: Ley 1581 de 2012, art. 5 (datos sensibles) y art. 7 (ninos, ninas y adolescentes).
+
+INSTALACION EN GITHUB
+1. Copie esta carpeta completa (carpeta-de-andres) dentro de su carpeta "Juegos" del repositorio.
+2. Suba los cambios (commit y push).
+3. Con GitHub Pages activo, la direccion queda asi:
+   https://USUARIO.github.io/REPOSITORIO/Juegos/carpeta-de-andres/
+   (Respete mayusculas y minusculas: GitHub Pages las distingue.)
+
+ENLACE EN GOOGLE SITES
+- Inserte un boton o texto con enlace y pegue la direccion anterior (recomendado: abre en pestana nueva).
+
+CONFIGURACION RAPIDA (inicio del bloque <script> de index.html)
+- TITULO_CURSO y NOMBRE_EJERCICIO: textos de la imagen del puntaje.
+- PTS_ACIERTO y PTS_ERROR: puntos de cada decision (el maximo se recalcula solo).
+- PREGUNTAS: las 5 preguntas de "Para pensar".
+- archivos: los 12 archivos (cl = clasificacion correcta 0-3; sh = opcion correcta de compartir 0-3).
