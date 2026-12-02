@@ -1,0 +1,47 @@
+UN DIA EN MI CELULAR - Simulador educativo de ciberseguridad (Ejercicio 8)
+
+Contenido:
+  index.html      Archivo principal (sin dependencias, sin servidores, sin guardar datos).
+  img/fondo.jpg   Fondo de pantalla del telefono simulado (29 KB). Si faltara, se usa un fondo azul de respaldo.
+Personas, empresas, numeros, enlaces y mensajes: todos ficticios. NO se usa la camara, la ubicacion, los contactos
+ni la cuenta real del participante; no se toca su celular. Los codigos QR son decorativos y no llevan a ningun sitio.
+
+FUNCIONAMIENTO
+- Un telefono completo en pantalla (bloqueo, inicio con 12 aplicaciones, notificaciones). Es lunes, 7:05 a. m.
+  A lo largo del dia llegan 12 momentos: SMS del "banco", permiso de una app, cadena en el grupo del barrio,
+  correo con QR, solicitud de verificacion que el usuario no inicio (fatiga de MFA), llamada de "soporte"
+  con voz sintetica y subtitulos, Wi-Fi del restaurante, oferta imposible, y tres avisos de la tarde
+  (mensaje de una amiga o actualizacion legitima; cargo no reconocido o alerta legitima del banco; alerta de
+  Seguridad o aviso legitimo de la mensajeria), y un cargador USB publico.
+- SONIDO Y VIBRACION: tonos de notificacion y timbre generados en el navegador (Web Audio), vibracion con
+  navigator.vibrate (funciona en Android; en iPhone suele no funcionar, por eso siempre hay aviso visual y
+  sacudida del telefono). Boton "Sonido" en la barra para silenciar. La llamada tiene subtitulos y boton
+  "Escuchar la llamada" (voz del propio navegador; si el dispositivo no tiene voces en espanol, solo subtitulos).
+- DECISIONES ENCADENADAS: lo que se decide en la manana activa avisos distintos en la tarde. Hay avisos
+  legitimos para que desconfiar de todo tampoco sea la solucion.
+- Puntaje: en cada momento hay 4 acciones (una de cada tipo, mezcladas al azar):
+    MEJOR RESPUESTA +10 | ACEPTABLE +5 | DEBIL 0 | PELIGROSA -5. Maximo 120 (el minimo mostrado es 0).
+  Las consecuencias encadenadas NO suman ni restan por separado (esta dicho en la portada y en el resultado).
+- En pantallas anchas (>= 880 px) se muestra un panel lateral con "Tu dia" y la escala de puntaje.
+- Al final: resultado, "Como se encadenaron sus decisiones" (con las causas), "Lo que habria pasado con sus
+  decisiones", imagen descargable con el nombre, bitacora hora por hora, 5 reglas de oro y 5 preguntas
+  "Para pensar" para WhatsApp.
+
+INSTALACION EN GITHUB
+1. Copie esta carpeta completa (un-dia-en-mi-celular, CON su subcarpeta img) dentro de su carpeta "Juegos".
+2. Suba los cambios (commit y push).
+3. Con GitHub Pages activo, la direccion queda asi:
+   https://USUARIO.github.io/REPOSITORIO/Juegos/un-dia-en-mi-celular/
+   (Respete mayusculas y minusculas: GitHub Pages las distingue. Si solo sube index.html, el fondo no aparece.)
+
+ENLACE EN GOOGLE SITES
+- Inserte un boton o texto con enlace y pegue la direccion anterior (recomendado: abre en pestana nueva;
+  dentro de un recuadro incrustado el sonido, la vibracion y la descarga de la imagen pueden fallar).
+
+CONFIGURACION RAPIDA (inicio del bloque <script> de index.html)
+- DEMORA_NOTIF: milisegundos antes de cada notificacion (1500 por defecto). DEMORA_LINEA: entre lineas de la llamada.
+- TITULO_CURSO y NOMBRE_EJERCICIO: textos de la imagen del puntaje.
+- PUNTOS: puntos de cada tipo de respuesta (el maximo se recalcula solo).
+- PREGUNTAS y CAUSAS: las 5 preguntas de "Para pensar" y los textos de las causas encadenadas.
+- eventos: los 12 momentos. Cada uno debe conservar una accion de cada tipo (b, a, w, d). Los momentos 9, 10 y 11
+  tienen "variantes": una consecuencia (A) y una version legitima (B) segun las banderas (flags) que activo el usuario.

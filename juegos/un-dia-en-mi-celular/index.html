@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un día en mi celular - Ciberseguridad para Todos</title>
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { font-family: Arial, Helvetica, sans-serif; background: #e7edf3; color: #1d2b3a; margin: 0; }
+.aviso { background: #fff3cd; color: #664d03; text-align: center; padding: 8px; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ecd98a; }
+.pantalla { display: none; }
+.pantalla.activa { display: block; }
+.marco { max-width: 820px; margin: 0 auto; padding: 14px; }
+.tarjeta { background: #fff; border: 1px solid #d5dee9; border-radius: 14px; padding: 22px; margin-top: 14px; box-shadow: 0 2px 8px rgba(30,60,100,.08); }
+h1 { margin: 0 0 6px 0; font-size: 28px; color: #12365f; }
+h2 { margin-top: 0; color: #12365f; }
+h3 { color: #12365f; margin: 14px 0 6px 0; }
+.sub { color: #5b6b7f; margin-top: 0; }
+.reglas li { margin-bottom: 8px; line-height: 1.4; }
+.alcance { background: #e8f7ee; border-left: 5px solid #2e9e5b; padding: 12px 14px; border-radius: 6px; margin: 14px 0; font-size: 14px; line-height: 1.5; color: #124a2a; }
+.sonido-aviso { background: #eef4fb; border-left: 5px solid #1769c2; padding: 12px 14px; border-radius: 6px; margin: 14px 0; font-size: 14px; line-height: 1.5; }
+.wa { background: #e9f9ef; border: 2px dashed #25a85a; padding: 14px; border-radius: 8px; margin: 14px 0; font-size: 15px; line-height: 1.5; color: #0d3d22; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 8px 0; }
+.chip { display: inline-block; font-size: 12px; font-weight: bold; padding: 5px 10px; border-radius: 8px; color: #fff; }
+.c-b { background: #1e8a4c; } .c-a { background: #0f7f86; } .c-w { background: #6b7a8c; } .c-d { background: #b42318; }
+label { font-weight: bold; display: block; margin-top: 18px; }
+input[type=text] { width: 100%; padding: 12px; margin-top: 6px; border-radius: 8px; border: 1px solid #b8c4d4; font-size: 17px; color: #1d2b3a; }
+input[type=text]:focus { outline: 2px solid #1769c2; border-color: #1769c2; }
+button { font-family: inherit; padding: 11px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin: 6px 6px 0 0; }
+.grande { background: #1769c2; color: #fff; font-size: 17px; padding: 14px 26px; margin-top: 18px; }
+.b4 { background: #e3e9f2; color: #1d2b3a; }
+.b5 { background: #1faa59; color: #fff; }
+#error { color: #b42318; margin-top: 8px; min-height: 18px; font-size: 14px; }
+.barra { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; background: #12365f; color: #fff; flex-wrap: wrap; gap: 6px; font-size: 13px; box-shadow: 0 2px 6px rgba(20,40,80,.3); }
+.barra button { margin: 0; padding: 5px 10px; font-size: 12px; background: #2b5589; color: #fff; }
+
+/* ===== Escena con teléfono ===== */
+.cuerpo { display: flex; justify-content: center; gap: 22px; padding: 16px 10px 30px 10px; max-width: 900px; margin: 0 auto; align-items: flex-start; }
+.lateral { display: none; width: 270px; flex: 0 0 270px; }
+@media (min-width: 880px) { .lateral { display: block; } }
+.panel { background: #fff; border: 1px solid #d5dee9; border-radius: 14px; padding: 14px; margin-bottom: 12px; font-size: 13px; line-height: 1.5; box-shadow: 0 2px 8px rgba(30,60,100,.08); }
+.panel h4 { margin: 0 0 8px 0; color: #12365f; font-size: 14px; }
+.tl { list-style: none; margin: 0; padding: 0; }
+.tl li { display: flex; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid #edf1f6; color: #7a8798; }
+.tl li.hecho { color: #1d2b3a; }
+.tl li.ahora { color: #12365f; font-weight: bold; }
+.tl .pt { width: 12px; height: 12px; border-radius: 50%; background: #cbd5e1; flex: 0 0 12px; }
+.tl li.hecho .pt { background: #1faa59; }
+.tl li.ahora .pt { background: #1769c2; }
+.telefono { width: 100%; max-width: 390px; flex: 1 1 390px; background: #0f1722; border-radius: 42px; padding: 12px; box-shadow: 0 14px 34px rgba(10,30,60,.4); transition: transform .1s; }
+.telefono.vibra { animation: vibra .5s linear 1; }
+@keyframes vibra { 0%,100% { transform: translateX(0); } 10% { transform: translateX(-6px) rotate(-.4deg); } 20% { transform: translateX(6px) rotate(.4deg); } 30% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 50% { transform: translateX(-3px); } 60% { transform: translateX(3px); } 80% { transform: translateX(-1px); } }
+@media (prefers-reduced-motion: reduce) { .telefono.vibra { animation: none; outline: 3px solid #ffd166; } }
+.isla { width: 84px; height: 7px; background: #263447; border-radius: 6px; margin: 2px auto 8px auto; }
+.pant { background: #f4f7fb; border-radius: 30px; min-height: 640px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+.pant.fondo { background: #1b3a52 url(img/fondo.jpg) center / cover no-repeat; color: #fff; }
+.pant.fondo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,20,35,.25), rgba(5,20,35,.35)); }
+.pant > * { position: relative; z-index: 1; }
+.status { display: flex; justify-content: space-between; padding: 12px 20px 4px 20px; font-size: 12px; font-weight: bold; }
+.pant:not(.fondo) .status { color: #44556a; }
+
+.reloj-bloq { text-align: center; margin-top: 34px; }
+.reloj-bloq .h { font-size: 62px; font-weight: 300; letter-spacing: 1px; line-height: 1; }
+.reloj-bloq .d { font-size: 15px; margin-top: 6px; opacity: .92; }
+.candado { text-align: center; font-size: 18px; margin-top: 16px; opacity: .9; }
+.notifs { padding: 0 14px; margin-top: 22px; }
+.notif { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,.93); color: #1d2b3a; border-radius: 16px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); border: none; text-align: left; width: 100%; font-weight: normal; margin-top: 0; margin-right: 0; animation: baja .35s ease-out; }
+.notif:hover { background: #fff; }
+@keyframes baja { from { transform: translateY(-14px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.notif .ni { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 19px; flex: 0 0 34px; color: #fff; }
+.notif .nt { flex: 1; min-width: 0; }
+.notif .na { font-size: 11px; color: #5b6b7f; text-transform: uppercase; letter-spacing: .3px; display: flex; justify-content: space-between; }
+.notif .nh { font-weight: bold; font-size: 14px; margin-top: 1px; }
+.notif .nx { font-size: 13px; color: #33475f; margin-top: 2px; line-height: 1.35; }
+.pista { text-align: center; font-size: 12px; opacity: .9; margin: 10px 20px 0 20px; line-height: 1.4; }
+.espera { text-align: center; font-size: 13px; opacity: .85; margin-top: 18px; }
+
+.inicio-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 6px; padding: 20px 14px 10px 14px; }
+.icono { background: transparent; border: none; padding: 0; margin: 0; color: #fff; text-align: center; font-weight: normal; position: relative; }
+.icono .cuad { width: 54px; height: 54px; border-radius: 14px; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 3px 8px rgba(0,0,0,.3); position: relative; }
+.icono .nom { font-size: 11px; margin-top: 4px; display: block; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.icono .ins { position: absolute; top: -4px; right: 10px; background: #e53935; color: #fff; font-size: 11px; font-weight: bold; min-width: 19px; height: 19px; border-radius: 10px; display: none; align-items: center; justify-content: center; padding: 0 5px; z-index: 3; }
+.icono.pend .ins { display: flex; }
+.icono.pend .cuad { animation: pulsa 1.2s ease 3; }
+@keyframes pulsa { 50% { transform: scale(1.1); } }
+.banner { margin: 6px 12px 0 12px; }
+.home-pie { margin-top: auto; text-align: center; padding: 16px; font-size: 12px; opacity: .85; }
+
+.app-cab { padding: 10px 14px; color: #fff; display: flex; align-items: center; gap: 10px; }
+.app-cab .atras { background: rgba(255,255,255,.2); color: #fff; padding: 4px 10px; font-size: 12px; margin: 0; }
+.app-cab .tit { font-weight: bold; font-size: 15px; flex: 1; }
+.app-cuerpo { padding: 12px 14px 18px 14px; flex: 1; }
+.ctx { font-size: 13px; color: #5b6b7f; background: #eef2f7; border-radius: 10px; padding: 8px 11px; margin-bottom: 10px; line-height: 1.45; }
+.burbuja { max-width: 90%; padding: 9px 12px; border-radius: 14px; font-size: 14px; line-height: 1.45; margin-bottom: 7px; box-shadow: 0 1px 2px rgba(0,0,0,.12); background: #fff; border-top-left-radius: 3px; }
+.burbuja .quien { font-size: 11px; color: #7a8798; font-weight: bold; margin-bottom: 2px; }
+.enlace { color: #1a56c4; text-decoration: underline; word-break: break-all; font-weight: bold; }
+.nota-sms { font-size: 11.5px; color: #7a8798; margin: 2px 0 8px 2px; }
+.mail-cab { border-bottom: 1px solid #e1e7ef; padding-bottom: 8px; margin-bottom: 8px; font-size: 12.5px; line-height: 1.55; color: #44556a; }
+.mail-cab b { color: #1d2b3a; }
+.mail-asu { font-weight: bold; font-size: 16px; margin: 6px 0; color: #1d2b3a; }
+.mail-cuerpo { font-size: 14px; line-height: 1.5; }
+.adjunto { display: inline-flex; gap: 8px; align-items: center; border: 1px solid #c9d2df; background: #f6f8fb; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; margin-top: 8px; }
+.qr-caja { display: inline-block; background: #fff; border: 1px solid #c9d2df; padding: 8px; border-radius: 6px; margin-top: 8px; }
+.qr-caja small { display: block; font-size: 10px; color: #7a8798; margin-top: 3px; text-align: center; }
+.tarj { background: #fff; border: 1px solid #d5dee9; border-radius: 14px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.tarj .t { font-weight: bold; font-size: 16px; color: #12365f; margin-bottom: 6px; }
+.tarj .f { font-size: 13.5px; line-height: 1.55; color: #33475f; }
+.tarj .f b { color: #1d2b3a; }
+.tarj.alerta { border-left: 6px solid #e0a800; background: #fffaf0; }
+.tarj.roja { border-left: 6px solid #b42318; background: #fff6f5; }
+.llamada { text-align: center; padding: 28px 10px 10px 10px; background: #14263a; color: #fff; border-radius: 0; margin: -12px -14px 10px -14px; }
+.llamada .av { width: 76px; height: 76px; border-radius: 50%; background: #2b4b78; margin: 0 auto 10px auto; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+.llamada .q { font-size: 20px; font-weight: bold; }
+.llamada .n { font-size: 13px; opacity: .8; margin-top: 3px; }
+.llamada .est { font-size: 13px; margin-top: 8px; color: #7fe0a3; }
+.contestar { background: #1faa59; color: #fff; font-size: 16px; padding: 12px 28px; border-radius: 30px; margin-top: 14px; animation: latido 1.2s ease infinite; }
+@keyframes latido { 0% { box-shadow: 0 0 0 0 rgba(31,170,89,.7); } 70% { box-shadow: 0 0 0 16px rgba(31,170,89,0); } 100% { box-shadow: 0 0 0 0 rgba(31,170,89,0); } }
+@media (prefers-reduced-motion: reduce) { .contestar { animation: none; } }
+.sub-linea { background: #fff; border-left: 4px solid #1769c2; border-radius: 6px; padding: 8px 10px; margin-bottom: 7px; font-size: 13.5px; line-height: 1.45; box-shadow: 0 1px 2px rgba(0,0,0,.1); animation: baja .3s ease-out; }
+.red { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #d5dee9; border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; }
+.red .rn { flex: 1; font-weight: bold; font-size: 14px; }
+.red .rd { font-size: 11.5px; color: #7a8798; font-weight: normal; display: block; margin-top: 2px; }
+.red .rs { font-size: 18px; }
+.nav-barra { background: #fff; border: 1px solid #c9d2df; border-radius: 20px; padding: 7px 12px; font-size: 12.5px; color: #1d2b3a; margin-bottom: 10px; word-break: break-all; }
+.web { background: #fff; border: 1px solid #d5dee9; border-radius: 12px; overflow: hidden; }
+.web .ban { background: #ff3b30; color: #fff; text-align: center; padding: 9px; font-weight: bold; font-size: 15px; }
+.web .cont { padding: 12px; font-size: 13.5px; line-height: 1.55; }
+.web .prec { font-size: 22px; font-weight: bold; color: #b42318; }
+.web .viejo { text-decoration: line-through; color: #7a8798; font-size: 14px; }
+.web .btnweb { display: block; background: #ff9500; color: #fff; text-align: center; border-radius: 8px; padding: 10px; font-weight: bold; margin-top: 8px; }
+.lista-fila { background: #fff; border-bottom: 1px solid #e3e9f2; padding: 10px 4px; font-size: 13.5px; line-height: 1.4; }
+.lista-fila b { display: block; font-size: 14px; }
+.lista-fila span { color: #5b6b7f; }
+.sin-nov { text-align: center; color: #7a8798; font-size: 13px; padding: 18px 10px 6px 10px; }
+
+.acciones { margin-top: 14px; border-top: 2px solid #d5dee9; padding-top: 12px; }
+.acciones .tt { font-weight: bold; font-size: 14px; color: #12365f; margin-bottom: 8px; }
+.acc { display: block; width: 100%; text-align: left; background: #fff; border: 2px solid #c5d3e4; color: #1d2b3a; font-weight: normal; font-size: 14px; line-height: 1.4; padding: 11px 12px; margin: 0 0 8px 0; border-radius: 12px; }
+.acc:hover:not(:disabled) { border-color: #1769c2; background: #e8f1fd; }
+.acc:disabled { opacity: 1; cursor: default; }
+
+.resultado-tel { padding: 14px; }
+.fb { border-radius: 14px; padding: 14px; line-height: 1.5; font-size: 14px; border: 2px solid; margin-bottom: 10px; }
+.fb-b { background: #e6f7ec; border-color: #1e8a4c; } .fb-a { background: #e3f4f5; border-color: #0f7f86; } .fb-w { background: #eef1f5; border-color: #6b7a8c; } .fb-d { background: #fdeceb; border-color: #b42318; }
+.fb .chip { margin-bottom: 8px; }
+.fb .mejor { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #9aa8b8; font-size: 13px; }
+.pasa { background: #12365f; color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; margin-bottom: 10px; }
+.pasa b { color: #ffd166; }
+.btn-tel { background: #1769c2; color: #fff; width: 100%; font-size: 15px; padding: 13px; border-radius: 12px; margin: 4px 0 0 0; }
+
+/* ===== Resultado ===== */
+.resultado-cab { text-align: center; }
+.punt { font-size: 56px; font-weight: bold; color: #1769c2; margin: 4px 0; }
+.resumen-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.resumen-chips span { background: #eef4fb; border: 1px solid #c9d6e6; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: bold; }
+.cuenta { background: #eef4fb; border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.6; margin-top: 12px; text-align: left; }
+.cadena { border: 2px solid; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; font-size: 14px; line-height: 1.55; }
+.cadena.mala { background: #fdeceb; border-color: #b42318; }
+.cadena.buena { background: #e6f7ec; border-color: #1e8a4c; }
+.cadena ul { margin: 6px 0 0 0; padding-left: 20px; }
+.pend-ok { background: #e6f7ec; border-left: 5px solid #1e8a4c; padding: 12px 14px; border-radius: 6px; line-height: 1.6; font-size: 15px; }
+.pend-mal { background: #fdeceb; border-left: 5px solid #b42318; padding: 12px 14px; border-radius: 6px; line-height: 1.55; font-size: 14px; }
+.pend-mal div { margin-top: 6px; }
+canvas { max-width: 100%; width: 320px; border: 1px solid #d5dee9; border-radius: 10px; display: block; margin: 10px auto; }
+table.tab { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+table.tab th, table.tab td { border: 1px solid #d5dee9; padding: 6px 8px; text-align: left; vertical-align: top; line-height: 1.4; }
+table.tab th { background: #e8f1fd; color: #12365f; }
+.preguntas li, .oro li { margin-bottom: 10px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="aviso">SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD – PERSONAS, EMPRESAS, NÚMEROS Y DATOS FICTICIOS – NO SE GUARDA NI SE ENVÍA NINGÚN DATO</div>
+
+<!-- PORTADA -->
+<div class="pantalla activa" id="portada">
+  <div class="marco">
+    <div class="tarjeta">
+      <h1>Un día en mi celular</h1>
+      <p class="sub">Ciberseguridad para Todos · Ejercicio individual</p>
+      <p>Es <b>lunes, 7:05 a. m.</b> Usted despierta y toma su celular. Durante las próximas horas, su teléfono <b>sonará, vibrará y le mostrará avisos</b>: mensajes, correos, llamadas, solicitudes de aprobación, redes Wi-Fi y ofertas. Algunos son legítimos y otros no. Usted decide qué hacer con cada uno, y <b>lo que decida a las 7 de la mañana puede reaparecer a las 4 de la tarde</b>. Son <b>12 momentos</b> a lo largo del día.</p>
+
+      <div class="alcance">
+        <b>Alcance del ejercicio:</b> es una simulación 100 % local. Las personas, empresas, números, enlaces y mensajes son <b>inventados</b>. <b>No se usa su cámara, su ubicación, sus contactos ni su cuenta real</b>; no se le pide ninguna contraseña ni dato real y no se toca su celular de verdad. Su nombre solo se usa para mostrarlo en su resultado. No se guarda ni se envía a ningún sitio.
+      </div>
+
+      <div class="sonido-aviso">
+        <b>🔊 Sonido y vibración:</b> el ejercicio usa tonos de notificación, un timbre de llamada y, si su celular lo permite, vibración. Puede silenciarlos con el botón <b>Sonido</b> de la barra superior. Si su celular está en silencio o no vibra (por ejemplo, algunos iPhone), verá los mismos avisos en pantalla. La llamada tiene <b>subtítulos</b> y una voz opcional.
+      </div>
+
+      <h2>Reglas</h2>
+      <ol class="reglas">
+        <li>Verá un <b>celular en pantalla</b>. Cuando llegue una notificación, tóquela (o toque el icono de la aplicación con el globo rojo) para abrirla. Nada avanza hasta que usted decida.</li>
+        <li>En cada momento verá <b>4 posibles acciones</b>, mezcladas al azar. Elija la que usted haría. La decisión es definitiva.</li>
+        <li><b>Así se califica cada acción:</b>
+          <div class="chips">
+            <span class="chip c-b">MEJOR RESPUESTA: +10</span>
+            <span class="chip c-a">ACEPTABLE: +5</span>
+            <span class="chip c-w">DÉBIL: 0</span>
+            <span class="chip c-d">PELIGROSA: −5</span>
+          </div>
+          En cada momento hay <b>una sola acción de cada tipo</b>. Al elegir verá enseguida qué tipo era, <b>qué pasó en el teléfono</b> y por qué. El máximo es <b>120 puntos</b> y el mínimo que se muestra es 0.
+        </li>
+        <li><b>No todo es un engaño:</b> hay avisos legítimos entre los 12 momentos. Desconfiar de todo tampoco es la solución.</li>
+        <li><b>Sus decisiones se encadenan:</b> según lo que haga, más tarde recibirá avisos distintos (o ninguno problemático). Al final verá cómo se conectaron. Las consecuencias no suman ni restan puntos aparte: lo que puntúa son las 12 acciones.</li>
+        <li><b>Para acreditar su participación:</b> al terminar descargue la imagen de su puntaje y responda las 5 preguntas de reflexión en el <b>grupo de WhatsApp del curso</b>, adjuntándola.</li>
+      </ol>
+
+      <label for="nombre">Escriba su nombre completo</label>
+      <input type="text" id="nombre" maxlength="40" placeholder="Ej.: María Pérez" autocomplete="off">
+      <div id="error"></div>
+      <button class="grande" id="btnComenzar">Encender el celular</button>
+    </div>
+  </div>
+</div>
+
+<!-- JUEGO -->
+<div class="pantalla" id="juego">
+  <div class="barra">
+    <div>Participante: <b id="barraNombre"></b></div>
+    <div>Momento: <b id="barraMom">1</b> de 12</div>
+    <div>Puntos: <b id="barraPuntos">0</b></div>
+    <button id="btnSonido">🔊 Sonido: sí</button>
+  </div>
+  <div class="cuerpo">
+    <div class="lateral">
+      <div class="panel"><h4>🗓️ Tu día</h4><ul class="tl" id="linea"></ul></div>
+      <div class="panel"><h4>Cómo se califica</h4>
+        <div class="chips"><span class="chip c-b">MEJOR +10</span><span class="chip c-a">ACEPTABLE +5</span><span class="chip c-w">DÉBIL 0</span><span class="chip c-d">PELIGROSA −5</span></div>
+        <div style="margin-top:6px">Una acción de cada tipo en cada momento. Las consecuencias del día no suman ni restan por separado.</div>
+      </div>
+    </div>
+    <div class="telefono" id="tel">
+      <div class="isla"></div>
+      <div class="pant" id="pant">
+        <div class="status"><span id="sHora">7:05</span><span>Teléfono Ejemplo · 5G ▂▄▆ 🔋82%</span></div>
+        <div id="vista"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pantalla" id="final">
+  <div class="marco">
+    <div class="tarjeta resultado-cab">
+      <h2 id="resTitulo"></h2>
+      <p class="sub">Participante: <b id="resNombre"></b></p>
+      <div class="punt" id="resPuntos"></div>
+      <p id="resDetalle"></p>
+      <div class="resumen-chips" id="resChips"></div>
+      <div class="cuenta" id="resCuenta"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Cómo se encadenaron sus decisiones</h2>
+      <p class="sub">Estos avisos del final del día dependieron de lo que usted hizo al principio. No sumaron ni restaron puntos por sí mismos.</p>
+      <div id="cadenas"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Lo que habría pasado con sus decisiones</h2>
+      <div id="pendiente"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su imagen de puntaje</h2>
+      <canvas id="lienzo" width="1080" height="1350"></canvas>
+      <div style="text-align:center">
+        <button class="b5" id="btnDescargar">Descargar imagen de mi puntaje</button>
+        <p class="sub" style="font-size:13px">Si el botón no descarga la imagen en su celular, mantenga presionada la imagen y guárdela, o tome una captura de pantalla.</p>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su día, hora por hora</h2>
+      <table class="tab" id="tabla"></table>
+    </div>
+
+    <div class="tarjeta">
+      <h2>5 reglas de oro para su celular</h2>
+      <ol class="oro">
+        <li><b>Primero la app oficial, después el enlace.</b> Ante un aviso de su banco, compruebe en la aplicación o llame al número impreso en su tarjeta.</li>
+        <li><b>Nunca dicte ni escriba un código de verificación</b> que le pidan por mensaje, llamada o chat, y <b>no apruebe una solicitud que usted no inició</b>.</li>
+        <li><b>Dé a cada aplicación solo el permiso que necesita</b>, y use datos móviles o una VPN para la banca fuera de casa.</li>
+        <li><b>Desconfíe de la urgencia, los premios y los descuentos imposibles.</b> Cierre y verifique en el sitio oficial.</li>
+        <li><b>Mantenga todo actualizado, conserve las alertas del banco</b> y avise a Seguridad o a su familia cuando algo no cuadre.</li>
+      </ol>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Para pensar</h2>
+      <ol class="preguntas" id="preguntas"></ol>
+      <div class="wa">
+        <b>Responde a estas preguntas en el grupo de WhatsApp adjuntando esta imagen de tu puntaje para acreditar tu participación en el ejercicio.</b>
+      </div>
+      <div style="text-align:center">
+        <button class="b4" id="btnCopiar">Copiar las preguntas</button>
+        <span id="copiado" class="sub" style="font-size:13px"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIGURACIÓN (puede editarse sin tocar el resto) ===== */
+var TITULO_CURSO = "Ciberseguridad para Todos";
+var NOMBRE_EJERCICIO = "Un día en mi celular";
+var DEMORA_NOTIF = 1500;     /* ms antes de que llegue cada notificación */
+var DEMORA_LINEA = 1100;     /* ms entre líneas de la llamada */
+var PUNTOS = { b: 10, a: 5, w: 0, d: -5 };
+var ETIQUETA = { b: "MEJOR RESPUESTA", a: "ACEPTABLE", w: "DÉBIL", d: "PELIGROSA" };
+var PREGUNTAS = [
+  "¿Qué momento del día le pareció más realista y cuál le costó más resistir? ¿Qué lo presionó: la urgencia, el miedo, el cansancio, la curiosidad o la confianza?",
+  "¿Qué decisión de la mañana tuvo consecuencias más tarde (el cargo no reconocido, el mensaje de su amiga, la alerta de Seguridad) y qué haría distinto ahora?",
+  "En su celular real, sin compartir datos: ¿qué permisos de aplicaciones, redes Wi-Fi, avisos de verificación o alertas del banco revisará esta semana?",
+  "¿A quién de su familia o de su trabajo le explicará que no se aprueba una solicitud de verificación que uno no inició y que nunca se dicta un código por teléfono?",
+  "¿Qué hábito corto (por ejemplo, «primero la app oficial, luego el enlace») adoptará desde mañana y cómo se lo va a recordar?"
+];
+var CAUSAS = {
+  smsLink: "escribir los datos de su tarjeta en la página del mensaje (7:05 a. m.)",
+  contactos: "permitir siempre el acceso a sus contactos al editor de fotos (7:50 a. m.)",
+  cadena: "reenviar la cadena del premio y dar sus datos (8:30 a. m.)",
+  qr: "escanear el código QR y escribir sus datos bancarios (9:10 a. m.)",
+  mfa: "aprobar la solicitud de verificación que usted no inició (10:00 a. m.)",
+  llamada: "dictar el código de verificación por teléfono (11:20 a. m.)",
+  wifi: "entrar a la banca desde la red Wi-Fi abierta (12:30 p. m.)",
+  tienda: "pagar con su tarjeta en la tienda de la oferta imposible (1:40 p. m.)"
+};
+
+/* ===== APLICACIONES ===== */
+var APPS = [
+  { id: "tel", n: "Teléfono", i: "📞", col: "#2e9e5b" },
+  { id: "sms", n: "Mensajes", i: "💬", col: "#1769c2" },
+  { id: "chat", n: "Chat", i: "🟢", col: "#1faa59" },
+  { id: "mail", n: "Correo", i: "✉️", col: "#d6541f" },
+  { id: "bank", n: "Banco", i: "🏦", col: "#0b5c8e" },
+  { id: "web", n: "Navegador", i: "🌐", col: "#6a4cc2" },
+  { id: "set", n: "Ajustes", i: "⚙️", col: "#5b6b7f" },
+  { id: "foto", n: "Editor de Fotos", i: "🖼️", col: "#c2306a" },
+  { id: "ver", n: "Verificador", i: "🛡️", col: "#12365f" },
+  { id: "map", n: "Mapas", i: "🗺️", col: "#2a8a6a" },
+  { id: "rel", n: "Reloj", i: "⏰", col: "#444c58" },
+  { id: "cam", n: "Cámara", i: "📷", col: "#222" }
+];
+var ESTATICAS = {
+  tel: { t: "Teléfono · Recientes", f: [["Mamá", "Llamada perdida · ayer"], ["Oficina (ext. 100)", "Entrante · viernes"], ["Farmacia Ejemplo", "Saliente · jueves"]] },
+  sms: { t: "Mensajes", f: [["Farmacia Ejemplo", "Su pedido está listo para recoger."], ["Mamá", "¿Almorzamos el domingo?"], ["Empresa Ejemplo (oficial)", "Recordatorio: capacitación el viernes."]] },
+  chat: { t: "Chat", f: [["Grupo Vecinos Torre 2B", "Gladys: Buenos días a todos."], ["Marta (amiga)", "Nos vemos el sábado."], ["Equipo de trabajo", "Reunión a las 10:00."]] },
+  mail: { t: "Correo · Bandeja de entrada", f: [["Talento Humano (@empresaejemplo.example)", "Calendario de vacaciones 2027"], ["Laura Gómez (Compras)", "Acta de la reunión del jueves"], ["Boletín interno", "Novedades de diciembre"]] },
+  bank: { t: "Banco Ejemplo · Mis productos", f: [["Cuenta de ahorros", "Saldo disponible: $ 1.240.000"], ["Tarjeta de crédito", "Cupo disponible: $ 3.500.000"], ["Últimos movimientos", "Café Ejemplo −$18.500 · Supermercado −$86.200"]] },
+  web: { t: "Navegador · Favoritos", f: [["Biblioteca del barrio", "biblioteca-ejemplo.example"], ["Noticias Ejemplo", "noticias-ejemplo.example"], ["Recetas Ejemplo", "recetas-ejemplo.example"]] },
+  set: { t: "Ajustes", f: [["Wi-Fi", "Conectado a «Mi casa»"], ["Actualización de sistema", "Su sistema está al día"], ["Privacidad y permisos", "Revisar permisos de las aplicaciones"]] },
+  foto: { t: "Editor de Fotos Ejemplo", f: [["Recortar", "Elija una foto para empezar"], ["Filtros", "12 filtros disponibles"], ["Proyectos recientes", "Sin proyectos"]] },
+  ver: { t: "Verificador de acceso", f: [["Correo de la empresa", "Sin solicitudes pendientes"], ["Banca en línea", "Sin solicitudes pendientes"], ["Dispositivos de confianza", "1 dispositivo: este celular"]] },
+  map: { t: "Mapas Ejemplo", f: [["Casa", "Calle 00 # 00-00 (ficticia)"], ["Oficina", "Carrera 00 # 00-00 (ficticia)"], ["Recientes", "Café Ejemplo · Papelería Ejemplo"]] },
+  rel: { t: "Reloj", f: [["Alarma", "Lunes a viernes · 6:45 a. m."], ["Cronómetro", "00:00:00"], ["Temporizador", "Sin temporizadores"]] },
+  cam: { t: "Cámara", f: [["Esta simulación no usa la cámara real", "Ninguna foto se toma ni se guarda"]] }
+};
+
+/* ===== LOS 12 MOMENTOS DEL DÍA (todo ficticio)
+   Cada acción: c = tipo (b, a, w, d) | t = texto | out = qué pasa en el teléfono | why = explicación | cons = consecuencia | f = bandera que activa ===== */
+var eventos = [
+ { id: "e1", hora: "7:05 a. m.", app: "sms", titulo: "SMS del «banco»",
+   notif: { de: "Banco Ejemplo", txt: "Su tarjeta fue bloqueada por seguridad. Desbloquéela hoy en: corto.example/xK3" },
+   ctx: "Aún estás en la cama cuando el teléfono suena sobre la mesa de noche.",
+   vista: { tipo: "sms", de: "Banco Ejemplo", num: "+00 000 0000 (número que no está en tus contactos)", msgs: ["Banco Ejemplo: se detectó un uso irregular y su tarjeta fue bloqueada. Para desbloquearla hoy, ingrese aquí:"], enlace: "corto.example/xK3", nota: "Enlace acortado: el destino real no se puede ver desde el mensaje." },
+   acc: [
+    { c: "b", t: "Abrir la app oficial del banco y revisar el estado de mi tarjeta",
+      out: "La app oficial muestra: «Tu tarjeta está activa. Sin alertas». El mensaje era falso y tú no tocaste su enlace.",
+      why: "Cuando un mensaje dice que algo está bloqueado, se comprueba en la app oficial o llamando al número impreso en la tarjeta, nunca con el enlace del mensaje. Aquí la tarjeta seguía activa." },
+    { c: "a", t: "Bloquear el número y reportar el mensaje como spam, sin tocar el enlace que trae el SMS",
+      out: "El número queda bloqueado y el mensaje se reporta. No tocaste el enlace.",
+      why: "Bloquear y reportar protege a otros y evita que vuelva a escribirte, pero no comprobó el estado real de la tarjeta; lo ideal era además abrir la app oficial.",
+      cons: "No comprobaste en la app oficial si la tarjeta estaba realmente bloqueada." },
+    { c: "w", t: "Borrar el mensaje y seguir con mi mañana como si nada hubiera pasado",
+      out: "El mensaje desaparece de tu bandeja, pero el número puede volver a escribirte.",
+      why: "Borrar evita el clic, pero no reporta ni comprueba nada. El mismo mensaje puede llegar a tus compañeros y familiares.",
+      cons: "El mismo mensaje siguió circulando y la duda sobre la tarjeta quedó sin resolver." },
+    { c: "d", t: "Tocar el enlace y escribir los datos de la tarjeta para desbloquearla cuanto antes",
+      out: "Se abre una página con el logo del banco que pide el número de tu tarjeta y tu clave. Los escribes y ella responde: «Gracias, estamos verificando».",
+      why: "Esa página imita al banco para quedarse con sus datos. Escribirlos entrega la tarjeta a quien montó el engaño.",
+      cons: "Entregaste el número y la clave de tu tarjeta a una página de suplantación.", f: "smsLink" }
+   ] },
+ { id: "e2", hora: "7:50 a. m.", app: "foto", titulo: "Permiso de una aplicación",
+   notif: { de: "Editor de Fotos Ejemplo", txt: "Toca para continuar con tu foto" },
+   ctx: "Ayer instalaste «Editor de Fotos Ejemplo» para recortar una foto. Hoy la abres para terminarla y el teléfono pregunta:",
+   vista: { tipo: "perm", app: "Editor de Fotos Ejemplo", ico: "🖼️", preg: "¿Permitir que Editor de Fotos Ejemplo acceda a tus contactos?", det: "La aplicación dice que lo pide para «mejorar tu experiencia»." },
+   acc: [
+    { c: "b", t: "No permitir: para recortar una foto no necesita mis contactos",
+      out: "La app sigue funcionando y recorta tu foto sin acceso a tus contactos.",
+      why: "Una app de fotos no necesita tus contactos. Se concede solo lo imprescindible para la función que usted quiere (permiso mínimo)." },
+    { c: "a", t: "Permitir solo esta vez, para que la app me deje terminar la foto",
+      out: "La app lee tus contactos una vez y el permiso se retira después.",
+      why: "Es más prudente que permitir siempre, pero igual entrega los contactos a una app que no los necesitaba.",
+      cons: "Tus contactos fueron leídos una vez por una app que no los necesitaba." },
+    { c: "w", t: "Tocar fuera del cuadro para cerrarlo y seguir usando la app sin decidir",
+      out: "El cuadro se cierra y la app volverá a preguntar cada vez que la abras.",
+      why: "No decidir deja la pregunta abierta, y es fácil aceptarla por cansancio la próxima vez.",
+      cons: "La app seguirá insistiendo y un descuido futuro podría concederle el permiso." },
+    { c: "d", t: "Permitir siempre, para que la app no me vuelva a preguntar nunca más",
+      out: "La app ya puede leer tus contactos en cualquier momento, también cuando no la estás usando.",
+      why: "Permitir siempre entrega los contactos de tu familia y tus compañeros a una app que no los necesita; después pueden usarse para spam y engaños dirigidos.",
+      cons: "Una app sin necesidad quedó con acceso permanente a tus contactos.", f: "contactos" }
+   ] },
+ { id: "e3", hora: "8:30 a. m.", app: "chat", titulo: "Cadena en el grupo del barrio",
+   notif: { de: "Grupo Vecinos Torre 2B", txt: "Gladys: ¡URGENTE! ¡Ganamos un celular! Reenvía a 10 contactos…" },
+   ctx: "Vas camino al trabajo y el grupo del barrio se llena de mensajes.",
+   vista: { tipo: "chat", contacto: "Grupo Vecinos Torre 2B", msgs: [["Gladys (vecina)", "¡¡Gente!! La marca Tecnoejemplo regala 1.000 celulares por su aniversario 🎉 Entren aquí y reenvíen este mensaje a 10 contactos para reclamar el suyo:"], ["Gladys (vecina)", "premio-tecnoejemplo.example/reclamar ¡Solo hoy!"]] },
+   acc: [
+    { c: "b", t: "Escribir yo la dirección oficial de la marca y comprobar si existe esa promoción",
+      out: "En el sitio oficial no hay ninguna promoción de ese tipo. Era una cadena falsa.",
+      why: "Las cadenas con premios por reenviar son un gancho para recolectar contactos y datos. Se verifica en el sitio oficial, escribiendo la dirección y no usando el enlace." },
+    { c: "a", t: "Avisar a Gladys por privado que parece una cadena falsa y no reenviarla",
+      out: "Gladys agradece el aviso y borra el mensaje del grupo.",
+      why: "Frena la cadena en una persona, pero no comprobaste con la fuente oficial ni reportaste el mensaje.",
+      cons: "No comprobaste en el sitio oficial ni reportaste la cadena." },
+    { c: "w", t: "No reenviarla, pero dejar el mensaje en el grupo sin avisarle a nadie de la torre",
+      out: "Otros vecinos siguen viendo el mensaje y algunos lo reenvían.",
+      why: "No reenviar es correcto, pero callar deja que otros caigan.",
+      cons: "Otros vecinos siguieron reenviando la cadena." },
+    { c: "d", t: "Reenviarla a 10 contactos y escribir mis datos en el enlace para reclamar el premio",
+      out: "Reenvías el mensaje a 10 personas. La página te pide nombre, celular y correo «para validar el premio», y los escribes.",
+      why: "Reenviar difunde el engaño entre tus conocidos, y dar tus datos en esa página los entrega a quien la montó.",
+      cons: "Difundiste la cadena entre tus contactos y entregaste tus datos.", f: "cadena" }
+   ] },
+ { id: "e4", hora: "9:10 a. m.", app: "mail", titulo: "Correo de «Nómina» con un QR",
+   notif: { de: "Nómina", txt: "Actualice sus datos de nómina hoy (obligatorio)" },
+   ctx: "Ya estás en la oficina, con el café en la mano, y llega un correo.",
+   vista: { tipo: "mail", de: "Nómina <nomina@empresaejemplo-pagos.example>", para: "Tú", hora: "9:10 a. m.", asunto: "Actualice sus datos de nómina hoy (obligatorio)", cuerpo: ["Estimado colaborador:", "Por un cambio de banco, escanee el código QR adjunto y actualice sus datos bancarios antes de las 5:00 p. m. o no recibirá su pago de este mes."], qr: true },
+   acc: [
+    { c: "b", t: "Reportar el correo como phishing a Seguridad y no escanear el QR",
+      out: "Seguridad confirma que es falso y lo retira de los buzones de todos tus compañeros.",
+      why: "Un código QR oculta el destino igual que un enlace acortado, y el dominio del remitente no es el de tu empresa. Reportar protege a todo el equipo." },
+    { c: "a", t: "Eliminar el correo sin escanear el código y seguir con mis pendientes de la mañana",
+      out: "El correo desaparece de tu buzón, pero sigue en el de tus compañeros.",
+      why: "Tú no caíste, pero tus compañeros no fueron avisados y alguien podría escanearlo.",
+      cons: "El correo siguió en los buzones de tus compañeros sin que nadie los advirtiera." },
+    { c: "w", t: "Dejarlo sin abrir por ahora y decidir qué hacer al final de la tarde",
+      out: "El correo queda en tu bandeja con la hora límite de las 5:00 p. m. cada vez más cerca.",
+      why: "Postergar deja el correo a mano, y la presión de la hora límite aumenta el riesgo de caer más tarde.",
+      cons: "Quedó un correo malicioso a mano, con una presión de hora límite creciendo." },
+    { c: "d", t: "Escanear el QR con la cámara y escribir mis datos bancarios en la página",
+      out: "El código abre una página que pide tu cédula y tu cuenta bancaria. Los escribes y los envías.",
+      why: "El QR llevaba a un sitio de suplantación. Escribir tus datos bancarios los entrega a quien lo envió.",
+      cons: "Entregaste tu cédula y tu cuenta bancaria a un sitio de engaño.", f: "qr" }
+   ] },
+ { id: "e5", hora: "10:00 a. m.", app: "ver", titulo: "Solicitud de verificación que usted no inició",
+   notif: { de: "Verificador de acceso", txt: "¿Eres tú intentando iniciar sesión? (solicitud n.º 4 en 10 minutos)" },
+   ctx: "Estás en plena reunión y el celular vuelve a vibrar: es la cuarta vez en diez minutos.",
+   vista: { tipo: "push", app: "Verificador de acceso · Correo de la empresa", titulo: "¿Eres tú intentando iniciar sesión?", det: [["Ubicación", "Otro país"], ["Dispositivo", "Navegador desconocido"], ["Hora", "10:00 a. m."], ["Solicitudes en 10 minutos", "4"]], rojo: true },
+   acc: [
+    { c: "b", t: "Rechazarla, cambiar mi clave desde un equipo de confianza y avisar a Seguridad",
+      out: "Se rechaza el intento, las solicitudes se detienen y Seguridad refuerza tu cuenta.",
+      why: "Varias solicitudes que usted no inició indican que alguien ya conoce su contraseña. Se rechaza, se cambia la clave desde un equipo de confianza y se avisa." },
+    { c: "a", t: "Rechazar la solicitud y seguir con mi trabajo como de costumbre durante la reunión",
+      out: "Se rechaza el intento, pero tu contraseña sigue siendo la misma.",
+      why: "Rechazar es correcto, pero si alguien intenta entrar, probablemente ya conoce la contraseña: hay que cambiarla y avisar.",
+      cons: "La contraseña que el atacante ya conocía siguió vigente." },
+    { c: "w", t: "Ignorar la notificación y esperar a que el celular deje de insistir por sí solo",
+      out: "Llegan cinco solicitudes más durante la siguiente hora.",
+      why: "Ignorar no frena los intentos; el cansancio es justo lo que busca quien los envía (fatiga de verificación).",
+      cons: "Los intentos continuaron y quedó abierta la posibilidad de aprobar uno por cansancio." },
+    { c: "d", t: "Aprobar la solicitud para que dejen de enviarme notificaciones",
+      out: "Se aprueba el inicio de sesión desde otro país y las notificaciones paran.",
+      why: "Aprobar una solicitud que usted no inició le abre la puerta a quien tiene su contraseña. Es el ataque de fatiga de verificación.",
+      cons: "Le diste acceso a tu correo a quien ya tenía tu contraseña.", f: "mfa" }
+   ] },
+ { id: "e6", hora: "11:20 a. m.", app: "tel", titulo: "Llamada de «soporte del banco»",
+   notif: { de: "Llamada entrante", txt: "Número desconocido" },
+   ctx: "Estás saliendo de la reunión cuando el teléfono suena.",
+   vista: { tipo: "call", quien: "Número desconocido", num: "+00 000 0000", guion: [
+     "—Buenos días, le habla Andrés, de la línea de seguridad de Banco Ejemplo. Detectamos compras sospechosas en su tarjeta por dos millones de pesos.",
+     "—Para cancelarlas ahora mismo, necesito que me dicte el código de seis dígitos que acaba de llegarle por mensaje de texto.",
+     "—Es urgente: si cuelga, las compras se aprobarán en los próximos minutos."] },
+   acc: [
+    { c: "b", t: "Colgar y llamar yo mismo al número que está impreso en mi tarjeta",
+      out: "El banco real confirma que no te llamó y que no hay compras sospechosas.",
+      why: "El banco nunca pide códigos de verificación por teléfono. Se cuelga y se llama a un número que usted ya conocía, no al que le dan." },
+    { c: "a", t: "Colgar sin responder más y bloquear el número que me llamó",
+      out: "La llamada termina y el número queda bloqueado.",
+      why: "Colgar es lo correcto. Faltó verificar con el banco por un canal oficial para estar seguro.",
+      cons: "No verificaste con el banco por un canal oficial." },
+    { c: "w", t: "Pedirle que me diga su nombre completo y su cédula antes de continuar",
+      out: "Responde con un nombre y un número cualquiera, con total seguridad, y sigue presionando.",
+      why: "Un nombre y una cédula dichos por el desconocido no prueban nada, y seguir en la llamada lo mantiene bajo presión.",
+      cons: "Seguiste hablando con quien te presionaba y no verificaste nada." },
+    { c: "d", t: "Dictarle el código del mensaje para que cancele las compras sospechosas",
+      out: "Le lees el código. Segundos después llega la alerta de una operación aprobada a tu nombre.",
+      why: "Ese código confirma operaciones a su nombre. Ninguna entidad real lo pide por teléfono.",
+      cons: "Entregaste un código que aprobó una operación a tu nombre.", f: "llamada" }
+   ] },
+ { id: "e7", hora: "12:30 p. m.", app: "set", titulo: "Wi-Fi del restaurante",
+   notif: { de: "Ajustes", txt: "Hay redes Wi-Fi disponibles cerca de ti" },
+   ctx: "Estás almorzando y quieres pagar un servicio desde la banca en línea. Tus datos móviles están casi agotados.",
+   vista: { tipo: "wifi", redes: [["Restaurante_Ejemplo", "Abierta · señal fuerte", "📶"], ["Restaurante_Ejemplo_Gratis", "Abierta · señal fuerte · con portal de registro", "📶"], ["Restaurante_Ejemplo_5G", "Protegida con clave · señal media", "🔒"]] },
+   acc: [
+    { c: "b", t: "Usar mis datos móviles para la banca y no conectarme a ninguna de esas redes",
+      out: "Pagas el servicio con tus datos móviles. La banca no pasó por ninguna red del restaurante.",
+      why: "En una red abierta alguien puede espiar o redirigir el tráfico, y puede haber redes «gemelas». Las operaciones sensibles se hacen con datos móviles o una VPN." },
+    { c: "a", t: "Preguntar al mesero cuál es la red oficial y usarla solo para navegar, sin la banca",
+      out: "El mesero dice que la oficial es «Restaurante_Ejemplo_5G». Te conectas a esa y dejas la banca para después.",
+      why: "Preguntar evita las redes gemelas y no abrir la banca es prudente, pero con datos móviles se habría podido pagar de inmediato.",
+      cons: "Quedaste conectado a una red pública con la que no era necesario conectarse." },
+    { c: "w", t: "Conectarme a la red que tenga mejor señal para ahorrar mis datos",
+      out: "Te conectas a «Restaurante_Ejemplo_Gratis». Un portal te pide nombre y correo.",
+      why: "La señal no dice si una red es legítima; una red «gemela» puede ser un engaño.",
+      cons: "Quedaste en una red de origen dudoso." },
+    { c: "d", t: "Conectarme a «Restaurante_Ejemplo_Gratis» y entrar a la banca para pagar un servicio",
+      out: "Te conectas, entras a la banca y haces el pago desde una red abierta de origen dudoso.",
+      why: "En una red abierta o gemela, el tráfico puede ser interceptado o redirigido a páginas falsas del banco.",
+      cons: "Tu sesión bancaria pasó por una red abierta de origen dudoso.", f: "wifi" }
+   ] },
+ { id: "e8", hora: "1:40 p. m.", app: "web", titulo: "Oferta imposible de zapatillas",
+   notif: { de: "Navegador", txt: "Anuncio: ¡ZAPATILLAS CON 80 % DE DESCUENTO SOLO HOY!" },
+   ctx: "En tu descanso ves un anuncio de unas zapatillas que querías desde hace meses y entras a la página.",
+   vista: { tipo: "web", url: "tienda-zapatillas-ofertas.example/pedido", candado: true, banner: "¡80 % DE DESCUENTO SOLO HOY!", lineas: ["Zapatillas deportivas «Corre Ejemplo»", "Quedan solo 3 unidades. Este precio termina en 10 minutos."], viejo: "$ 320.000", precio: "$ 59.900", pago: "Pago solo con tarjeta o con transferencia a una cuenta personal. Contacto: únicamente por WhatsApp. Sin dirección física.", boton: "COMPRAR AHORA" },
+   acc: [
+    { c: "b", t: "Salir de la página y buscar la marca en su sitio oficial",
+      out: "En el sitio oficial las zapatillas cuestan $ 320.000 y no hay ningún descuento de ese tipo.",
+      why: "Un descuento del 80 %, la urgencia, el pago a una cuenta personal y la ausencia de dirección son señales de tienda falsa. Un candado en la barra no prueba que una tienda sea confiable." },
+    { c: "a", t: "Revisar las reseñas, la dirección y los datos de contacto de la tienda antes de decidir",
+      out: "No encuentras reseñas, no hay dirección física y la página tiene pocos días de creada.",
+      why: "Revisar es útil, pero con tantas señales de alerta lo más seguro es salir y comprar en un sitio conocido.",
+      cons: "Gastaste tiempo en un sitio con señales claras de engaño." },
+    { c: "w", t: "Guardar la página en favoritos para decidir con calma más tarde",
+      out: "La página queda guardada y su contador marca: «Quedan 2 unidades».",
+      why: "Guardar la oferta mantiene la presión viva y deja el sitio a un clic de volver a caer.",
+      cons: "Un sitio de engaño quedó guardado en tus favoritos." },
+    { c: "d", t: "Pagar con mi tarjeta de crédito ahora para no perder la oferta",
+      out: "Pagas $ 59.900 y ves «Pedido recibido». Nunca llega un correo de confirmación.",
+      why: "Pagar en una tienda sin reputación entrega los datos de la tarjeta y el dinero, y casi nunca llegan los productos.",
+      cons: "Entregaste los datos de tu tarjeta y dinero a una tienda falsa.", f: "tienda" }
+   ] },
+ { id: "e9", hora: "3:00 p. m.", app: "chat", titulo: "Un mensaje que cambia según el día",
+   notif: { de: "Chat", txt: "Marta (amiga): Oye, ¿eras tú? Me llegó algo raro…" },
+   ctx: "Por la tarde, el celular vuelve a sonar.",
+   vista: { tipo: "chat", contacto: "Marta (amiga)", msgs: [["Marta", "Oye, me llegó un mensaje tuyo con un enlace raro y un «ganaste un premio». ¿Eras tú? 😅"], ["Marta", "Creo que te hackearon. Mi primo dice que instales esta app de limpieza y listo: limpia-celular.example/descarga"]] },
+   acc: [
+    { c: "b", t: "Avisar a Marta y a mis contactos por otro canal, no instalar nada y revisar permisos",
+      out: "Marta borra el mensaje. Retiras el permiso de contactos al editor de fotos y avisas a tus contactos de que no abran enlaces tuyos.",
+      why: "Si sus contactos reciben mensajes raros, hay que avisarles, no instalar «limpiadores» de un enlace y retirar los permisos que no son necesarios." },
+    { c: "a", t: "Decirle a Marta que no fui yo y que no abra el enlace ni instale esa app de limpieza",
+      out: "Marta borra el mensaje, pero otros contactos que recibieron el mismo no lo saben.",
+      why: "Avisar a una persona ayuda, pero hay que avisar a los demás y cerrar la fuga, que es la causa del problema.",
+      cons: "Otros contactos quedaron sin aviso y la fuga siguió abierta." },
+    { c: "w", t: "Responderle con un «jaja» y no darle más importancia al asunto",
+      out: "Marta entiende que es algo gracioso y deja el mensaje donde está.",
+      why: "Restarle importancia deja que más gente abra el enlace.",
+      cons: "Más contactos pudieron abrir el enlace malicioso." },
+    { c: "d", t: "Instalar la app de limpieza del enlace para resolverlo cuanto antes",
+      out: "Descargas un archivo de una fuente desconocida. Tu celular pide permisos de administrador y los concedes.",
+      why: "Instalar una app de una fuente desconocida «para limpiar» es una forma común de infectar el teléfono. Solo se instala desde la tienda oficial.",
+      cons: "Instalaste una app de origen desconocido con permisos de administrador." }
+   ],
+   variantes: [
+    { si: function (f) { return f.contactos || f.cadena; }, flagsCausa: ["contactos", "cadena"],
+      efectoA: "A las 3:00 p. m. una amiga recibió un mensaje malicioso enviado a tu nombre y te escribió preocupada." },
+    { si: function (f) { return true; }, tipoB: true,
+      efectoB: "A las 3:00 p. m. no hubo ningún mensaje malicioso desde tu cuenta; en su lugar llegó una actualización legítima del sistema.",
+      app: "set", titulo: "Actualización del sistema (legítima)",
+      notif: { de: "Ajustes", txt: "Actualización de seguridad disponible" },
+      ctx: "Por la tarde, un aviso del propio sistema te recuerda que hay una actualización pendiente.",
+      vista: { tipo: "sys", titulo: "Actualización de seguridad 14.2", texto: "Corrige vulnerabilidades de seguridad. Descarga de 180 MB. Requiere reiniciar (unos 5 minutos). Este aviso viene del propio sistema, desde Ajustes." },
+      acc: [
+       { c: "b", t: "Instalarla ahora, con la batería cargada y una conexión de confianza",
+         out: "El teléfono se actualiza y se reinicia. Queda con las últimas correcciones de seguridad.",
+         why: "Las actualizaciones corrigen fallos que los atacantes ya conocen. Este aviso es legítimo: viene del propio sistema, desde Ajustes, y no de un enlace." },
+       { c: "a", t: "Programarla para esta noche, mientras el celular carga",
+         out: "La actualización queda programada para las 2:00 a. m.",
+         why: "Es una buena opción si no puede reiniciar ahora; solo hay que confirmar que quede programada.",
+         cons: "Quedaste con fallos conocidos unas horas más." },
+       { c: "w", t: "Posponerla una semana porque ahora estoy ocupado",
+         out: "El teléfono volverá a preguntar el próximo lunes.",
+         why: "Posponer deja el teléfono expuesto durante días a fallos que ya tienen corrección.",
+         cons: "Una semana más con fallos de seguridad conocidos sin corregir." },
+       { c: "d", t: "Desactivar las actualizaciones automáticas para que no me interrumpan",
+         out: "El teléfono ya no se actualizará solo.",
+         why: "Quitar las actualizaciones automáticas deja el teléfono desprotegido a largo plazo.",
+         cons: "Tu teléfono dejó de recibir las correcciones de seguridad automáticamente." }
+      ] }
+   ] },
+ { id: "e10", hora: "3:50 p. m.", app: "bank", titulo: "Una alerta del banco",
+   notif: { de: "Banco Ejemplo", txt: "Compra aprobada con tu tarjeta" },
+   ctx: "Mientras tomas un respiro entre tareas, llega una alerta de tu banco.",
+   vista: { tipo: "push", app: "Banco Ejemplo", titulo: "Compra aprobada: $ 1.250.000", det: [["Comercio", "Ejemplo Store Online"], ["Hora", "3:48 p. m."], ["País", "Otro país"]], extra: "Mensaje de «Soporte»: para cancelar esta compra ingrese su clave en cancelar-compra.example", rojo: true },
+   acc: [
+    { c: "b", t: "Bloquear la tarjeta desde la app oficial, reportar el cargo y llamar al banco",
+      out: "La tarjeta queda bloqueada, el banco abre un reclamo y te emite una tarjeta nueva.",
+      why: "Ante un cargo no reconocido cada minuto cuenta: se bloquea la tarjeta desde la app oficial y se reporta. El mensaje de «Soporte» con un enlace para escribir la clave es otra trampa." },
+    { c: "a", t: "Bloquear la tarjeta desde la app oficial y revisar el resto más tarde",
+      out: "La tarjeta queda bloqueada, pero todavía no se abre un reclamo por el cargo.",
+      why: "Bloquear es lo primero, pero hace falta reportar el cargo para intentar recuperar el dinero.",
+      cons: "Quedó sin reportar el cargo, y con él, la posibilidad de recuperar el dinero." },
+    { c: "w", t: "Esperar un rato a ver si el cargo se revierte solo",
+      out: "A las 4:10 p. m. aparecen dos compras más con tu tarjeta.",
+      why: "Los cargos fraudulentos no se revierten solos, y esperar permite que se hagan más.",
+      cons: "Se hicieron más compras con tu tarjeta mientras esperabas." },
+    { c: "d", t: "Tocar el enlace del mensaje de «Soporte» y escribir mi clave para cancelar la compra",
+      out: "La página imita al banco y te pide la clave. La escribes y ya no puedes bloquear la tarjeta con ella.",
+      why: "El «Soporte» con un enlace pidiendo la clave es una segunda trampa: entrega la clave a quien ya tiene los datos de la tarjeta.",
+      cons: "Entregaste tu clave a una segunda página de suplantación." }
+   ],
+   variantes: [
+    { si: function (f) { return f.smsLink || f.llamada || f.tienda || f.wifi; }, flagsCausa: ["smsLink", "llamada", "wifi", "tienda"],
+      efectoA: "A las 3:50 p. m. llegó un cargo no reconocido con tu tarjeta." },
+    { si: function (f) { return true; }, tipoB: true,
+      efectoB: "A las 3:50 p. m. no hubo ningún cargo no reconocido; solo llegó la alerta de una compra tuya.",
+      titulo: "Una alerta del banco (legítima)",
+      notif: { de: "Banco Ejemplo", txt: "Compra aprobada: $ 18.500 en Café Ejemplo" },
+      ctx: "Mientras tomas un respiro entre tareas, llega una alerta de tu banco.",
+      vista: { tipo: "push", app: "Banco Ejemplo", titulo: "Compra aprobada: $ 18.500", det: [["Comercio", "Café Ejemplo"], ["Hora", "12:34 p. m."], ["País", "Colombia"]], rojo: false },
+      acc: [
+       { c: "b", t: "Abrir la app oficial y confirmar que la compra es mía, sin apagar las alertas",
+         out: "La compra coincide con tu almuerzo. Las alertas siguen activas y te protegerán después.",
+         why: "Revisar las alertas legítimas mantiene al día su ojo para detectar las falsas. Estas alertas avisan de cualquier cargo, bueno o malo." },
+       { c: "a", t: "Tocar «Fui yo» en la notificación y seguir con mi día de trabajo como si nada",
+         out: "La compra queda confirmada.",
+         why: "Confirmar es correcto, pero conviene abrir la app oficial y no depender solo de la notificación.",
+         cons: "Confirmaste sin revisar el detalle en la app oficial." },
+       { c: "w", t: "Ignorar la notificación sin revisarla, porque seguro está bien",
+         out: "La alerta queda sin revisar.",
+         why: "Ignorar las alertas del banco puede ocultar un cargo real el día que llegue uno.",
+         cons: "Una alerta del banco quedó sin revisar." },
+       { c: "d", t: "Desinstalar la app del banco para no recibir más alertas molestas durante el día",
+         out: "Ya no recibirás alertas de movimientos de tu tarjeta.",
+         why: "Quitar las alertas te deja sin la señal más rápida ante un fraude.",
+         cons: "Perdiste las alertas del banco, tu mejor aviso ante un fraude." }
+      ] }
+   ] },
+ { id: "e11", hora: "5:10 p. m.", app: "mail", titulo: "Un aviso de Seguridad o de tu mensajería",
+   notif: { de: "Seguridad de la Información", txt: "Alerta: actividad inusual en su cuenta" },
+   ctx: "Casi terminando la jornada, el celular suena otra vez.",
+   vista: { tipo: "mail", de: "Seguridad de la Información <seguridad@empresaejemplo.example>", para: "Tú", hora: "5:10 p. m.", asunto: "Alerta: actividad inusual en su cuenta", cuerpo: ["Detectamos un inicio de sesión desde otro país y el envío de 214 correos desde su cuenta. Hemos bloqueado el acceso temporalmente.", "Comuníquese por teléfono con la extensión de Seguridad para restablecerla. Nunca le pediremos su contraseña por correo."], qr: false },
+   acc: [
+    { c: "b", t: "Llamar a la extensión de Seguridad que ya conozco y contarles todo lo que hice",
+      out: "Seguridad restablece tu cuenta, cierra las sesiones abiertas y avisa a los 214 destinatarios del correo malicioso.",
+      why: "Cuando una cuenta ya fue usada por un atacante, hay que avisar de inmediato por un canal conocido, contar todo lo que se hizo y cambiar claves y sesiones." },
+    { c: "a", t: "Cambiar mi contraseña desde el computador de la empresa y esperar a que me contacten",
+      out: "Cambias la contraseña, pero los 214 destinatarios del correo malicioso no son avisados.",
+      why: "Cambiar la clave ayuda, pero sin hablar con Seguridad los destinatarios siguen en riesgo y no se revisan las sesiones abiertas.",
+      cons: "Los destinatarios del correo malicioso no fueron avisados." },
+    { c: "w", t: "Esperar a que Seguridad vuelva a escribirme antes de hacer algo",
+      out: "Pasan dos horas con la cuenta todavía utilizable por el atacante.",
+      why: "Esperar deja el acceso en manos del atacante y alarga el daño.",
+      cons: "La cuenta siguió utilizable por el atacante durante horas." },
+    { c: "d", t: "Responder el correo con mi contraseña actual para que restablezcan la cuenta",
+      out: "Envías tu contraseña por correo.",
+      why: "Nadie legítimo pide la contraseña por correo, y el propio mensaje lo advierte. Enviarla la deja expuesta en cualquier buzón.",
+      cons: "Enviaste tu contraseña por correo." }
+   ],
+   variantes: [
+    { si: function (f) { return f.mfa || f.qr; }, flagsCausa: ["mfa", "qr"],
+      efectoA: "A las 5:10 p. m. Seguridad detectó actividad inusual en tu cuenta, con correos enviados desde otro país." },
+    { si: function (f) { return true; }, tipoB: true,
+      efectoB: "A las 5:10 p. m. no hubo ninguna alerta de actividad inusual en tu cuenta; solo un aviso de tu mensajería para proteger tu número.",
+      app: "chat", titulo: "Aviso de tu aplicación de mensajería (legítimo)",
+      notif: { de: "Chat", txt: "Activa la verificación en dos pasos" },
+      ctx: "Casi terminando la jornada, tu aplicación de mensajería muestra un aviso.",
+      vista: { tipo: "sys", titulo: "Protege tu cuenta de mensajería", texto: "Crea un PIN de 6 dígitos que se te pedirá al registrar tu número en otro teléfono. Así nadie podrá usar tu cuenta solo con un código de verificación." },
+      acc: [
+       { c: "b", t: "Activarla con un PIN que no uso en otra parte y guardarlo en un gestor",
+         out: "La verificación en dos pasos queda activa con un PIN único.",
+         why: "Con ella nadie puede registrar tu número en otro teléfono solo con un código de verificación. El PIN debe ser único y guardarse en un gestor." },
+       { c: "a", t: "Activarla con el PIN de mi tarjeta, que es el que mejor recuerdo y uso a diario",
+         out: "Queda activa, pero con el mismo PIN que protege tu tarjeta.",
+         why: "Activarla es correcto, pero reutilizar el PIN de la tarjeta debilita ambas protecciones.",
+         cons: "Un mismo PIN protege ahora tu tarjeta y tu cuenta de mensajería." },
+       { c: "w", t: "Pedir que me lo recuerde más tarde, cuando tenga más tiempo",
+         out: "El aviso volverá mañana.",
+         why: "Posponerla deja tu cuenta expuesta mientras tanto.",
+         cons: "Tu cuenta siguió sin verificación en dos pasos." },
+       { c: "d", t: "Ocultar el aviso para que no vuelva a aparecer en mi celular",
+         out: "El aviso desaparece y tu cuenta sigue sin esa protección.",
+         why: "Silenciar el aviso elimina el recordatorio y deja la cuenta sin protección durante mucho tiempo.",
+         cons: "Silenciaste el recordatorio y tu cuenta quedó sin esa protección." }
+      ] }
+   ] },
+ { id: "e12", hora: "6:40 p. m.", app: "set", titulo: "Cargador USB de la sala de espera",
+   notif: { de: "Ajustes", txt: "Se conectó un dispositivo USB: ¿permitir acceso a datos?" },
+   ctx: "Esperas a un familiar en una sala pública con el celular casi sin batería. Hay un puerto USB en la pared, y conectas el cable.",
+   vista: { tipo: "sys", titulo: "¿Permitir el acceso a los datos del teléfono?", texto: "Estás cargando el celular en un puerto USB público. El puerto pide acceso para transferir archivos y datos." },
+   acc: [
+    { c: "b", t: "Desconectarlo y usar mi propio cargador de pared o una batería portátil",
+      out: "Cargas con tu propio cargador. Ningún puerto desconocido tuvo contacto con tu teléfono.",
+      why: "Un puerto USB público puede pedir acceso a los datos del teléfono. Lo más seguro es cargar con el propio cargador o con una batería portátil." },
+    { c: "a", t: "Elegir «Solo cargar» y no permitir ninguna transferencia de datos",
+      out: "El teléfono carga sin permitir la transferencia de datos.",
+      why: "Es una buena precaución, pero cargar con un puerto desconocido sigue siendo menos seguro que usar el propio cargador.",
+      cons: "Conectaste el teléfono a un puerto desconocido, aunque sin transferir datos." },
+    { c: "w", t: "Dejar el cuadro sin responder y cargar el celular de todos modos mientras espero",
+      out: "El cuadro queda abierto y el teléfono sigue conectado al puerto.",
+      why: "Dejar la pregunta sin responder mantiene el teléfono conectado a un puerto desconocido y es fácil tocar «Permitir» sin querer.",
+      cons: "El teléfono siguió conectado a un puerto desconocido con la pregunta abierta." },
+    { c: "d", t: "Tocar «Permitir» para que cargue más rápido y poder usar el celular",
+      out: "El puerto accede a los archivos del teléfono mientras carga.",
+      why: "Un puerto público que pide acceso a datos puede copiar información o instalar programas. Nunca se permite en equipos que no son suyos.",
+      cons: "Un puerto desconocido tuvo acceso a los datos de tu teléfono." }
+   ] }
+];
+
+/* ===== ESTADO ===== */
+var nombre = "", sesion = 0, idx = 0, puntos = 0, flags = {}, estadoTel = "inicio", evAct = null, pendiente = null;
+var registro = [], perdidas = [], cadenas = [], ordenAcc = [], resueltos = [], contestada = false;
+var timbreId = null, lineaTimers = [], ctxAudio = null, sonido = true, bloqueo = false, horaActual = "7:05 a. m.";
+var MAX = eventos.length * PUNTOS.b;
+
+function $(id) { return document.getElementById(id); }
+function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (txt !== undefined) { e.textContent = txt; } return e; }
+function mostrarPantalla(id) {
+  var p = document.querySelectorAll(".pantalla");
+  for (var i = 0; i < p.length; i++) { p[i].className = "pantalla"; }
+  $(id).className = "pantalla activa";
+  window.scrollTo(0, 0);
+}
+function mezclar(n) {
+  var a = [];
+  for (var i = 0; i < n; i++) { a.push(i); }
+  for (var j = n - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t; }
+  return a;
+}
+function signo(n) { return (n > 0 ? "+" : (n < 0 ? "−" : "")) + Math.abs(n); }
+function appPor(id) { for (var i = 0; i < APPS.length; i++) { if (APPS[i].id === id) { return APPS[i]; } } return APPS[0]; }
+
+/* ===== SONIDO Y VIBRACIÓN ===== */
+function audio() {
+  if (!ctxAudio) { try { var C = window.AudioContext || window.webkitAudioContext; if (C) { ctxAudio = new C(); } } catch (e) { ctxAudio = null; } }
+  if (ctxAudio && ctxAudio.state === "suspended") { try { ctxAudio.resume(); } catch (e2) {} }
+  return ctxAudio;
+}
+function tono(f, dur, ret, vol, tipo) {
+  if (!sonido) { return; }
+  var c = audio(); if (!c) { return; }
+  try {
+    var o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + (ret || 0);
+    o.type = tipo || "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.18, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.05);
+  } catch (e) {}
+}
+function vibrar(patron) { if (!sonido) { return; } try { if (navigator.vibrate) { navigator.vibrate(patron); } } catch (e) {} }
+function sacudir() {
+  var t = $("tel"); t.classList.remove("vibra"); void t.offsetWidth; t.classList.add("vibra");
+  setTimeout(function () { t.classList.remove("vibra"); }, 700);
+}
+function sonidoNotif() { tono(880, 0.14, 0, 0.18); tono(1175, 0.2, 0.15, 0.18); vibrar([180, 80, 180]); sacudir(); }
+function timbre() { tono(440, 0.4, 0, 0.16, "triangle"); tono(480, 0.4, 0, 0.16, "triangle"); tono(440, 0.4, 0.6, 0.16, "triangle"); tono(480, 0.4, 0.6, 0.16, "triangle"); vibrar([400, 200, 400]); sacudir(); }
+function iniciarTimbre() { pararTimbre(); timbre(); timbreId = setInterval(timbre, 2400); }
+function pararTimbre() { if (timbreId !== null) { clearInterval(timbreId); timbreId = null; } try { if (navigator.vibrate) { navigator.vibrate(0); } } catch (e) {} }
+function sonidoResultado(c) {
+  if (c === "b") { tono(660, 0.12, 0, 0.14); tono(880, 0.12, 0.13, 0.14); tono(1100, 0.2, 0.26, 0.14); }
+  else if (c === "a") { tono(660, 0.15, 0, 0.12); tono(780, 0.18, 0.16, 0.12); }
+  else if (c === "w") { tono(400, 0.25, 0, 0.12); }
+  else { tono(190, 0.3, 0, 0.2, "sawtooth"); tono(150, 0.35, 0.28, 0.2, "sawtooth"); vibrar([300, 100, 300]); }
+}
+function hablar(texto) {
+  if (!sonido) { return; }
+  try {
+    if (!window.speechSynthesis) { return; }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(texto); u.lang = "es-CO"; u.rate = 1.0;
+    var vs = window.speechSynthesis.getVoices();
+    for (var i = 0; i < vs.length; i++) { if (vs[i].lang && vs[i].lang.toLowerCase().indexOf("es") === 0) { u.voice = vs[i]; break; } }
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function callar() { try { if (window.speechSynthesis) { window.speechSynthesis.cancel(); } } catch (e) {} }
+function limpiarLineas() { for (var i = 0; i < lineaTimers.length; i++) { clearTimeout(lineaTimers[i]); } lineaTimers = []; }
+
+$("btnSonido").onclick = function () {
+  sonido = !sonido; this.textContent = sonido ? "🔊 Sonido: sí" : "🔇 Sonido: no";
+  if (!sonido) { pararTimbre(); callar(); } else { audio(); }
+};
+
+/* ===== EVENTO ACTUAL (con variantes) ===== */
+function fusionar(base, v) { var r = {}, k; for (k in base) { r[k] = base[k]; } for (k in v) { r[k] = v[k]; } return r; }
+function evActual() {
+  var e = eventos[idx];
+  if (!e.variantes) { return e; }
+  for (var i = 0; i < e.variantes.length; i++) { if (e.variantes[i].si(flags)) { return fusionar(e, e.variantes[i]); } }
+  return e;
+}
+
+/* ===== INICIO ===== */
+$("btnComenzar").onclick = comenzar;
+$("nombre").onkeydown = function (e) { if (e.key === "Enter") { comenzar(); } };
+
+function comenzar() {
+  var n = $("nombre").value.replace(/\s+/g, " ").trim();
+  if (n.length < 3) { $("error").textContent = "Por favor escriba su nombre completo para continuar."; return; }
+  nombre = n; sesion = sesion + 1; idx = 0; puntos = 0; flags = {}; registro = []; perdidas = []; cadenas = []; resueltos = [];
+  pendiente = null; evAct = null; contestada = false; bloqueo = false; ordenAcc = [];
+  pararTimbre(); callar(); limpiarLineas();
+  for (var a = 0; a < eventos.length; a++) { ordenAcc.push(mezclar(4)); }
+  audio();
+  $("barraNombre").textContent = nombre;
+  actualizarBarra(); pintarLinea();
+  mostrarPantalla("juego");
+  estadoTel = "bloqueo"; horaActual = eventos[0].hora;
+  pintarBloqueo(false);
+  programarNotif();
+}
+function actualizarBarra() { $("barraMom").textContent = Math.min(idx + 1, eventos.length); $("barraPuntos").textContent = puntos; }
+function pintarLinea() {
+  var ul = $("linea"); ul.innerHTML = "";
+  for (var i = 0; i < eventos.length; i++) {
+    var li = mk("li", i < idx ? "hecho" : (i === idx ? "ahora" : ""));
+    li.appendChild(mk("span", "pt")); li.appendChild(mk("span", "", eventos[i].hora + (i < idx ? "  ✔" : "")));
+    ul.appendChild(li);
+  }
+}
+function setHora(h) { horaActual = h; $("sHora").textContent = h.replace(" a. m.", "").replace(" p. m.", ""); }
+
+/* ===== PANTALLAS DEL TELÉFONO ===== */
+function fondo(si) { var p = $("pant"); p.className = si ? "pant fondo" : "pant"; }
+
+function pintarBloqueo(conNotif) {
+  estadoTel = "bloqueo"; fondo(true); setHora(horaActual);
+  var v = $("vista"); v.innerHTML = "";
+  var rl = mk("div", "reloj-bloq"); rl.appendChild(mk("div", "h", horaActual.replace(" a. m.", "").replace(" p. m.", ""))); rl.appendChild(mk("div", "d", "lunes")); v.appendChild(rl);
+  v.appendChild(mk("div", "candado", "🔒"));
+  var nf = mk("div", "notifs"); nf.id = "listaNotif";
+  v.appendChild(nf);
+  if (conNotif && pendiente) { nf.appendChild(crearNotif(pendiente)); v.appendChild(mk("div", "pista", "Toque la notificación para abrirla")); }
+  else { v.appendChild(mk("div", "espera", "Esperando notificaciones…")); }
+}
+function crearNotif(e) {
+  var a = appPor(e.app);
+  var b = mk("button", "notif"); b.id = "notifAct";
+  var ic = mk("div", "ni", a.i); ic.style.background = a.col; b.appendChild(ic);
+  var nt = mk("div", "nt");
+  var na = mk("div", "na"); na.appendChild(mk("span", "", a.n)); na.appendChild(mk("span", "", horaActual)); nt.appendChild(na);
+  nt.appendChild(mk("div", "nh", e.notif.de)); nt.appendChild(mk("div", "nx", e.notif.txt));
+  b.appendChild(nt);
+  b.onclick = function () { abrirEvento(); };
+  return b;
+}
+function pintarInicio() {
+  estadoTel = "inicio"; fondo(true); setHora(horaActual);
+  var v = $("vista"); v.innerHTML = "";
+  if (pendiente && pendiente.vista.tipo !== "call") { var bn = mk("div", "banner"); bn.appendChild(crearNotif(pendiente)); v.appendChild(bn); }
+  var g = mk("div", "inicio-grid");
+  for (var i = 0; i < APPS.length; i++) {
+    var a = APPS[i], b = mk("button", "icono" + ((pendiente && pendiente.app === a.id) ? " pend" : ""));
+    var c = mk("span", "cuad", a.i); c.style.background = a.col; b.appendChild(c);
+    b.appendChild(mk("span", "nom", a.n)); b.appendChild(mk("span", "ins", "1"));
+    b.setAttribute("data-a", a.id);
+    b.onclick = function () { abrirApp(this.getAttribute("data-a")); };
+    g.appendChild(b);
+  }
+  v.appendChild(g);
+  v.appendChild(mk("div", "home-pie", pendiente ? "Tienes una notificación sin abrir" : "Todo en calma… por ahora"));
+}
+function cabApp(a, titulo, volver) {
+  var c = mk("div", "app-cab"); c.style.background = a.col;
+  if (volver) { var b = mk("button", "atras", "‹ Inicio"); b.id = "btnInicio"; b.onclick = function () { pintarInicio(); }; c.appendChild(b); }
+  c.appendChild(mk("span", "tit", a.i + " " + titulo));
+  return c;
+}
+function abrirApp(id) {
+  if (pendiente && pendiente.app === id && pendiente.vista.tipo !== "call") { abrirEvento(); return; }
+  estadoTel = "app"; fondo(false);
+  var a = appPor(id), d = ESTATICAS[id], v = $("vista"); v.innerHTML = "";
+  v.appendChild(cabApp(a, d.t, true));
+  var cu = mk("div", "app-cuerpo");
+  for (var i = 0; i < d.f.length; i++) { var f = mk("div", "lista-fila"); f.appendChild(mk("b", "", d.f[i][0])); f.appendChild(mk("span", "", d.f[i][1])); cu.appendChild(f); }
+  cu.appendChild(mk("div", "sin-nov", "No hay nada pendiente en esta aplicación."));
+  v.appendChild(cu);
+}
+
+/* ===== NOTIFICACIONES ===== */
+function programarNotif() {
+  var mi = sesion;
+  setTimeout(function () { if (mi !== sesion) { return; } llegaNotif(); }, DEMORA_NOTIF);
+}
+function llegaNotif() {
+  evAct = evActual();
+  var e = evAct;
+  if (e.tipoB === undefined && eventos[idx].variantes) {
+    var causas = [], fl = e.flagsCausa || [];
+    for (var i = 0; i < fl.length; i++) { if (flags[fl[i]]) { causas.push(CAUSAS[fl[i]]); } }
+    cadenas.push({ hora: e.hora, tipo: "A", efecto: e.efectoA, causas: causas });
+  } else if (e.tipoB) { cadenas.push({ hora: e.hora, tipo: "B", efecto: e.efectoB, causas: [] }); }
+  pendiente = e; contestada = false;
+  setHora(e.hora); pintarLinea(); actualizarBarra();
+  if (e.vista.tipo === "call") { iniciarTimbre(); abrirEvento(); return; }
+  sonidoNotif();
+  if (estadoTel === "bloqueo") { pintarBloqueo(true); } else { pintarInicio(); }
+}
+
+/* ===== EVENTO ===== */
+function abrirEvento() {
+  if (!pendiente) { return; }
+  estadoTel = "evento"; var e = pendiente; fondo(false);
+  var a = appPor(e.app), v = $("vista"); v.innerHTML = "";
+  v.appendChild(cabApp(a, e.titulo, false));
+  var cu = mk("div", "app-cuerpo"); cu.id = "cuerpoEv";
+  cu.appendChild(mk("div", "ctx", e.ctx));
+  pintarContenido(cu, e);
+  v.appendChild(cu);
+  window.scrollTo(0, 0);
+}
+function bubble(cont, quien, txt, enlace) {
+  var b = mk("div", "burbuja"); if (quien) { b.appendChild(mk("div", "quien", quien)); }
+  b.appendChild(document.createTextNode(txt));
+  if (enlace) { b.appendChild(document.createElement("br")); b.appendChild(mk("span", "enlace", enlace)); }
+  cont.appendChild(b);
+}
+function qrSvg() {
+  var n = 21, s = 5, svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + (n * s) + '" height="' + (n * s) + '" viewBox="0 0 ' + (n * s) + " " + (n * s) + '"><rect width="100%" height="100%" fill="#fff"/>', seed = 7, i, j;
+  function buscador(x, y) { return (x < 7 && y < 7) || (x > n - 8 && y < 7) || (x < 7 && y > n - 8); }
+  function pintaBuscador(x, y) { var ox = (x < 7) ? 0 : n - 7, oy = (y < 7) ? 0 : n - 7, dx = x - ox, dy = y - oy; return dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4); }
+  for (j = 0; j < n; j++) { for (i = 0; i < n; i++) {
+    var on; if (buscador(i, j)) { on = pintaBuscador(i, j); } else { seed = (seed * 9301 + 49297) % 233280; on = (seed / 233280) > 0.5; }
+    if (on) { svg += '<rect x="' + (i * s) + '" y="' + (j * s) + '" width="' + s + '" height="' + s + '" fill="#111"/>'; }
+  } }
+  return svg + "</svg>";
+}
+function pintarContenido(cu, e) {
+  var t = e.vista.tipo, vs = e.vista, i;
+  if (t === "sms") {
+    cu.appendChild(mk("div", "nota-sms", vs.de + " · " + vs.num));
+    for (i = 0; i < vs.msgs.length; i++) { bubble(cu, "", vs.msgs[i], i === vs.msgs.length - 1 ? vs.enlace : ""); }
+    cu.appendChild(mk("div", "nota-sms", vs.nota)); mostrarAcciones(cu);
+  } else if (t === "chat") {
+    cu.appendChild(mk("div", "nota-sms", "Conversación: " + vs.contacto));
+    for (i = 0; i < vs.msgs.length; i++) { bubble(cu, vs.msgs[i][0], vs.msgs[i][1], ""); }
+    mostrarAcciones(cu);
+  } else if (t === "mail") {
+    var cab = mk("div", "mail-cab"); var l1 = mk("div"); l1.appendChild(mk("b", "", "De: ")); l1.appendChild(document.createTextNode(vs.de)); cab.appendChild(l1);
+    var l2 = mk("div"); l2.appendChild(mk("b", "", "Para: ")); l2.appendChild(document.createTextNode(vs.para + " · " + vs.hora)); cab.appendChild(l2); cu.appendChild(cab);
+    cu.appendChild(mk("div", "mail-asu", vs.asunto));
+    var cp = mk("div", "mail-cuerpo"); for (i = 0; i < vs.cuerpo.length; i++) { var p = mk("p", "", vs.cuerpo[i]); p.style.margin = "0 0 8px 0"; cp.appendChild(p); } cu.appendChild(cp);
+    if (vs.qr) { var qb = mk("div", "qr-caja"); qb.innerHTML = qrSvg(); qb.appendChild(mk("small", "", "Código QR adjunto (decorativo en esta simulación)")); cu.appendChild(qb); }
+    mostrarAcciones(cu);
+  } else if (t === "push") {
+    var tj = mk("div", "tarj " + (vs.rojo ? "roja" : "")); tj.appendChild(mk("div", "t", vs.titulo));
+    var f = mk("div", "f"); f.appendChild(mk("div", "", vs.app));
+    for (i = 0; i < vs.det.length; i++) { var d = mk("div"); d.appendChild(mk("b", "", vs.det[i][0] + ": ")); d.appendChild(document.createTextNode(vs.det[i][1])); f.appendChild(d); }
+    tj.appendChild(f); cu.appendChild(tj);
+    if (vs.extra) { var ex = mk("div", "tarj alerta"); var fx = mk("div", "f"); fx.appendChild(document.createTextNode(vs.extra.split("ingrese su clave en ")[0] + "ingrese su clave en ")); fx.appendChild(mk("span", "enlace", vs.extra.split("ingrese su clave en ")[1])); ex.appendChild(fx); cu.appendChild(ex); }
+    mostrarAcciones(cu);
+  } else if (t === "perm") {
+    var pm = mk("div", "tarj"); pm.appendChild(mk("div", "t", vs.ico + " " + vs.app)); var pf = mk("div", "f"); pf.appendChild(mk("div", "", vs.preg)); pf.appendChild(mk("div", "", vs.det)); pm.appendChild(pf); cu.appendChild(pm); mostrarAcciones(cu);
+  } else if (t === "sys") {
+    var sy = mk("div", "tarj alerta"); sy.appendChild(mk("div", "t", "⚙️ " + vs.titulo)); sy.appendChild(mk("div", "f", vs.texto)); cu.appendChild(sy); mostrarAcciones(cu);
+  } else if (t === "wifi") {
+    cu.appendChild(mk("div", "nota-sms", "Redes Wi-Fi disponibles"));
+    for (i = 0; i < vs.redes.length; i++) { var rd = mk("div", "red"); var rn = mk("div", "rn", vs.redes[i][0]); rn.appendChild(mk("span", "rd", vs.redes[i][1])); rd.appendChild(rn); rd.appendChild(mk("span", "rs", vs.redes[i][2])); cu.appendChild(rd); }
+    mostrarAcciones(cu);
+  } else if (t === "web") {
+    cu.appendChild(mk("div", "nav-barra", (vs.candado ? "🔒 " : "") + vs.url));
+    var w = mk("div", "web"); w.appendChild(mk("div", "ban", vs.banner)); var wc = mk("div", "cont");
+    for (i = 0; i < vs.lineas.length; i++) { wc.appendChild(mk("div", "", vs.lineas[i])); }
+    wc.appendChild(mk("div", "viejo", vs.viejo)); wc.appendChild(mk("div", "prec", vs.precio)); wc.appendChild(mk("div", "", vs.pago)); wc.appendChild(mk("div", "btnweb", vs.boton)); w.appendChild(wc); cu.appendChild(w);
+    mostrarAcciones(cu);
+  } else if (t === "call") { pintarLlamada(cu, e); }
+}
+
+/* ===== LLAMADA ===== */
+function pintarLlamada(cu, e) {
+  cu.innerHTML = "";
+  var vs = e.vista, ll = mk("div", "llamada"); ll.appendChild(mk("div", "av", "👤")); ll.appendChild(mk("div", "q", vs.quien)); ll.appendChild(mk("div", "n", vs.num));
+  ll.appendChild(mk("div", "est", contestada ? "En llamada…" : "Llamada entrante…"));
+  if (!contestada) { var bc = mk("button", "contestar", "📞 Contestar"); bc.id = "btnContestar"; bc.onclick = contestar; ll.appendChild(bc); }
+  cu.appendChild(ll); cu.appendChild(mk("div", "ctx", e.ctx));
+  if (!contestada) { cu.appendChild(mk("div", "nota-sms", "El teléfono suena. Toque «Contestar» para atender. La llamada tiene subtítulos.")); }
+  var sub = mk("div"); sub.id = "subs"; cu.appendChild(sub);
+}
+function contestar() {
+  if (contestada) { return; }
+  contestada = true; pararTimbre();
+  var e = pendiente, cu = $("cuerpoEv"); pintarLlamada(cu, e);
+  var mi = sesion, subs = $("subs"), g = e.vista.guion, hablarBtn = mk("button", "b4", "🔊 Escuchar la llamada"); hablarBtn.id = "btnHablar";
+  hablarBtn.onclick = function () { hablar(g.join(" ")); }; cu.appendChild(hablarBtn);
+  hablar(g.join(" "));
+  function linea(i) {
+    if (mi !== sesion || !contestada || pendiente !== e) { return; }
+    var d = mk("div", "sub-linea", g[i]); subs.appendChild(d);
+    if (i + 1 < g.length) { lineaTimers.push(setTimeout(function () { linea(i + 1); }, DEMORA_LINEA)); }
+    else { lineaTimers.push(setTimeout(function () { if (mi === sesion && pendiente === e) { mostrarAcciones(cu); } }, 400)); }
+  }
+  linea(0);
+}
+
+/* ===== ACCIONES Y RESULTADO ===== */
+function mostrarAcciones(cu) {
+  var e = pendiente, bx = mk("div", "acciones"); bx.id = "acciones"; bx.appendChild(mk("div", "tt", "¿Qué haces?"));
+  var ord = ordenAcc[idx];
+  for (var k = 0; k < ord.length; k++) {
+    var b = mk("button", "acc", e.acc[ord[k]].t); b.setAttribute("data-i", ord[k]);
+    b.onclick = function () { elegir(parseInt(this.getAttribute("data-i"), 10)); };
+    bx.appendChild(b);
+  }
+  cu.appendChild(bx);
+}
+function elegir(i) {
+  if (bloqueo) { return; }
+  bloqueo = true; callar(); pararTimbre();
+  var e = pendiente, o = e.acc[i], pts = PUNTOS[o.c], mejor = null, k;
+  for (k = 0; k < e.acc.length; k++) { if (e.acc[k].c === "b") { mejor = e.acc[k]; } }
+  puntos = puntos + pts;
+  registro.push({ hora: e.hora, titulo: e.titulo, elegida: o.t, c: o.c, pts: pts, mejor: mejor.t });
+  if (o.cons) { perdidas.push({ hora: e.hora, txt: o.cons }); }
+  if (o.f) { flags[o.f] = true; }
+  var btns = $("acciones").querySelectorAll("button");
+  for (k = 0; k < btns.length; k++) { btns[k].disabled = true; if (parseInt(btns[k].getAttribute("data-i"), 10) === i) { btns[k].style.borderColor = "#1769c2"; btns[k].style.background = "#dcebfd"; } }
+  actualizarBarra();
+  sonidoResultado(o.c);
+  var mi = sesion;
+  setTimeout(function () { if (mi !== sesion) { return; } pintarResultado(e, o, mejor, pts); }, 450);
+}
+function pintarResultado(e, o, mejor, pts) {
+  estadoTel = "resultado"; fondo(false);
+  var v = $("vista"); v.innerHTML = ""; v.appendChild(cabApp(appPor(e.app), "Resultado", false));
+  var r = mk("div", "resultado-tel");
+  var ps = mk("div", "pasa"); ps.appendChild(mk("b", "", "Lo que pasó en tu teléfono: ")); ps.appendChild(document.createTextNode(o.out)); r.appendChild(ps);
+  var fb = mk("div", "fb fb-" + o.c); fb.appendChild(mk("span", "chip c-" + o.c, ETIQUETA[o.c] + " · " + signo(pts) + " PUNTOS"));
+  fb.appendChild(mk("div", "", o.why));
+  if (o.c !== "b") { fb.appendChild(mk("div", "mejor", "La mejor acción era: “" + mejor.t + "” (+" + PUNTOS.b + ")")); }
+  r.appendChild(fb);
+  var ultimo = (idx === eventos.length - 1);
+  var bt = mk("button", "btn-tel", ultimo ? "Ver el resultado de mi día" : "Continuar con mi día"); bt.id = "btnContinuar";
+  bt.onclick = function () { if (ultimo) { terminar(); } else { siguiente(); } };
+  r.appendChild(bt); v.appendChild(r); window.scrollTo(0, 0);
+}
+function siguiente() {
+  resueltos.push(idx); idx = idx + 1; pendiente = null; bloqueo = false; contestada = false;
+  pintarLinea(); actualizarBarra(); pintarInicio();
+  programarNotif();
+}
+
+/* ===== RESULTADO FINAL ===== */
+function titulo(pct) {
+  if (pct >= 80) { return "Escudo humano"; }
+  if (pct >= 50) { return "Vigilante atento"; }
+  return "Aprendiz en formación";
+}
+function contarTipo(c) { var n = 0; for (var i = 0; i < registro.length; i++) { if (registro[i].c === c) { n++; } } return n; }
+function terminar() {
+  pararTimbre(); callar();
+  var nb = contarTipo("b"), na = contarTipo("a"), nw = contarTipo("w"), nd = contarTipo("d");
+  var bruto = nb * PUNTOS.b + na * PUNTOS.a + nw * PUNTOS.w + nd * PUNTOS.d, total = Math.max(0, bruto), pct = Math.round((total / MAX) * 100), tit = titulo(pct);
+  var nA = 0, i; for (i = 0; i < cadenas.length; i++) { if (cadenas[i].tipo === "A") { nA++; } }
+  $("resTitulo").textContent = "Resultado: " + tit; $("resNombre").textContent = nombre; $("resPuntos").textContent = total + " / " + MAX;
+  $("resDetalle").textContent = "Aprovechamiento: " + pct + " %" + (bruto < 0 ? "  ·  (su puntaje real fue negativo; se muestra 0)" : "");
+  var rc = $("resChips"); rc.innerHTML = "";
+  var datos = ["Mejores respuestas: " + nb + " de " + registro.length, "Consecuencias vividas: " + nA + " de 3", "Peligrosas: " + nd];
+  for (i = 0; i < datos.length; i++) { rc.appendChild(mk("span", "", datos[i])); }
+  $("resCuenta").textContent = "Así se calculó: mejores " + nb + " × " + PUNTOS.b + " = " + (nb * PUNTOS.b) + "  ·  aceptables " + na + " × " + PUNTOS.a + " = " + (na * PUNTOS.a) + "  ·  débiles " + nw + " × 0 = 0  ·  peligrosas " + nd + " × (" + PUNTOS.d + ") = " + (nd * PUNTOS.d) + "  →  total " + bruto + (bruto < 0 ? " (se muestra 0)" : "") + ". Las consecuencias del día no suman ni restan por separado.";
+
+  var cd = $("cadenas"); cd.innerHTML = "";
+  for (i = 0; i < cadenas.length; i++) {
+    var c = cadenas[i], caja = mk("div", "cadena " + (c.tipo === "A" ? "mala" : "buena"));
+    caja.appendChild(mk("b", "", c.tipo === "A" ? "⚠ " + c.efecto : "✔ " + c.efecto));
+    if (c.tipo === "A" && c.causas.length) { caja.appendChild(mk("div", "", "Esto pasó por sus decisiones anteriores:")); var ul = mk("ul"); for (var j = 0; j < c.causas.length; j++) { ul.appendChild(mk("li", "", c.causas[j].charAt(0).toUpperCase() + c.causas[j].slice(1))); } caja.appendChild(ul); }
+    else if (c.tipo === "B") { caja.appendChild(mk("div", "", "Sus decisiones anteriores no dejaron la puerta abierta a ese problema. Aun así, este aviso también se calificó: no todo es un engaño y tampoco hay que desactivar las protecciones.")); }
+    cd.appendChild(caja);
+  }
+  var pd = $("pendiente"); pd.innerHTML = "";
+  if (perdidas.length === 0) { pd.appendChild(mk("div", "pend-ok", "Nada: con sus decisiones no habría entregado datos, dinero ni accesos, y habría conservado sus protecciones. ¡Excelente trabajo!")); }
+  else { var cj = mk("div", "pend-mal"); cj.appendChild(mk("b", "", "Con sus decisiones, esto es lo que habría pasado en la vida real:")); for (i = 0; i < perdidas.length; i++) { cj.appendChild(mk("div", "", "• " + perdidas[i].hora + " — " + perdidas[i].txt)); } pd.appendChild(cj); }
+
+  var tabla = $("tabla"); tabla.innerHTML = "";
+  var cab = document.createElement("tr"), cabs = ["#", "Hora", "Momento", "Su acción", "Resultado", "Pts."];
+  for (i = 0; i < cabs.length; i++) { cab.appendChild(mk("th", "", cabs[i])); }
+  tabla.appendChild(cab);
+  for (i = 0; i < registro.length; i++) {
+    var g = registro[i], tr = document.createElement("tr"), vals = [String(i + 1), g.hora, g.titulo, g.elegida, ETIQUETA[g.c], signo(g.pts)];
+    for (var q = 0; q < vals.length; q++) { tr.appendChild(mk("td", "", vals[q])); }
+    tabla.appendChild(tr);
+  }
+  var ol = $("preguntas"); ol.innerHTML = "";
+  for (i = 0; i < PREGUNTAS.length; i++) { ol.appendChild(mk("li", "", PREGUNTAS[i])); }
+  dibujarImagen(tit, pct, total, nb, nA);
+  mostrarPantalla("final"); window.finalPuntos = total;
+}
+function dibujarImagen(tit, pct, total, nb, nA) {
+  var cv = $("lienzo"), x = cv.getContext("2d"), W = 1080, H = 1350;
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#dfeaf7"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#fff3cd"; x.fillRect(0, 0, W, 70); x.fillStyle = "#664d03"; x.font = "bold 26px Arial"; x.textAlign = "center"; x.fillText("SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD", W / 2, 45);
+  x.fillStyle = "#5b6b7f"; x.font = "30px Arial"; x.fillText(TITULO_CURSO, W / 2, 140);
+  x.fillStyle = "#12365f"; x.font = "bold 62px Arial"; x.fillText(NOMBRE_EJERCICIO, W / 2, 215);
+  x.fillStyle = "#5b6b7f"; x.font = "28px Arial"; x.fillText("Participante", W / 2, 320);
+  var tam = 64; x.font = "bold " + tam + "px Arial"; while (x.measureText(nombre).width > 940 && tam > 24) { tam = tam - 2; x.font = "bold " + tam + "px Arial"; }
+  x.fillStyle = "#1d2b3a"; x.fillText(nombre, W / 2, 400);
+  x.fillStyle = "#1769c2"; x.font = "bold 190px Arial"; x.fillText(String(total), W / 2, 640);
+  x.fillStyle = "#5b6b7f"; x.font = "bold 44px Arial"; x.fillText("de " + MAX + " puntos  ·  " + pct + " %", W / 2, 710);
+  x.fillStyle = "#1e8a4c"; x.font = "bold 62px Arial"; x.fillText(tit, W / 2, 830);
+  x.fillStyle = "#1d2b3a"; x.font = "bold 34px Arial";
+  x.fillText("Mejores respuestas: " + nb + " de " + registro.length, W / 2, 935);
+  x.fillText("Consecuencias vividas: " + nA + " de 3", W / 2, 990);
+  x.fillText("Momentos del día: " + registro.length + " de " + eventos.length, W / 2, 1045);
+  x.fillStyle = "#5b6b7f"; x.font = "28px Arial"; x.fillText(new Date().toLocaleString("es-CO"), W / 2, 1130);
+  x.fillStyle = "#138a44"; x.font = "bold 30px Arial"; x.fillText("Adjunta esta imagen en el grupo de WhatsApp", W / 2, 1255);
+  x.fillStyle = "#5b6b7f"; x.font = "24px Arial"; x.fillText("Todos los datos y personajes de este ejercicio son ficticios", W / 2, 1305);
+}
+$("btnDescargar").onclick = function () {
+  var cv = $("lienzo"), limpio = nombre.replace(/[^A-Za-z0-9ÁÉÍÓÚÑáéíóúñ]+/g, "_");
+  cv.toBlob(function (blob) {
+    var url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "Puntaje_" + limpio + ".png";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }, "image/png");
+};
+$("btnCopiar").onclick = function () {
+  var txt = "Participante: " + nombre + " - Puntaje: " + Math.max(0, puntos) + "/" + MAX + "\n\nPara pensar:\n";
+  for (var i = 0; i < PREGUNTAS.length; i++) { txt = txt + (i + 1) + ". " + PREGUNTAS[i] + "\n"; }
+  function listo() { $("copiado").textContent = " Copiado. Péguelo en WhatsApp y responda."; }
+  function respaldo() { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); listo(); } catch (e) { $("copiado").textContent = " No se pudo copiar; seleccione y copie el texto manualmente."; } document.body.removeChild(ta); }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(listo, respaldo); } else { respaldo(); }
+};
+</script>
+</body>
+</html>
