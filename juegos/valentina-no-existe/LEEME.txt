@@ -1,0 +1,48 @@
+VALENTINA NO EXISTE - Simulador educativo de ciberseguridad (Ejercicio 10) - Siete dias con Dona Rosa
+VERSION CORREGIDA 3: Dia 6 reescrito (codigo de verificacion y multa/impuesto).
+
+Contenido:
+  index.html           Archivo principal (sin dependencias, sin servidores, sin guardar datos).
+  img/rosa.jpg         Retrato de Dona Rosa (imagen creada con IA; persona ficticia).
+  img/valentina.jpg    Retrato de "Valentina" (imagen creada con IA; persona que NO existe).
+Si faltaran las imagenes, el ejercicio funciona igual. Todo es ficticio; no se mueve dinero real; no ensena a estafar.
+
+CAMBIOS DE ESTA VERSION (Dia 6, "El peaje y el codigo")
+1) EL CODIGO DE VERIFICACION ES LEGITIMO. Lo envia de verdad el banco (o una aplicacion como WhatsApp) porque alguien esta
+   intentando una operacion con la cuenta; la estafa no lo falsifica, hace que la persona se lo entregue. Por eso ya no se
+   propone "revisar quien lo envia". La MEJOR opcion de investigar ahora es:
+     "Leer con mama el mensaje del codigo del banco: que operacion autoriza y si ella la inicio"
+   Evidencia: el mensaje es del banco de verdad; mama no inicio ninguna operacion; el codigo llego justo cuando Valentina lo pidio,
+   asi que Valentina esta intentando hacer algo con la cuenta y solo le falta ese codigo.
+2) LA DIAN YA NO APARECE. El cobro cambia segun lo ocurrido (variante del dia): con deposito previo se exige un "impuesto de retiro";
+   sin deposito, una "multa". La opcion "Llamar al numero impreso en la tarjeta de mama" (ACEPTABLE) ahora responde segun el caso:
+     - impuesto: ningun impuesto se paga a la cuenta de una persona para retirar una ganancia; los cobra el Estado por canales oficiales.
+     - multa: la impone una autoridad, con notificacion formal y proceso, y se paga por los canales oficiales de esa entidad;
+       una plataforma no multa por chat ni cobra en la cuenta de una persona.
+   El asesor no da datos de otros clientes; recomienda no pagar, no entregar el codigo, guardar pruebas y reportar.
+3) Regla de oro 5 y pregunta 4 de "Para pensar" actualizadas con la idea de que el codigo es real pero llega porque alguien mas
+   intenta usar la cuenta.
+
+REGLAS DE REDACCION DE LAS PISTAS
+- Toda pista de investigar sale de lo que esta AL ALCANCE de una familia (chat, movimientos de la app de mama, Internet/RUES,
+  llamada a un canal oficial). Nunca se exige conocer datos reservados del titular de una cuenta.
+- Los codigos de verificacion se tratan siempre como legitimos: el riesgo es entregarlos, no su origen.
+
+PUNTAJE
+- 4 respuestas por decision (una de cada tipo, mezcladas al azar): MEJOR +10 | ACEPTABLE +5 | DEBIL 0 | PELIGROSA -5.
+- 14 decisiones. Maximo 140 (el minimo mostrado es 0). Los medidores y el ahorro de Dona Rosa NO suman ni restan puntos.
+- Largo de las opciones equilibrado: la mejor es la mas larga solo en 2 de 14 conjuntos (promedios de 97 a 99 caracteres).
+
+INSTALACION EN GITHUB
+1. Copie esta carpeta completa (valentina-no-existe, CON su subcarpeta img) dentro de su carpeta "Juegos".
+   Si ya habia subido una version anterior, reemplace el index.html.
+2. Suba los cambios (commit y push).
+3. Con GitHub Pages activo: https://USUARIO.github.io/REPOSITORIO/Juegos/valentina-no-existe/
+   (Respete mayusculas y minusculas.)
+
+ENLACE EN GOOGLE SITES
+- Inserte un boton o texto con enlace. Recomendado: abre en pestana nueva.
+
+CONFIGURACION RAPIDA (inicio del bloque <script> de index.html)
+- DEMORA_LINEA, DEMORA_MSG, AHORRO_INICIAL, TITULO_CURSO, NOMBRE_EJERCICIO, PUNTOS, PREGUNTAS.
+- escenas: cada dia tiene relato, tel (chat), revisar (4 opciones) y acciones (4 opciones); una de cada tipo (b, a, w, d).

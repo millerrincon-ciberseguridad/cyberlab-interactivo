@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valentina no existe - Ciberseguridad para Todos</title>
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+:root { --crema: #fbf3ea; --papel: #ffffff; --borde: #e7d8c6; --tinta: #2b2320; --suave: #7a6a60; --cafe: #3b2a24; --terra: #c4552d; --oro: #e0a23a; --verde: #1f9d57; --rojo: #c62f2f; --azul: #1d5fa8; }
+body { font-family: Arial, Helvetica, sans-serif; background: var(--crema); color: var(--tinta); margin: 0; }
+.aviso { background: #fff3cd; color: #664d03; text-align: center; padding: 8px; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ecd98a; }
+.pantalla { display: none; }
+.pantalla.activa { display: block; }
+.marco { max-width: 960px; margin: 0 auto; padding: 14px; }
+.tarjeta { background: var(--papel); border: 1px solid var(--borde); border-radius: 14px; padding: 22px; margin-top: 14px; box-shadow: 0 2px 8px rgba(80,50,30,.08); }
+h1 { margin: 0 0 6px 0; font-size: 32px; color: var(--cafe); }
+h2 { margin-top: 0; color: var(--cafe); }
+h3 { color: var(--terra); margin: 14px 0 6px 0; }
+.sub { color: var(--suave); margin-top: 0; }
+.reglas li { margin-bottom: 8px; line-height: 1.45; }
+.alcance { background: #e8f6ee; border-left: 5px solid #2e9e5b; padding: 12px 14px; border-radius: 6px; margin: 14px 0; font-size: 14px; line-height: 1.5; color: #124a2a; }
+.efectos-aviso { background: #eaf1fb; border-left: 5px solid var(--azul); padding: 12px 14px; border-radius: 6px; margin: 14px 0; font-size: 14px; line-height: 1.5; }
+.wa { background: #e9f9ef; border: 2px dashed #25a85a; padding: 14px; border-radius: 8px; margin: 14px 0; font-size: 15px; line-height: 1.5; color: #0d3d22; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 8px 0; }
+.chip { display: inline-block; font-size: 12px; font-weight: bold; padding: 5px 10px; border-radius: 8px; color: #fff; }
+.c-b { background: #1e8a4c; } .c-a { background: #0f7f86; } .c-w { background: #6b7a8c; } .c-d { background: #b42318; }
+label { font-weight: bold; display: block; margin-top: 18px; }
+input[type=text] { width: 100%; padding: 12px; margin-top: 6px; border-radius: 8px; border: 1px solid #cdb9a3; background: #fff; color: var(--tinta); font-size: 17px; }
+input[type=text]:focus { outline: 2px solid var(--terra); border-color: var(--terra); }
+button { font-family: inherit; padding: 11px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin: 6px 6px 0 0; }
+.grande { background: var(--terra); color: #fff; font-size: 17px; padding: 14px 26px; margin-top: 18px; }
+.b4 { background: #efe3d3; color: var(--tinta); }
+.b5 { background: #1faa59; color: #fff; }
+#error { color: var(--rojo); margin-top: 8px; min-height: 18px; font-size: 14px; }
+
+/* ===== Portada con las dos caras ===== */
+.hero { display: flex; align-items: stretch; height: 230px; overflow: hidden; border-radius: 14px 14px 0 0; position: relative; background: #2b1d18; }
+.hero .cara { flex: 1; position: relative; overflow: hidden; }
+.hero .cara img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
+.hero .cara .et { position: absolute; left: 10px; bottom: 10px; background: rgba(0,0,0,.62); color: #fff; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; }
+.hero .cara.v img { filter: saturate(.85) contrast(1.05); }
+.hero .medio { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; color: var(--terra); font-size: 28px; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.4); z-index: 3; }
+.portada-wrap { padding: 0; overflow: hidden; }
+.portada-wrap .contenido { padding: 22px; }
+
+/* ===== Barra y cuerpo ===== */
+.barra { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; background: var(--cafe); color: #f6e9d9; flex-wrap: wrap; gap: 6px; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.barra button { margin: 0; padding: 5px 10px; font-size: 12px; background: #5a4137; color: #f6e9d9; }
+.barra b { color: #fff; }
+.cuerpo { display: grid; grid-template-columns: 1fr; gap: 14px; max-width: 1020px; margin: 0 auto; padding: 14px; }
+@media (min-width: 900px) { .cuerpo { grid-template-columns: 300px 1fr; align-items: start; } .col-mama { position: sticky; top: 52px; } }
+.col-escena { order: 1; } .col-mama { order: 2; }
+@media (min-width: 900px) { .col-escena { order: 2; } .col-mama { order: 1; } }
+.panel { background: var(--papel); border: 1px solid var(--borde); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(80,50,30,.06); }
+.panel h4 { margin: 0 0 8px 0; color: var(--cafe); font-size: 14px; }
+.mama-cab { display: flex; gap: 12px; align-items: center; }
+.avatar { position: relative; width: 78px; height: 78px; flex: 0 0 78px; }
+.avatar img { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); background: #d9c7b3; }
+.avatar .mood { position: absolute; right: -6px; bottom: -6px; font-size: 26px; background: #fff; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.mama-cab .nm { font-weight: bold; font-size: 17px; color: var(--cafe); }
+.mama-cab .ds { font-size: 12px; color: var(--suave); }
+.mama-cab .mt { font-size: 13px; font-weight: bold; color: var(--terra); margin-top: 2px; }
+.medidor { margin-top: 12px; }
+.medidor .ml { display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; color: var(--cafe); margin-bottom: 4px; }
+.medidor .mb { height: 12px; background: #efe3d3; border-radius: 8px; overflow: hidden; }
+.medidor .mb div { height: 100%; width: 50%; border-radius: 8px; transition: width 1s ease, background 1s ease; }
+.m-conf .mb div { background: linear-gradient(90deg, #f0b34a, #c62f2f); }
+.m-cerc .mb div { background: linear-gradient(90deg, #7bc99a, #1f9d57); }
+.medidor .mn { font-size: 11px; color: var(--suave); margin-top: 3px; line-height: 1.35; }
+.ahorro-box { text-align: center; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--borde); }
+.ahorro-box .al { font-size: 12px; font-weight: bold; color: var(--cafe); }
+.ahorro { font-size: 30px; font-weight: bold; color: var(--cafe); transition: color .3s; letter-spacing: .3px; }
+.ahorro.baja { color: var(--rojo); } .ahorro.sube { color: var(--verde); }
+.ahorro-box .an { font-size: 11px; color: var(--suave); }
+.nota-mama { font-size: 11px; color: var(--suave); margin-top: 8px; line-height: 1.4; }
+.cuaderno { list-style: none; margin: 0; padding: 0; font-size: 12.5px; line-height: 1.45; max-height: 240px; overflow-y: auto; }
+.cuaderno li { border-left: 3px solid var(--oro); padding: 4px 0 4px 8px; margin-bottom: 6px; }
+.cuaderno li b { display: block; font-size: 11px; color: var(--terra); }
+.vacio { color: var(--suave); font-size: 12.5px; }
+
+.escena-cab .et { color: var(--suave); font-size: 12px; text-transform: uppercase; letter-spacing: .8px; }
+.escena-cab .tt { font-size: 24px; font-weight: bold; color: var(--cafe); }
+.relato { margin: 12px 0 6px 0; min-height: 70px; }
+.linea { font-size: 16.5px; line-height: 1.6; margin: 0 0 11px 0; opacity: 0; animation: aparece 1s ease forwards; }
+.linea.sust { color: var(--terra); font-weight: bold; }
+.linea.dialogo { border-left: 4px solid var(--oro); padding: 4px 0 4px 12px; background: #fdf6ea; border-radius: 0 8px 8px 0; font-style: italic; }
+@keyframes aparece { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.saltar { background: transparent; color: var(--suave); font-size: 12px; padding: 4px 0; margin: 0; text-decoration: underline; }
+
+/* ===== Teléfono de mamá ===== */
+.tel-wrap { display: flex; justify-content: center; margin: 12px 0 8px 0; }
+.tel { width: 100%; max-width: 360px; background: #16110f; border-radius: 34px; padding: 10px; box-shadow: 0 12px 28px rgba(40,20,10,.4); }
+.tel .isla { width: 76px; height: 6px; background: #2c221e; border-radius: 6px; margin: 2px auto 8px auto; }
+.tel-pant { background: #efe7de; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; height: 470px; }
+.tel-cab { background: #1f6f5b; color: #fff; padding: 9px 12px; display: flex; align-items: center; gap: 10px; }
+.tel-cab .tav { width: 36px; height: 36px; border-radius: 50%; background: #3a8f79; display: flex; align-items: center; justify-content: center; font-size: 18px; flex: 0 0 36px; overflow: hidden; }
+.tel-cab .tav img { width: 36px; height: 36px; object-fit: cover; }
+.tel-cab .tn { font-weight: bold; font-size: 14px; line-height: 1.2; }
+.tel-cab .ts { font-size: 11px; opacity: .85; }
+.tel-cuerpo { flex: 1; overflow-y: auto; padding: 10px 10px 6px 10px; background: #ece3d8; scroll-behavior: smooth; }
+.tel-pie { background: #f5efe8; padding: 8px 10px; font-size: 12px; color: #9a8a7e; border-top: 1px solid #e0d3c4; }
+.msg { max-width: 86%; padding: 7px 10px; border-radius: 12px; font-size: 13.5px; line-height: 1.4; margin-bottom: 7px; box-shadow: 0 1px 1px rgba(0,0,0,.12); animation: aparece .4s ease; clear: both; word-wrap: break-word; }
+.msg.rec { background: #fff; border-top-left-radius: 3px; float: left; }
+.msg.env { background: #d9f2c9; border-top-right-radius: 3px; float: right; }
+.msg .quien { font-size: 11px; font-weight: bold; margin-bottom: 2px; }
+.msg .hora { font-size: 10px; color: #8a7d72; text-align: right; margin-top: 2px; }
+.msg .tks { color: #2a8bd6; margin-left: 3px; }
+.sis { clear: both; text-align: center; margin: 4px 0 8px 0; }
+.sis span { background: #d9ccbd; color: #5c4d42; font-size: 11px; padding: 3px 9px; border-radius: 10px; display: inline-block; }
+.escribe { clear: both; float: left; background: #fff; border-radius: 12px; padding: 6px 12px; font-size: 18px; letter-spacing: 3px; color: #9a8a7e; margin-bottom: 7px; }
+.voz { display: flex; align-items: center; gap: 8px; min-width: 190px; }
+.voz .play { background: #1f6f5b; color: #fff; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 12px; flex: 0 0 30px; padding: 0; margin: 0; }
+.voz .onda { display: flex; align-items: center; gap: 2px; height: 22px; flex: 1; }
+.voz .onda i { display: block; width: 3px; background: #7aa89b; border-radius: 2px; }
+.voz .dur { font-size: 11px; color: #7a6a60; }
+.trans { font-size: 12px; color: #5c4d42; font-style: italic; margin-top: 4px; border-top: 1px dashed #e0d3c4; padding-top: 4px; }
+.tarj { clear: both; border-radius: 12px; padding: 10px 12px; margin: 4px 0 9px 0; font-size: 13px; line-height: 1.4; animation: aparece .4s ease; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.tarj .th { font-size: 11px; font-weight: bold; letter-spacing: .3px; opacity: .9; }
+.tarj .tm { font-size: 22px; font-weight: bold; margin: 2px 0; }
+.tarj.pago { background: #e4f6ea; border: 2px solid #1f9d57; color: #124a2a; }
+.tarj.cargo { background: #fde7e5; border: 2px solid #c62f2f; color: #7a1212; }
+.tarj.gana { background: #20262e; color: #fff; }
+.tarj.gana .tm { color: #7be0a5; }
+.tarj.cuenta { background: #3b0f0f; color: #ffd9d3; border: 2px solid #c62f2f; text-align: center; }
+.tarj.cuenta .tm { font-size: 30px; color: #ff8a7a; letter-spacing: 2px; }
+
+/* ===== Decisiones ===== */
+.dec-tit { font-size: 12px; color: var(--terra); text-transform: uppercase; letter-spacing: .8px; font-weight: bold; margin-top: 8px; }
+.preg { font-size: 17px; font-weight: bold; color: var(--cafe); margin: 4px 0 10px 0; }
+.opc { display: block; width: 100%; text-align: left; background: #fdf8f1; border: 2px solid #e0cdb6; color: var(--tinta); font-weight: normal; font-size: 15px; line-height: 1.4; padding: 12px 13px; margin: 0 0 8px 0; border-radius: 12px; }
+.opc:hover:not(:disabled) { border-color: var(--terra); background: #fff3e6; }
+.opc:disabled { cursor: default; opacity: 1; }
+.opc.elegida { border-color: var(--azul); background: #e6f0fb; font-weight: bold; }
+.evid { background: #f4f9ff; border: 1px solid #c7dcf2; border-left: 5px solid var(--azul); border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 14.5px; line-height: 1.55; }
+.evid b { color: var(--azul); }
+.pasa { background: #fff6e8; border: 1px solid #f0d9ae; border-left: 5px solid var(--oro); border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 14.5px; line-height: 1.55; }
+.pasa b { color: #a86a00; }
+.efecto-mama { margin-top: 8px; font-size: 12.5px; color: var(--suave); }
+.efecto-mama span { font-weight: bold; }
+.evento { margin-top: 10px; border-radius: 12px; padding: 12px 14px; font-size: 14.5px; line-height: 1.5; border: 2px solid; }
+.evento.sale { background: #fde7e5; border-color: #c62f2f; color: #7a1212; }
+.evento.entra { background: #e4f6ea; border-color: #1f9d57; color: #124a2a; }
+.evento.ok { background: #e4f6ea; border-color: #1f9d57; color: #124a2a; }
+.evento.info { background: #fff6e8; border-color: var(--oro); color: #7a4a00; }
+.evento .em { font-size: 20px; font-weight: bold; }
+.fb { margin-top: 10px; border-radius: 12px; padding: 14px 16px; line-height: 1.55; font-size: 14.5px; border: 2px solid; }
+.fb-b { background: #e6f7ec; border-color: #1e8a4c; } .fb-a { background: #e3f4f5; border-color: #0f7f86; } .fb-w { background: #eef1f5; border-color: #6b7a8c; } .fb-d { background: #fdeceb; border-color: #b42318; }
+.fb .chip { margin-bottom: 8px; }
+.fb .mejor { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #9aa8b8; font-size: 13.5px; }
+.zona { text-align: center; }
+.btn-sig { background: var(--azul); color: #fff; width: 100%; font-size: 15px; padding: 13px; border-radius: 12px; margin: 12px 0 0 0; }
+
+/* ===== Efectos ===== */
+#fxRojo, #fxVerde { position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: 0; transition: opacity .6s ease; }
+#fxRojo { background: radial-gradient(ellipse at center, rgba(198,47,47,0) 40%, rgba(198,47,47,.6) 100%); }
+#fxVerde { background: radial-gradient(ellipse at center, rgba(31,157,87,0) 40%, rgba(31,157,87,.45) 100%); }
+#fxRojo.on, #fxVerde.on { opacity: 1; transition: opacity .1s ease; }
+.tiembla { animation: tiembla .6s linear 1; }
+@keyframes tiembla { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-4px); } 30% { transform: translateX(4px); } 45% { transform: translateX(-3px); } 60% { transform: translateX(3px); } 80% { transform: translateX(-1px); } }
+body.sin-efectos .tiembla, body.sin-efectos .linea, body.sin-efectos .msg { animation: none; opacity: 1; }
+body.sin-efectos .medidor .mb div { transition: none; }
+
+/* ===== Resultado ===== */
+.resultado-cab { text-align: center; }
+.punt { font-size: 56px; font-weight: bold; color: var(--terra); margin: 4px 0; }
+.resumen-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.resumen-chips span { background: #fdf3e4; border: 1px solid #ecd6b3; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: bold; }
+.cuenta { background: #fdf3e4; border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.6; margin-top: 12px; text-align: left; }
+.revela { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.revela .foto { position: relative; width: 190px; height: 190px; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.revela .foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter 1.4s ease; }
+.revela .foto.rev img { filter: grayscale(1) contrast(1.15) blur(1px); }
+.revela .foto .vel { position: absolute; inset: 0; background: rgba(60,10,10,.55); color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: bold; font-size: 15px; padding: 10px; opacity: 0; transition: opacity 1.4s ease; }
+.revela .foto.rev .vel { opacity: 1; }
+.revela .txt { flex: 1 1 260px; font-size: 15px; line-height: 1.55; }
+.revela .txt b { color: var(--rojo); }
+.etapa { border: 2px solid var(--borde); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: #fffdf9; font-size: 14px; line-height: 1.55; }
+.etapa .eh { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+.etapa .eh b { font-size: 15px; color: var(--cafe); }
+.etq { font-size: 11px; font-weight: bold; padding: 3px 8px; border-radius: 8px; background: var(--oro); color: #3a2400; }
+.etapa .par { color: #7a4a00; } .etapa .era { color: #8a1f1f; } .etapa .sen { color: #124a2a; font-weight: bold; }
+.etapa .tuyo { margin-top: 6px; font-size: 12.5px; color: var(--suave); }
+.cierre-fam { border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.6; border: 2px solid; }
+.cierre-fam.v1 { background: #e4f6ea; border-color: #1f9d57; } .cierre-fam.v2 { background: #fff6e8; border-color: var(--oro); } .cierre-fam.v3 { background: #fff1e6; border-color: #e07a3a; } .cierre-fam.v4 { background: #fde7e5; border-color: #c62f2f; }
+.pend-ok { background: #e6f7ec; border-left: 5px solid #1e8a4c; padding: 12px 14px; border-radius: 6px; line-height: 1.6; font-size: 15px; }
+.pend-mal { background: #fdeceb; border-left: 5px solid #b42318; padding: 12px 14px; border-radius: 6px; line-height: 1.55; font-size: 14px; }
+.pend-mal div { margin-top: 6px; }
+canvas { max-width: 100%; width: 320px; border: 1px solid var(--borde); border-radius: 10px; display: block; margin: 10px auto; }
+table.tab { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+table.tab th, table.tab td { border: 1px solid var(--borde); padding: 6px 8px; text-align: left; vertical-align: top; line-height: 1.4; }
+table.tab th { background: #f6e8d4; color: var(--cafe); }
+.preguntas li, .oro li { margin-bottom: 10px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div id="fxRojo"></div><div id="fxVerde"></div>
+<div class="aviso">SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD – PERSONAJES, EMPRESA, CUENTAS Y DATOS FICTICIOS – NO SE GUARDA NI SE ENVÍA NINGÚN DATO</div>
+
+<!-- PORTADA -->
+<div class="pantalla activa" id="portada">
+  <div class="marco">
+    <div class="tarjeta portada-wrap">
+      <div class="hero">
+        <div class="cara"><img src="img/rosa.jpg" alt="Doña Rosa, 63 años"><span class="et">Doña Rosa · su mamá</span></div>
+        <div class="medio">💬</div>
+        <div class="cara v"><img src="img/valentina.jpg" alt="Valentina, la reclutadora"><span class="et">«Valentina» · reclutadora</span></div>
+      </div>
+      <div class="contenido">
+        <h1>Valentina no existe</h1>
+        <p class="sub">Ciberseguridad para Todos · Ejercicio individual · Siete días con Doña Rosa</p>
+        <p>Es <b>domingo</b>. Su mamá, <b>Doña Rosa</b> (63 años), lo recibe con una sonrisa enorme y el celular en la mano: una muchacha muy amable, <b>Valentina</b>, le ofreció un trabajito desde la casa. Ya hizo tres tareas y hasta le prometieron pagarle. Usted lee la conversación y algo no le cuadra. Durante <b>siete días</b> la acompañará: qué revisa, qué le dice y cómo lo dice cambiarán lo que ella hace con <b>su ahorro de $1.500.000</b>, el que guarda para llevar a sus nietos a Cartagena en enero.</p>
+
+        <div class="alcance">
+          <b>Alcance del ejercicio:</b> es una simulación 100 % local, una historia de ficción. Doña Rosa, Valentina, la empresa «ReseñaPlus Ejemplo», las cuentas, los números y los pagos son <b>inventados</b>; las dos caras son imágenes creadas con inteligencia artificial y no corresponden a personas reales. <b>No se mueve dinero real</b>, no se pide ningún dato real y el ejercicio <b>no enseña a estafar</b>: muestra las señales de alerta y cómo acompañar a una persona querida. Su nombre solo se usa para mostrarlo en su resultado. No se guarda ni se envía a ningún sitio.
+        </div>
+
+        <div class="efectos-aviso">
+          <b>🔊 Sonido y efectos:</b> las notas de voz de «Valentina» se escuchan con una voz sintética (siempre con transcripción en pantalla), y los pagos suenan y parpadean suavemente. Si prefiere una experiencia más tranquila, use los botones <b>Sonido</b> y <b>Efectos</b> de la barra superior.
+        </div>
+
+        <h2>Reglas</h2>
+        <ol class="reglas">
+          <li>La semana tiene <b>7 días</b> (domingo a sábado). Cada día usted ve el chat de su mamá con Valentina y toma <b>2 decisiones</b>: primero <b>qué revisa</b> (siempre con lo que está al alcance de una familia: el chat, los movimientos de mamá, internet o una llamada a un canal oficial) y luego <b>qué le dice o hace</b> con mamá. Son <b>14 decisiones</b>. No hay cronómetro.</li>
+          <li>En cada decisión verá <b>4 posibles respuestas</b>, mezcladas al azar. Elija la que usted daría. La decisión es definitiva.</li>
+          <li><b>Así se califica cada respuesta:</b>
+            <div class="chips"><span class="chip c-b">MEJOR RESPUESTA: +10</span><span class="chip c-a">ACEPTABLE: +5</span><span class="chip c-w">DÉBIL: 0</span><span class="chip c-d">PELIGROSA: −5</span></div>
+            En cada decisión hay <b>una sola respuesta de cada tipo</b>. Al elegir verá enseguida qué tipo era y por qué. El máximo es <b>140 puntos</b> y el mínimo que se muestra es 0.
+          </li>
+          <li><b>Lo que usted diga cambia a Doña Rosa.</b> A la izquierda verá dos medidores: su <b>confianza en Valentina</b> y su <b>cercanía con usted</b>, además de su <b>ahorro</b>. Regañarla, humillarla o actuar a sus espaldas puede alejarla de usted y empujarla hacia Valentina; hablarle con respeto y con datos la protege. <b>Los medidores y el ahorro no suman ni restan puntos</b>: solo ilustran las consecuencias. Lo que puntúa son las 14 respuestas.</li>
+          <li>La mejor respuesta <b>no siempre es la más dura</b>. A veces lo difícil es acompañar sin quitarle a mamá el control de su vida.</li>
+          <li>Al final conocerá <b>quién era Valentina</b>, cómo se fue armando la estafa día por día, cuánto conservó su mamá, su puntaje y una <b>imagen con su nombre y resultado</b>.</li>
+          <li><b>Para acreditar su participación:</b> responda las 5 preguntas de reflexión en el <b>grupo de WhatsApp del curso</b>, adjuntando la imagen de su puntaje.</li>
+        </ol>
+
+        <label for="nombre">Escriba su nombre completo</label>
+        <input type="text" id="nombre" maxlength="40" placeholder="Ej.: María Pérez" autocomplete="off">
+        <div id="error"></div>
+        <button class="grande" id="btnComenzar">Empezar la semana</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JUEGO -->
+<div class="pantalla" id="juego">
+  <div class="barra">
+    <div>Participante: <b id="barraNombre"></b></div>
+    <div id="barraDia">Domingo</div>
+    <div>💰 Ahorro de mamá: <b id="barraAhorro">$1.500.000</b></div>
+    <div>Puntos: <b id="barraPuntos">0</b></div>
+    <div><button id="btnSonido">🔊 Sonido: sí</button> <button id="btnEfectos">✨ Efectos: sí</button></div>
+  </div>
+  <div class="cuerpo">
+    <div class="col-mama">
+      <div class="panel">
+        <div class="mama-cab">
+          <div class="avatar"><img src="img/rosa.jpg" alt="Doña Rosa"><span class="mood" id="mood">🙂</span></div>
+          <div><div class="nm">Doña Rosa</div><div class="ds">63 años · Bogotá · pensionada</div><div class="mt" id="moodTxt">Confiada</div></div>
+        </div>
+        <div class="medidor m-conf"><div class="ml"><span>Confianza en Valentina</span><span id="vConf">55 %</span></div><div class="mb"><div id="bConf"></div></div><div class="mn">Cuanto más alta, más cerca está de caer.</div></div>
+        <div class="medidor m-cerc"><div class="ml"><span>Cercanía con usted</span><span id="vCerc">60 %</span></div><div class="mb"><div id="bCerc"></div></div><div class="mn">Cuanto más alta, más le cuenta y le hace caso.</div></div>
+        <div class="ahorro-box"><div class="al">💰 Ahorro de mamá</div><div class="ahorro" id="ahorro">$1.500.000</div><div class="an">Para el viaje con sus nietos</div></div>
+        <div class="nota-mama">Los medidores y el ahorro <b>no suman ni restan puntos</b>: ilustran las consecuencias de lo que usted diga y haga.</div>
+      </div>
+      <div class="panel">
+        <h4>📓 Cuaderno de pistas</h4>
+        <ul class="cuaderno" id="cuaderno"></ul>
+        <div class="vacio" id="cuadVacio">Aquí se irá anotando lo que usted descubra.</div>
+      </div>
+    </div>
+    <div class="col-escena">
+      <div class="tarjeta" id="escena" style="margin-top:0">
+        <div class="escena-cab"><div class="et" id="escEt">Día 1</div><div class="tt" id="escTit"></div></div>
+        <div class="relato" id="relato"></div>
+        <div class="tel-wrap" id="telWrap" style="display:none">
+          <div class="tel"><div class="isla"></div>
+            <div class="tel-pant">
+              <div class="tel-cab"><div class="tav" id="telAv">V</div><div><div class="tn" id="telNom"></div><div class="ts" id="telSub"></div></div></div>
+              <div class="tel-cuerpo" id="telCuerpo"></div>
+              <div class="tel-pie">Así ve usted el celular de Doña Rosa</div>
+            </div>
+          </div>
+        </div>
+        <button class="saltar" id="btnSaltar">Saltar el relato ▸</button>
+        <div id="decBox" style="display:none">
+          <div class="dec-tit" id="decTit"></div>
+          <div class="preg" id="decPreg"></div>
+          <div id="opciones"></div>
+          <div id="resBox"></div>
+          <div class="zona" id="zonaSig"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="pantalla" id="final">
+  <div class="marco">
+    <div class="tarjeta resultado-cab">
+      <h2 id="resTitulo"></h2>
+      <p class="sub">Participante: <b id="resNombre"></b></p>
+      <div class="punt" id="resPuntos"></div>
+      <p id="resDetalle"></p>
+      <div class="resumen-chips" id="resChips"></div>
+      <div class="cuenta" id="resCuenta"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Valentina no existe</h2>
+      <div class="revela">
+        <div class="foto" id="fotoV"><img src="img/valentina.jpg" alt="Valentina"><div class="vel">Esta persona no existe</div></div>
+        <div class="txt" id="revTxt"></div>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Cómo terminó la semana</h2>
+      <div class="cierre-fam" id="cierreFam"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>La estafa por dentro, día por día</h2>
+      <p class="sub">Así se fue armando el engaño y qué señal permitía reconocerlo en cada etapa.</p>
+      <div id="etapas"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Lo que habría pasado con sus decisiones</h2>
+      <div id="pendiente"></div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su imagen de puntaje</h2>
+      <canvas id="lienzo" width="1080" height="1350"></canvas>
+      <div style="text-align:center">
+        <button class="b5" id="btnDescargar">Descargar imagen de mi puntaje</button>
+        <p class="sub" style="font-size:13px">Si el botón no descarga la imagen en su celular, mantenga presionada la imagen y guárdela, o tome una captura de pantalla.</p>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Su semana, decisión por decisión</h2>
+      <table class="tab" id="tabla"></table>
+    </div>
+
+    <div class="tarjeta">
+      <h2>5 reglas de oro frente a las ofertas «de trabajo» y de inversión</h2>
+      <ol class="oro">
+        <li><b>Un pago pequeño no prueba nada.</b> Puede ser el anzuelo para pedir una suma mayor.</li>
+        <li><b>Nunca se paga para cobrar:</b> ni depósito, ni garantía, ni impuesto, ni multa, ni seguro. Una multa la impone una autoridad con una notificación formal, y ni las multas ni los impuestos legales se pagan a la cuenta de una persona.</li>
+        <li><b>Verifique antes de entregar datos o dinero:</b> una empresa real está inscrita (RUES), tiene contrato, NIT y cuenta a su nombre. Y una inversión no vigilada por la Superfinanciera no debe recibir su dinero.</li>
+        <li><b>La urgencia es la señal.</b> Pida tiempo y consulte con alguien de confianza. «Solo hoy» y «se cierra el cupo» son parte del guion.</li>
+        <li><b>Un código de verificación no se entrega, venga de quien venga.</b> El mensaje es verdadero (lo envía el banco o la aplicación), pero llega porque alguien está intentando usar su cuenta; entregarlo es darle la llave. Si lo recibió sin haberlo pedido, alguien más lo está intentando. Acompañe sin culpar, reúnan pruebas, avisen al banco y denuncien (CAI Virtual de la Policía).</li>
+      </ol>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Para pensar</h2>
+      <ol class="preguntas" id="preguntas"></ol>
+      <div class="wa">
+        <b>Responde a estas preguntas en el grupo de WhatsApp adjuntando esta imagen de tu puntaje para acreditar tu participación en el ejercicio.</b>
+      </div>
+      <div style="text-align:center">
+        <button class="b4" id="btnCopiar">Copiar las preguntas</button>
+        <span id="copiado" class="sub" style="font-size:13px"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIGURACIÓN (puede editarse sin tocar el resto) ===== */
+var TITULO_CURSO = "Ciberseguridad para Todos";
+var NOMBRE_EJERCICIO = "Valentina no existe";
+var DEMORA_LINEA = 1700;   /* ms entre las líneas del relato */
+var DEMORA_MSG = 1250;     /* ms entre los mensajes del chat */
+var AHORRO_INICIAL = 1500000;
+var PUNTOS = { b: 10, a: 5, w: 0, d: -5 };
+var ETIQUETA = { b: "MEJOR RESPUESTA", a: "ACEPTABLE", w: "DÉBIL", d: "PELIGROSA" };
+var PREGUNTAS = [
+  "¿Qué señal de alerta de las que vio en la semana de Doña Rosa le parece más difícil de reconocer en la vida real, y por qué?",
+  "¿Alguna de sus respuestas a mamá aumentó su confianza en Valentina o la alejó de usted? ¿Qué le diría hoy de otra manera?",
+  "¿Ha recibido usted alguna oferta de empleo o de inversión por mensaje (un pago pequeño, un grupo, un plazo urgente)? ¿Cómo la verificó, o cómo la verificaría hoy?",
+  "¿Alguna vez le ha llegado un código de verificación que usted no pidió? ¿Qué hizo y qué haría ahora que sabe que lo envía una fuente real, pero porque alguien más está intentando usar su cuenta?",
+  "Si usted o alguien cercano cayera en una estafa, ¿a quién avisaría primero y en cuántas horas? ¿Conoce hoy los canales de reporte de su banco y de la Policía?"
+];
+
+/* ===== ESTADO ===== */
+var st = null, ahM = AHORRO_INICIAL;
+function nuevoEstado() { return { conf: 55, cerc: 60, ahorro: AHORRO_INICIAL, dep60: false, dep400: 0, dep350: 0, oculta: false, fuerza400: false }; }
+function cl(n) { return Math.max(0, Math.min(100, n)); }
+function fmt(n) { return "$" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+function sale(monto, txt) { return { tipo: "sale", monto: monto, txt: txt }; }
+function pagar350() { if (!st.dep350) { st.dep350 = (st.dep400 > 0) ? 350000 : 120000; st.ahorro -= st.dep350; return sale(st.dep350, "Mamá transfirió " + fmt(st.dep350) + " a la cuenta que indicó Valentina."); } return null; }
+
+/* ===== ESCENAS (todo ficticio)
+   relato: líneas (texto o {m:"diálogo"}) | tel: chat de mamá | v(st): variante tras ini(st)
+   revisar / acciones: 4 opciones (b, a, w, d) con ef {c: confianza, r: cercanía} y fn(st) -> evento
+   REGLAS DE REDACCIÓN:
+   1) Toda pista de «revisar» debe salir de lo que está AL ALCANCE de una familia: el chat, los movimientos que muestra la app
+      de mamá (el banco puede ocultar parte del nombre), búsquedas en Internet o una llamada a un canal oficial. Nunca se exige
+      conocer datos reservados del titular de una cuenta.
+   2) Los códigos de verificación son LEGÍTIMOS (los envía de verdad el banco o la aplicación): la estafa no los falsifica, hace
+      que la persona los entregue. Nunca se plantea «revisar quién lo envía» como pista. ===== */
+var escenas = [
+
+ /* ---------- DÍA 1 ---------- */
+ { dia: "Domingo", hora: "6:40 p. m.", titulo: "Mamá tiene una noticia",
+   etapa: "El gancho", parecia: "Una oferta amable y fácil: trabajo desde la casa, pago diario y sin experiencia.",
+   era: "Un contacto frío con una foto robada, una empresa que no existe y una tarea (calificar con 5 estrellas) que ya es engañosa.",
+   senal: "Empleo que llega solo, pago diario sin contrato, «calificar con 5 estrellas» y cupos limitados.",
+   relato: ["Es domingo por la tarde. Usted llega a la casa de su mamá, Doña Rosa, con el almuerzo de todos los domingos.",
+     { m: "¡Mijo, mire! Me salió un trabajito desde la casa, calificando productos. Una muchacha muy querida me escribió el viernes. Ya hice tres tareas y todo." },
+     "Doña Rosa tiene 63 años, una pensión justa y $1.500.000 ahorrados para llevar a sus nietos a Cartagena en enero.",
+     "Le pasa el celular para que usted lea la conversación. Algo no le cuadra."],
+   tel: { nom: "Valentina · ReseñaPlus", sub: "en línea", av: "V", msgs: [
+     { de: "V", t: "Buenas tardes, Doña Rosa 🌸 Soy Valentina, de ReseñaPlus Ejemplo. Qué bueno que se animó a trabajar con nosotros." },
+     { de: "V", t: "Su tarea de hoy: calificar 5 productos con 5 estrellas y enviarme las capturas. Se pagan $30.000 diarios, directo a su cuenta 💵" },
+     { de: "R", t: "Ya las hice, mija. ¿Cuándo me pagan?" },
+     { de: "V", voz: "Doña Rosa, qué eficiente es usted. Mañana mismo le hago su primera transferencia. Va a ver que esto es muy serio.", dur: "0:09" },
+     { de: "V", t: "Hoy hay 3 cupos para el equipo premium. Pero eso se lo cuento mañana 😉" }] },
+   preg1: "¿Qué revisa primero, con permiso de mamá?",
+   revisar: [
+    { c: "b", t: "🔎 Buscar con mamá «ReseñaPlus Ejemplo» en el registro oficial de empresas (RUES) y en Internet", ef: { c: -8, r: 5 },
+      ev: "En el registro oficial no aparece ninguna empresa con ese nombre. En Internet solo hay una página creada hace 6 días, sin dirección ni NIT, con «reseñas» que repiten las mismas frases.",
+      why: "Toda empresa que contrata personas está inscrita y tiene NIT, dirección y contrato. Si no aparece en el registro, no es un empleador. Además, pedir que califiquen productos con 5 estrellas ya es una práctica engañosa: son reseñas falsas." },
+    { c: "a", t: "🖼️ Buscar con mamá la foto de perfil de Valentina en Internet, a ver si aparece en otras cuentas", ef: { c: -5, r: 3 },
+      ev: "La misma foto aparece en otras tres cuentas con nombres distintos (Laura, Daniela y Sara) que ofrecen «empleos» e «inversiones» diferentes.",
+      why: "Es una pista fuerte: la persona de la foto no es quien dice ser. Pero no prueba por sí sola que la empresa no exista; el registro oficial lo confirma." },
+    { c: "w", t: "💬 Pedirle a Valentina, por el mismo chat, que confirme que la oferta es seria y que la empresa existe", ef: { c: 3, r: 0 },
+      ev: "Valentina responde en segundos: «¡Claro que sí, Doña Rosa! Mire las ganancias de mis compañeras» y manda una imagen con cifras. Nadie verificable da la cara.",
+      why: "Preguntarle a quien podría estar engañando si está engañando no sirve: siempre dirá que no. Hay que mirar fuera del chat." },
+    { c: "d", t: "📱 Tomar el celular de mamá sin avisarle, borrar el chat y bloquear a Valentina para protegerla", ef: { c: 10, r: -25 },
+      ev: "Mamá se da cuenta enseguida: «¿Qué hace con mi celular? ¡Me trata como a una niña!». Recupera la conversación y, desde esa tarde, usted ya no es la persona a la que le cuenta las cosas.",
+      why: "Actuar a espaldas de una persona la humilla y la aleja: lo más probable es que siga con la estafa y se la oculte. Se actúa con su permiso y a su lado." }],
+   preg2: "¿Qué le dice a mamá?",
+   acciones: [
+    { c: "b", t: "Contarle con calma lo que encontró, sin regañarla, y pedirle que no mande dinero sin consultarle", ef: { c: -20, r: 12 },
+      out: "Mamá se queda callada, mira la pantalla y dice despacito: «Ay, mijo… yo pensé que era buena gente». Le aprieta la mano. «Está bien: no mando nada sin contarle».",
+      why: "Decirle lo que encontró, con respeto, mantiene su confianza en usted y le da una regla concreta y fácil de cumplir: no mandar dinero sin consultarle." },
+    { c: "a", t: "Pedirle que desconfíe y que no dé dinero, sin mostrarle todavía lo que usted encontró en la búsqueda", ef: { c: -5, r: 0 },
+      out: "Mamá asiente, un poco ofendida: «Bueno, mijo, pero ella se ve muy amable».",
+      why: "Una advertencia sin pruebas se olvida pronto frente a alguien amable y atento.", cons: "Mamá siguió sin ver las pruebas de que Valentina no era quien decía ser." },
+    { c: "w", t: "Decirle «Tenga cuidado, mamá» y dejar que ella decida sola cómo sigue con el trabajito esta semana", ef: { c: 5, r: 0 },
+      out: "Mamá sonríe, aliviada: «Tranquilo, mijo, yo sé lo que hago».",
+      why: "Una frase general, sin información ni acompañamiento, no cambia la decisión de nadie.", cons: "Mamá siguió confiando en Valentina sin ninguna información nueva." },
+    { c: "d", t: "Decirle «Mamá, eso es una estafa, ¿cómo se le ocurre?» para que reaccione y lo piense de una vez", ef: { c: 14, r: -20 },
+      out: "Mamá se pone roja: «¡No me trate de tonta!». Guarda el celular y cambia de tema. Desde ahora, lo que haga con Valentina lo hará a escondidas.",
+      why: "Avergonzar a una persona engañada la lleva a defender la estafa y a ocultarla. Lo que ayuda es el trato respetuoso.", cons: "Mamá quedó a la defensiva y empezó a ocultarle lo que hace con Valentina." }]
+ },
+
+ /* ---------- DÍA 2 ---------- */
+ { dia: "Lunes", hora: "7:20 p. m.", titulo: "El primer pago",
+   etapa: "La prueba pequeña", parecia: "Un pago real de $12.000 que demuestra que «sí pagan».",
+   era: "Un anzuelo: se paga poco, desde la cuenta de una persona cualquiera, para ganar confianza antes de pedir dinero.",
+   senal: "Pagos que no vienen de una empresa, sin soporte, justo antes de una invitación o de una petición.",
+   ini: function (s) { s.conf = cl(s.conf + 10); s.ahorro += 12000; },
+   relato: ["Es lunes por la noche. Mamá lo llama, esta vez mucho más emocionada que ayer.",
+     { m: "¡Mijo, me pagaron! Doce mil pesos, ¡ya llegaron! Mire cómo suena ese mensaje del banco." },
+     "Valentina ya le escribió y le mandó una nota de voz. Además la invitó a un grupo con «las demás compañeras».",
+     "Usted mira el celular de mamá: el pago es real. Y eso, justamente, es lo que lo inquieta."],
+   tel: { nom: "Valentina · ReseñaPlus", sub: "en línea", av: "V", msgs: [
+     { tipo: "pago", t: "Banco Ejemplo · Transferencia recibida", monto: "+$12.000", de: "De: Jhon A. R. (persona natural)", anim: true },
+     { de: "V", voz: "¡Felicitaciones, Doña Rosa! Ya ve que esto sí paga. Mañana la meto al grupo de las compañeras. ¡Va a conocer gente muy bonita!", dur: "0:11" },
+     { de: "V", t: "Le dejo el enlace al grupo: equipo-resenaplus.example/rosa 🌟" },
+     { de: "R", t: "Gracias, mija, qué amable 🥰" },
+     { tipo: "sis", t: "Valentina añadió a Rosa al grupo «Equipo ReseñaPlus 🌟»" }] },
+   preg1: "¿Qué revisa primero, con permiso de mamá?",
+   revisar: [
+    { c: "b", t: "🏦 Abrir con mamá el movimiento de los $12.000 en la app del banco y leer qué dice del remitente", ef: { c: -10, r: 6 },
+      ev: "El movimiento muestra «Jhon A. R.». Según el banco, el nombre puede salir completo o con parte oculta, pero basta para ver que es el nombre de una persona y no el de una empresa. Una empresa que contrata paga con su razón social y entrega comprobantes.",
+      why: "Un pago de una persona cualquiera no es un salario: es una «prueba pequeña» hecha a propósito para ganar confianza. Es real, pero es el anzuelo. Y se ve con lo que muestra la propia app de mamá, sin pedirle datos reservados a nadie." },
+    { c: "a", t: "📄 Pedirle a Valentina, por el chat, un contrato y los datos de la empresa (NIT y dirección) por escrito", ef: { c: -5, r: 2 },
+      ev: "Valentina responde: «No hace falta, esto es por pura confianza». Envía un «certificado» con errores de ortografía y sin ningún NIT que se pueda comprobar.",
+      why: "Es una buena exigencia y la respuesta es reveladora, pero conviene complementarla con el origen real del pago, que es lo que más pesa." },
+    { c: "w", t: "🎉 Leer con mamá los mensajes de Valentina y juzgar por lo amable y entusiasta que es si se puede confiar", ef: { c: 6, r: 0 },
+      ev: "Valentina es muy cálida, usa muchos emojis y felicita a mamá. Usted se queda con buena impresión, pero esa impresión no dice nada sobre si la empresa existe ni de dónde viene el pago.",
+      why: "La simpatía de quien escribe es justo lo que busca el engaño: confiar por lo amable que parece alguien es dejarse llevar por el guion. Se verifica con datos (el banco y el registro de empresas), no con la impresión." },
+    { c: "d", t: "💵 Hacer usted también una tarea desde su propio celular «solo para ver cuánto pagan» de verdad", ef: { c: 8, r: 0 },
+      ev: "Valentina le responde a usted con mucho entusiasmo y le envía el enlace del grupo. Su número ya quedó en la lista de contactos de la red.",
+      why: "Seguirles la corriente «para investigar» los alimenta con otro nombre y otro número. La investigación se hace fuera del chat." }],
+   preg2: "¿Qué le dice a mamá?",
+   acciones: [
+    { c: "b", t: "Explicarle que ese pago es la «prueba» para ganarse su confianza y pedirle que no ponga dinero", ef: { c: -22, r: 10 },
+      out: "Mamá mira el mensaje del banco otra vez, ahora con otros ojos: «Entonces… ¿me pagaron para que confiara?». Se queda pensativa y decide no entrar al grupo todavía.",
+      why: "Entender el mecanismo (el pago pequeño es un anzuelo) protege mejor que cualquier prohibición, y no hace sentir tonta a nadie." },
+    { c: "a", t: "Pedirle que no entre al grupo y que le consulte antes de hacer cualquier otra cosa con Valentina", ef: { c: -8, r: 2 },
+      out: "Mamá acepta, aunque con pereza: «Bueno, mijo, solo por esta semana».",
+      why: "Es una buena regla, pero sin explicar por qué el pago es un anzuelo, dura poco.", cons: "Mamá siguió sin entender que el pago pequeño era un anzuelo." },
+    { c: "w", t: "Alegrarse con ella y decirle que vaya viendo cómo le va a ir con el trabajo en los próximos días", ef: { c: 10, r: 0 },
+      out: "Mamá se ilumina: «Ya ve, mijo, hay gente buena en el mundo».",
+      why: "Confirmar su ilusión sin criterio hace que la confianza en Valentina suba justo cuando va a llegar la petición de dinero.", cons: "La confianza de mamá en Valentina subió justo antes de la primera petición de dinero." },
+    { c: "d", t: "Decirle que bloquee a Valentina ya mismo porque «eso no es normal», sin explicarle por qué", ef: { c: 10, r: -12 },
+      out: "Mamá se asusta y se molesta: «¡Pero si me pagó!». Se queda con la sensación de que usted no la entiende.",
+      why: "Una orden tajante, sin explicación, se siente como falta de respeto y lleva a la persona a hacer lo contrario.", cons: "Mamá sintió que no la escuchaba y se acercó más a Valentina." }]
+ },
+
+ /* ---------- DÍA 3 ---------- */
+ { dia: "Martes", hora: "9:10 a. m.", titulo: "El cupo premium",
+   etapa: "El depósito de «garantía»", parecia: "Un trámite pequeño y reembolsable para activar tareas mejor pagas.",
+   era: "El primer dinero que mamá entrega: poco, a una cuenta personal, con la promesa de devolverlo de inmediato con ganancia.",
+   senal: "Pagar para poder trabajar o cobrar, nombres de personas distintas en cada pago y ganancias del 50 % en una hora.",
+   ini: function (s) { s.oculta = s.cerc < 40; if (s.oculta && s.conf >= 35) { s.dep60 = true; s.ahorro -= 60000; } },
+   v: function (s) {
+     var ch = [
+       { de: "V", t: "Doña Rosa, para activar el equipo premium necesito su cupo de garantía: $60.000 🔓" },
+       { de: "V", t: "Consigne a la cuenta de Marcela T., nuestra tesorera: 000-000000-00 (Banco Ejemplo)" },
+       { de: "V", t: "Hoy mismo se lo devolvemos con $30.000 de ganancia 💰 Solo hoy, Doña Rosa." }];
+     if (!s.oculta) {
+       ch.push({ de: "R", t: "Déjeme pensarlo, mija. Voy a hablar con mi hijo." });
+       return { relato: ["Es martes, a media mañana. Mamá lo llama desde la cocina, con la voz baja.",
+         { m: "Mijo, Valentina me ofreció un «cupo premium». Pongo $60.000 de garantía y hoy mismo me devuelven $90.000. Usted qué cree… ¿lo hago?" },
+         "En el chat, Valentina ya le dio la cuenta donde debe consignar.",
+         "Mamá espera su respuesta antes de tocar la aplicación del banco."],
+         tel: { nom: "Valentina · ReseñaPlus", sub: "en línea", av: "V", msgs: ch } };
+     }
+     if (s.dep60) {
+       ch.push({ de: "R", t: "Listo, mija, ya le mandé." });
+       ch.push({ tipo: "cargo", t: "Banco Ejemplo · Transferencia enviada", monto: "−$60.000", de: "A: Marcela T.", anim: true });
+       return { relato: ["Es martes, a media mañana. Usted llama a mamá y ella contesta con evasivas: «Todo bien, mijo, todo bien».",
+         "Algo en su voz no suena como siempre. Pasa por su casa y la encuentra distraída; el celular está sobre la mesa, con un aviso del banco sin cerrar.",
+         "Mamá no le contó nada de la oferta. Usted lo ve en la pantalla: acaba de hacer una transferencia.",
+         "«Transferencia enviada: −$60.000». Mamá evita mirarlo a los ojos."],
+         tel: { nom: "Valentina · ReseñaPlus", sub: "en línea", av: "V", msgs: ch } };
+     }
+     ch.push({ de: "R", t: "Déjeme pensarlo, mija." });
+     return { relato: ["Es martes, a media mañana. Usted llama a mamá y ella contesta con evasivas: «Todo bien, mijo, todo bien».",
+       "Algo en su voz no suena como siempre. Pasa por su casa y la encuentra distraída, con el celular boca abajo sobre la mesa.",
+       "Mamá no le cuenta nada, pero el chat de Valentina sigue abierto y usted alcanza a leerlo.",
+       "Le piden $60.000, y mamá todavía no ha decidido. Usted tiene una oportunidad."],
+       tel: { nom: "Valentina · ReseñaPlus", sub: "en línea", av: "V", msgs: ch } };
+   },
+   preg1: "¿Qué revisa primero, con permiso de mamá?",
+   revisar: [
+    { c: "b", t: "🏦 Leer con mamá el nombre que da Valentina para consignar y compararlo con el del pago del lunes", ef: { c: -10, r: 5 },
+      ev: "En el chat, Valentina misma escribe que se consigne a «Marcela T., nuestra tesorera», una persona distinta de «Jhon A. R.», que pagó el lunes. No hace falta pedirle nada al banco: basta con lo que ella escribe y con lo que muestra el movimiento de mamá. Cada pago y cada cobro pasan por una persona diferente: no hay ninguna empresa.",
+      why: "Las empresas reales reciben y pagan desde una cuenta a nombre de su razón social. Que cada movimiento pase por una persona distinta es señal de cuentas «prestadas» para mover dinero. Y esa pista está al alcance de cualquier familia: sale del chat y de los movimientos de mamá." },
+    { c: "a", t: "🧮 Hacer con mamá la cuenta de la promesa: poner $60.000 para recibir $90.000 en una sola hora", ef: { c: -8, r: 3 },
+      ev: "Ganar el 50 % en una hora no existe en ningún negocio legal. Quien promete ganancias altísimas y rápidas casi siempre está cometiendo un fraude o una captación ilegal.",
+      why: "Es una señal clásica: ninguna actividad legal rinde así. Pero conviene mirar también quién recibe el dinero, que es la pista más concreta." },
+    { c: "w", t: "🤝 Preguntarle a Valentina si el depósito se devuelve y pedirle que lo ponga por escrito en el chat", ef: { c: 4, r: 0 },
+      ev: "Valentina dice: «Claro, es de garantía», pero se niega a ponerlo por escrito: «Es por confianza, Doña Rosa».",
+      why: "Pedirlo por escrito es razonable, y su negativa es una señal. Pero otra vez se pregunta a quien podría estar engañando, en su propio chat." },
+    { c: "d", t: "⚡ Probar con dinero real: que mamá deposite los $60.000 y ver si de verdad se los devuelven", ef: { c: 20, r: 0 },
+      fn: function (s) { if (!s.dep60) { s.dep60 = true; s.ahorro -= 60000; return sale(60000, "Mamá transfirió $60.000 a Marcela T. «para probar»."); } return null; },
+      ev: "Mamá transfiere. Una hora después le devuelven $90.000 y salta de emoción. Usted acaba de abrirle la puerta a una petición más grande.",
+      why: "«Probar con poco» es justo lo que busca la estafa: devuelven lo pequeño para que usted crea y ponga lo grande." }],
+   preg2: "¿Qué le dice a mamá?",
+   acciones: [
+    { c: "b", t: "Pedirle que no haga el depósito y proponerle pedirle a Valentina que primero le deje retirar algo", ef: { c: -18, r: 10 },
+      out: "Mamá respira: «Ah, bueno. No lo hago hoy y vemos cómo responde». Guarda el celular y le toma la mano.",
+      why: "Cuando se le da una prueba concreta (pedir retirar antes de poner más) y se la acompaña, la persona decide sola y se queda con el control de la situación." },
+    { c: "a", t: "Pedirle que no haga el depósito por ahora y que mañana lo conversen con más calma y con la cabeza fría", ef: { c: -6, r: 2 },
+      out: "Mamá acepta, aunque insiste: «Es que me da miedo perder el cupo».",
+      why: "Frena hoy, pero la ilusión de «perder el cupo» queda viva.", cons: "Mamá siguió preocupada por «perder el cupo» y la ilusión quedó viva." },
+    { c: "w", t: "Decirle que haga el depósito pequeño, que $60.000 no la quiebran, y que luego vean cómo sigue", ef: { c: 18, r: 0 },
+      out: "Mamá sonríe aliviada y toma el celular: «Tiene razón, es poquito».",
+      why: "Decirle que «es poquito» ayuda al engaño: así empieza el camino de los depósitos cada vez más grandes.", cons: "Mamá aprendió que «con poquito» no se pierde nada, justo lo que busca la estafa." },
+    { c: "d", t: "Decirle «Haga lo que quiera, mamá, yo ya le dije lo que pienso» y cambiar de tema para no discutir", ef: { c: 10, r: -18 },
+      out: "Mamá se queda mirándolo en silencio. Esa tarde se va a la sala a solas con el celular.",
+      why: "Retirar el apoyo por enojo deja a la persona sola con quien la engaña.", cons: "Mamá se sintió abandonada y siguió sola con Valentina." }],
+   fin: function (s) {
+     if (s.dep60) { return null; }
+     if (!s.oculta && s.conf >= 55) { s.dep60 = true; s.ahorro -= 60000; return sale(60000, "Esa tarde, a pesar de todo, mamá hizo la transferencia de $60.000 a Marcela T."); }
+     return { tipo: "ok", txt: "Mamá decidió esperar y no hizo la transferencia. Sus $1.500.000 siguen a salvo." };
+   }
+ },
+
+ /* ---------- DÍA 4 ---------- */
+ { dia: "Miércoles", hora: "11:00 a. m.", titulo: "El pago que sí llegó",
+   etapa: "La prueba social", parecia: "Un grupo lleno de compañeras felices que ya cobraron, y un pago que sí llegó.",
+   era: "Un grupo de cuentas recién creadas que aplauden; el pago devuelto es el anzuelo para pedir una suma mayor.",
+   senal: "Testimonios idénticos, cuentas nuevas y una petición mayor justo después de un pago.",
+   ini: function (s) { if (s.dep60) { s.ahorro += 90000; s.conf = cl(s.conf + 20); } else { s.conf = cl(s.conf + 8); } },
+   v: function (s) {
+     var grupo = [
+       { de: "Camila R.", t: "¡Chicas! Ya retiré $400.000 de mi nivel 2 🙌🙌" },
+       { de: "Luisa M.", t: "Yo $350.000. Gracias Valentina, cambió mi diciembre 🙏" },
+       { de: "V", t: "Doña Rosa, usted ya está lista para el NIVEL 2: deposita $400.000 y en 2 horas recibe $600.000 💎" },
+       { de: "V", t: "Solo hay 3 cupos. Cierra a las 8:00 p. m. de mañana." },
+       { de: "R", t: "Ay, qué bonito, mijas. Déjenme pensar 🥹" }];
+     if (s.dep60) {
+       return { relato: ["Es miércoles, casi mediodía. Mamá lo llama a gritos de alegría.",
+         { m: "¡Mijo, me devolvieron los $60.000 y me dieron $30.000 de ganancia! ¡Ya ve que sí es de verdad!" },
+         "Valentina ya le escribió otra vez, y esta vez el mensaje es más largo… y mucho más grande.",
+         "En el grupo aparece el NIVEL 2 con una cuenta regresiva. Esta vez piden $400.000."],
+         tel: { nom: "Equipo ReseñaPlus 🌟 (14)", sub: "Valentina, Camila R., Luisa M., Rosa y 10 más", av: "G",
+           msgs: [{ tipo: "pago", t: "Banco Ejemplo · Transferencia recibida", monto: "+$90.000", de: "De: Marcela T. (persona natural)", anim: true }, { tipo: "sis", t: "Hoy: ganancias del equipo" }].concat(grupo) } };
+     }
+     return { relato: ["Es miércoles al mediodía. Mamá lo llama más tranquila, pero con una duda.",
+       { m: "Mijo, Valentina insiste. Me ofreció un bono de $15.000 «por ser nueva». Me dice que sin poner un peso ya estoy ganando." },
+       "Valentina ya le escribió otra vez, con un mensaje más largo y más grande.",
+       "En el grupo aparece el NIVEL 2 con una cuenta regresiva. Esta vez piden $400.000."],
+       tel: { nom: "Equipo ReseñaPlus 🌟 (14)", sub: "Valentina, Camila R., Luisa M., Rosa y 10 más", av: "G",
+         msgs: [{ tipo: "gana", t: "Bono de bienvenida · se libera al activar el nivel 2", monto: "$15.000" }, { tipo: "sis", t: "Hoy: ganancias del equipo" }].concat(grupo) } };
+   },
+   preg1: "¿Qué revisa primero, con permiso de mamá?",
+   revisar: [
+    { c: "b", t: "🏦 Mirar con mamá en la app del banco los pagos recibidos y cuándo llegaron frente a lo que Valentina pidió", ef: { c: -10, r: 5 },
+      ev: "Los pagos que mamá ha recibido vienen de nombres de personas (no de una empresa) y llegaron minutos antes de que Valentina pidiera algo más. Una empresa real paga desde su propia cuenta, en fechas fijas y con soporte.",
+      why: "Los pagos que llegan justo antes de una nueva petición no son salario: son parte del guion. Es la pista más concreta de las que usted tiene, y sale de los propios movimientos de mamá y del chat." },
+    { c: "a", t: "👥 Revisar con mamá cuándo se crearon los perfiles de las otras «compañeras» del grupo y qué fotos usan en ellos", ef: { c: -6, r: 3 },
+      ev: "Casi todas las cuentas se crearon hace menos de una semana, tienen fotos genéricas y repiten las mismas frases de agradecimiento a Valentina.",
+      why: "Un grupo de cuentas nuevas que se aplauden es «prueba social» fabricada. Es una buena pista, aunque los pagos dicen más." },
+    { c: "w", t: "📱 Preguntarle por privado a una compañera del grupo si de verdad ha cobrado ese dinero de Valentina", ef: { c: 4, r: 0 },
+      ev: "Camila R. responde en segundos: «¡Claro! Anímese, yo ya cobré $400.000». Su cuenta tiene tres días y la misma foto en dos perfiles.",
+      why: "Preguntarle a quien forma parte del grupo es preguntarle al propio guion: siempre responderá que sí." },
+    { c: "d", t: "😡 Escribirle a Valentina para decirle que es una estafadora y que la va a denunciar ante la Policía", ef: { c: 6, r: 0 },
+      ev: "Valentina borra los mensajes, cambia de número y saca a mamá del grupo. Se perdieron las pruebas que habrían servido para denunciar.",
+      why: "Avisarle al estafador que lo descubrieron lo hace desaparecer con las pruebas. Primero se guardan las evidencias; después se denuncia." }],
+   preg2: "¿Qué hace usted?",
+   acciones: [
+    { c: "b", t: "Pedirle a mamá que no deposite, guardar capturas del chat y del grupo y avisar al banco de los pagos", ef: { c: -20, r: 8 },
+      out: "Mamá guarda las capturas con usted, algo temblorosa. Llaman juntos al banco; el asesor anota los pagos y recomienda no mandar más dinero.",
+      why: "Las capturas son las pruebas que después permiten denunciar, y avisar al banco temprano puede evitar pérdidas." },
+    { c: "a", t: "Pedirle a mamá que no deposite y que mañana vean juntos qué hacer con el chat y con el grupo", ef: { c: -6, r: 2 },
+      out: "Mamá acepta, pero no guarda nada ni habla con el banco: «Mañana lo vemos, mijo».",
+      why: "Frena el depósito, pero deja pasar un día sin guardar pruebas y sin avisar al banco.", cons: "No se guardaron las pruebas ni se avisó al banco ese día." },
+    { c: "w", t: "Esperar unas horas a ver si de verdad le devuelven los $600.000 antes de decidir si es una estafa", ef: { c: 12, r: 0 },
+      out: "Mamá asiente con ilusión: «Sí, esperemos, mijo, a ver qué pasa».",
+      why: "Esperar a «ver qué pasa» es el momento en que la estafa pide la suma más grande.", cons: "Mamá siguió esperando una devolución que la estafa nunca iba a cumplir." },
+    { c: "d", t: "Poner usted los $400.000 para que mamá haga el depósito y «salgan de dudas» de una vez por todas", ef: { c: 15, r: 0 },
+      fn: function (s) { s.fuerza400 = true; return { tipo: "info", txt: "Usted dejó $400.000 listos en la cuenta de mamá para el depósito del nivel 2." }; },
+      out: "Usted deja el dinero disponible en la cuenta de mamá. Ella lo mira con una mezcla de gratitud y de nervios.",
+      why: "Poner dinero propio para «salir de dudas» es entregarle a la estafa más combustible: el dinero de otra persona también se pierde.", cons: "Usted dejó dinero propio a disposición de la estafa." }]
+ },
+
+ /* ---------- DÍA 5 ---------- */
+ { dia: "Jueves", hora: "7:55 p. m.", titulo: "Dos horas",
+   etapa: "La presión del reloj", parecia: "Una última oportunidad: «el cupo se cierra y pierde todo lo ganado».",
+   era: "Una cuenta regresiva inventada para que mamá decida con miedo y sin consultar a nadie.",
+   senal: "Plazos de minutos, amenaza de «perder todo» y negativa a dejar retirar antes de depositar más.",
+   relato: ["Es jueves por la noche. Faltan cinco minutos para las ocho y el celular de mamá no deja de sonar.",
+     { m: "¡Mijo, me quedan cinco minutos! Valentina dice que si no pongo ya los $400.000 pierdo el cupo… y todo lo que he ganado." },
+     "En la pantalla corre una cuenta regresiva roja, y Valentina acaba de mandar una nota de voz.",
+     "A mamá le tiembla el pulgar sobre el botón «Transferir»."],
+   tel: { nom: "Valentina · ReseñaPlus", sub: "escribiendo…", av: "V", msgs: [
+     { tipo: "cuenta", t: "⏳ ÚLTIMOS MINUTOS DEL CUPO", monto: "04:52" },
+     { de: "V", voz: "Doña Rosa, no se vaya a quedar por fuera. Si no deposita ahora, el sistema reinicia su cuenta y pierde todo lo ganado. Yo le tengo reservados sus $600.000.", dur: "0:12" },
+     { de: "V", t: "Hágalo ya, que se cierra. Después no me eche la culpa 🙏" },
+     { de: "R", t: "Mija, ya voy, ya voy… estoy buscando la clave 🥲" }] },
+   preg1: "¿Qué revisa primero, con permiso de mamá?",
+   revisar: [
+    { c: "b", t: "↩️ Pedirle a mamá que le diga a Valentina que primero retire una parte, antes de poner más dinero", ef: { c: -10, r: 5 },
+      ev: "Valentina responde: «El retiro se hace al final del nivel, no antes». Cada vez que alguien pide retirar, aparece una excusa nueva.",
+      why: "Pedir retirar antes de poner más dinero es la prueba más clara: una inversión real deja retirar; una estafa siempre pone «un paso más»." },
+    { c: "a", t: "📞 Llamar a la línea del banco de mamá, contar el caso y preguntar qué hacer antes de transferir $400.000", ef: { c: -6, r: 3 },
+      ev: "El asesor reconoce el patrón (pagos pequeños, un grupo y depósitos cada vez mayores). No da datos de otros clientes, pero recomienda no enviar más dinero, guardar las pruebas y reportar el caso.",
+      why: "El banco no revela datos de terceros, pero sí puede orientar: reconoce patrones de fraude, recomienda no transferir y explica cómo reportar. Es un buen paso, aunque no prueba cuál es el engaño exacto." },
+    { c: "w", t: "⏳ Pedirle a Valentina un día más para que mamá piense con calma antes de transferir los $400.000", ef: { c: 3, r: 0 },
+      ev: "Valentina responde: «Ahora solo quedan 2 cupos y el precio sube a $450.000». La urgencia aumenta cuanto más tiempo se pide.",
+      why: "Pedir tiempo a quien presiona no sirve: el plazo está diseñado para que no haya tiempo de pensar." },
+    { c: "d", t: "👍 Probar con dinero real: que mamá transfiera los $400.000 y ver si de verdad le llegan los $600.000", ef: { c: 10, r: -5 },
+      fn: function (s) { if (!s.dep400) { s.dep400 = 400000; s.ahorro -= 400000; return sale(400000, "Mamá transfirió $400.000 a la cuenta que indicó Valentina."); } return null; },
+      ev: "La transferencia sale al instante y Valentina responde con un corazón. Pasan las dos horas y no llega ni un peso de los $600.000 prometidos.",
+      why: "Probar con $400.000 no es probar: es pagar. Las estafas «devuelven» solo lo que sirve para pedir más." }],
+   preg2: "¿Qué hace usted?",
+   acciones: [
+    { c: "b", t: "Quedarse con mamá hasta que pase la hora y, después, reportar esas cuentas y ese número al banco", ef: { c: -22, r: 10 },
+      out: "Mamá deja el celular sobre la mesa. Usted se queda con ella. La cuenta regresiva llega a cero y no pasa nada. Juntos reportan el número y las cuentas al banco.",
+      why: "Acompañar a la persona durante la presión es lo que realmente la protege: el plazo corre, pero nadie pierde nada por dejarlo pasar." },
+    { c: "a", t: "Pedirle a mamá que no transfiera y quedarse con ella un rato, sin reportar nada todavía a nadie", ef: { c: -8, r: 3 },
+      out: "Mamá espera con usted. La hora pasa y nadie transfiere, pero el número y las cuentas siguen sin reportarse.",
+      why: "Es el paso más importante, pero reportar el número y las cuentas ayuda a que otras personas no caigan.", cons: "No se reportaron el número ni las cuentas, y la estafa siguió con otras personas." },
+    { c: "w", t: "Decirle que ponga solo la mitad, $200.000, para «arriesgar menos» mientras averiguan algo más", ef: { c: 6, r: 0 },
+      fn: function (s) { if (!s.dep400) { s.dep400 = 200000; s.ahorro -= 200000; return sale(200000, "Mamá transfirió $200.000 a la cuenta que indicó Valentina."); } return null; },
+      out: "Mamá transfiere la mitad. Valentina responde: «Con la mitad solo accede al nivel básico. Para el premium faltan $200.000».",
+      why: "Poner «solo la mitad» sigue siendo pagar a quien engaña, y siempre pedirán el resto.", cons: "Mamá entregó dinero a una cuenta fraudulenta y Valentina pidió el resto." },
+    { c: "d", t: "Decirle «Haga lo que quiera, pero luego no venga llorando» y retirarse de la casa, dejándola sola", ef: { c: 10, r: -20 },
+      out: "Mamá se queda helada. Usted se va. Ella queda sola frente al celular, con la cuenta regresiva en rojo.",
+      why: "Dejar sola a una persona asustada la entrega a quien presiona. Se acompaña; no se castiga.", cons: "Mamá quedó sola y asustada frente a la presión de Valentina." }],
+   fin: function (s) {
+     if (s.dep400) { return null; }
+     var th = s.fuerza400 ? 35 : 50;
+     if (s.conf >= th) { s.dep400 = 400000; s.ahorro -= 400000; return sale(400000, "A pesar de todo, mamá hizo la transferencia de $400.000 antes de que se acabara la hora."); }
+     return { tipo: "ok", txt: "Mamá dejó pasar la hora. La cuenta regresiva llegó a cero y no pasó nada: su dinero sigue a salvo." };
+   }
+ },
+
+ /* ---------- DÍA 6 ---------- */
+ { dia: "Viernes", hora: "9:30 a. m.", titulo: "El peaje",
+   etapa: "El peaje y el código", parecia: "Un último trámite para liberar o desbloquear la cuenta: pagar un impuesto o una multa y confirmar con un código.",
+   era: "Una exigencia de pago a la cuenta de una persona y, sobre todo, un código REAL del banco que llega porque Valentina está intentando hacer una operación con la cuenta de mamá y necesita ese código para terminarla.",
+   senal: "Que le exijan pagar para cobrar o para «desbloquear» (las multas las impone una autoridad y ni las multas ni los impuestos se pagan a la cuenta de una persona) y, sobre todo, que le pidan un código de verificación que usted no solicitó.",
+   ini: function (s) { if (s.dep400 > 0) { s.conf = cl(s.conf + 10); } },
+   v: function (s) {
+     if (s.dep400 > 0) {
+       return { relato: ["Es viernes por la mañana. Mamá no durmió bien. En el chat, Valentina por fin le muestra sus «ganancias»: $1.200.000 listos para retirar.",
+         { m: "Mijo, ya está mi plata. Solo me falta un impuesto para sacarla, y no tengo cómo pagarlo… pido prestado, ¿no?" },
+         "Pero para liberar el retiro hay un último paso: un «impuesto de retiro» de $350.000 a la cuenta de un contador, y un código que le llegará por mensaje.",
+         "El código de seis dígitos acaba de llegar al celular de mamá."],
+         tel: { nom: "Valentina · ReseñaPlus", sub: "en línea", av: "V", msgs: [
+           { tipo: "gana", t: "Mis ganancias · disponibles para retirar", monto: "$1.200.000" },
+           { de: "V", t: "Para liberar su retiro debe pagar el impuesto de $350.000 a la cuenta de Pedro L., contador 📑" },
+           { de: "V", t: "Y envíeme el código de 6 dígitos que le va a llegar, para activar el retiro 🔐" },
+           { de: "R", t: "Mija, no tengo esa plata… voy a pedir prestado." }] } };
+     }
+     return { relato: ["Es viernes por la mañana. Valentina cambió de táctica: ya no ofrece ganancias. Ahora amenaza.",
+       { m: "Mijo, Valentina dice que mi cuenta se bloqueó por «actividad sospechosa» y que tengo que pagar una multa de $120.000. ¡Yo no hice nada!" },
+       "Para «desbloquearla» le piden dinero a la cuenta de una persona, y un código que le llegará por mensaje.",
+       "El código de seis dígitos acaba de llegar al celular de mamá."],
+       tel: { nom: "Valentina · ReseñaPlus", sub: "en línea", av: "V", msgs: [
+         { tipo: "cuenta", t: "⚠ CUENTA BLOQUEADA POR ACTIVIDAD SOSPECHOSA", monto: "$120.000" },
+         { de: "V", t: "Debe pagar una multa de $120.000 a la cuenta de Pedro L. o perderá todo lo ganado 📑" },
+         { de: "V", t: "Y envíeme el código de 6 dígitos que le va a llegar, para desbloquearla 🔐" },
+         { de: "R", t: "Mija, ¿multa por qué? Yo no he hecho nada malo…" }] } };
+   },
+   preg1: "¿Qué revisa primero, con permiso de mamá?",
+   revisar: [
+    { c: "b", t: "🔢 Leer con mamá el mensaje del código del banco: qué operación autoriza y si ella la inició", ef: { c: -10, r: 5 },
+      ev: "El mensaje es del banco de verdad, y por eso engaña: dice «Su código es 000 000. Úselo para confirmar una operación. No lo comparta con nadie; el banco nunca se lo pedirá». Mamá no ha hecho ninguna operación: el código llegó justo cuando Valentina lo pidió. Eso significa que Valentina, o quien trabaje con ella, está intentando hacer algo con la cuenta de mamá y solo le falta ese código para terminarlo.",
+      why: "Un código de verificación es legítimo: lo envía de verdad el banco (o una aplicación como WhatsApp) cuando alguien intenta una operación con su cuenta. La estafa no lo falsifica: hace que usted se lo entregue. Por eso no sirve mirar «quién lo envía»; lo que importa es si mamá pidió esa operación. Si no la pidió, alguien más está intentando usar su cuenta y entregar el código es darle la llave. Ninguna empresa, entidad ni «soporte» lo necesita para desbloquear o activar nada." },
+    { c: "a", t: "📞 Llamar al número impreso en la tarjeta de mamá y preguntar si es legítimo pagar eso y dar ese código", ef: { c: -8, r: 3 },
+      ev: function (s) {
+        var cobro = (s.dep400 > 0)
+          ? "Sobre el pago: ningún impuesto se paga a la cuenta de una persona para poder retirar una ganancia; los impuestos los cobra el Estado por sus canales oficiales y con recibo oficial."
+          : "Sobre el pago: una multa la impone una autoridad, con una notificación formal y un proceso, y se paga por los canales oficiales de esa entidad; una plataforma no multa por chat ni cobra en la cuenta de una persona.";
+        return "El asesor responde que el banco nunca pide ese código ni sirve para «desbloquear» nada. " + cobro + " No da datos de otros clientes, pero recomienda no pagar, no entregar el código, guardar las pruebas y reportar el caso.";
+      },
+      why: "El banco confirma lo esencial por un canal oficial. Es un buen paso, aunque llega después de lo que ya muestra el propio mensaje del código, que mamá tiene en la mano y es la pista más inmediata." },
+    { c: "w", t: "💬 Pedirle a Valentina que baje el valor que exige a algo que mamá pueda pagar sin endeudarse", ef: { c: 5, r: 0 },
+      ev: "Valentina «hace un favor» y lo baja a una cifra menor. Pagar siempre «cuesta» un poco menos, pero nunca se llega a cobrar.",
+      why: "Negociar el peaje confirma que se está dispuesto a pagarlo. La respuesta correcta es no pagar." },
+    { c: "d", t: "🏦 Pedir un préstamo en el banco a nombre de mamá para pagar lo que exige Valentina y retirar", ef: { c: 15, r: 0 },
+      fn: function (s) { return pagar350(); },
+      ev: "El préstamo sale en una hora y mamá transfiere. Valentina responde: «Ahora falta el seguro del retiro». El préstamo queda a nombre de mamá y la ganancia nunca llega.",
+      why: "Endeudarse para pagar un peaje es sumar una deuda real a una pérdida real. Quien paga una vez recibe nuevos cobros." }],
+   preg2: "¿Qué hace usted?",
+   acciones: [
+    { c: "b", t: "Decirle a mamá que no pague ni envíe el código, y acompañarla a reportar el caso al banco y a la Policía", ef: { c: -22, r: 10 },
+      out: "Mamá borra el mensaje con el código sin enviarlo. Juntos reportan el fraude al banco y en el CAI Virtual de la Policía, y el banco bloquea nuevas transferencias a esas cuentas.",
+      why: "No pagar, no dar el código y reportar cierra las tres puertas de la estafa. Acompañarla hace que ella decida y se sienta capaz." },
+    { c: "a", t: "Decirle a mamá que no pague ni envíe el código, y dejar el reporte para otro día más tranquilo", ef: { c: -8, r: 3 },
+      out: "Mamá no paga ni envía el código, pero el número y las cuentas siguen sin reportarse.",
+      why: "Protege a mamá, pero sin reportar otras personas pueden caer en las mismas cuentas.", cons: "Las cuentas y el número no se reportaron, y la estafa siguió con otras personas." },
+    { c: "w", t: "Aceptar que mamá pague «solo esta vez» para recuperar lo que ya puso, y luego sí cortar todo contacto", ef: { c: 10, r: 0 },
+      fn: function (s) { return pagar350(); },
+      out: "Mamá hace el pago. Valentina responde con un corazón y, enseguida, con una nueva exigencia.",
+      why: "El pago «para recuperar» es la última trampa: pagar una vez nunca es la última vez.", cons: "Mamá pagó un nuevo peaje y la estafa pidió más." },
+    { c: "d", t: "Ayudarle a conseguir el dinero que exige Valentina pidiéndolo prestado a un familiar de confianza", ef: { c: 15, r: 0 },
+      fn: function (s) { return pagar350(); },
+      out: "Un familiar presta el dinero. Mamá lo transfiere. Valentina responde: «Falta un último trámite».",
+      why: "Involucrar a otra persona multiplica la pérdida y la vergüenza. El dinero prestado también se pierde.", cons: "Se pidió dinero prestado a un familiar para pagar a la estafa." }],
+   fin: function (s) {
+     if (s.dep350) { return null; }
+     var th = (s.dep400 > 0) ? 45 : 55;
+     if (s.conf >= th) { return pagar350(); }
+     return { tipo: "ok", txt: "Mamá no pagó nada ni envió el código. Su dinero y su cuenta siguen a salvo." };
+   }
+ },
+
+ /* ---------- DÍA 7 ---------- */
+ { dia: "Sábado", hora: "10:00 a. m.", titulo: "El día después",
+   etapa: "El día después", parecia: "Un problema que da vergüenza y se oculta.",
+   era: "El momento en que se decide si se reporta, se aprende y se protege a otras personas.",
+   senal: "Víctimas que callan por vergüenza y estafas que vuelven con otro número.",
+   v: function (s) {
+     if (s.dep400 + s.dep350 > 0) {
+       return { relato: ["Es sábado por la mañana. Mamá llega a su casa con los ojos rojos.",
+         { m: "Mijo… perdí la plata del viaje. Me da tanta pena con usted. Fui una boba." },
+         "Valentina ya no contesta: el chat se llenó de «mensaje no entregado» y el grupo desapareció.",
+         "Mamá teme que usted se enoje. Lo que usted diga hoy decidirá si ella vuelve a contarle sus cosas."],
+         tel: { nom: "Valentina · ReseñaPlus", sub: "últ. vez hace 2 días", av: "V", msgs: [
+           { tipo: "sis", t: "Este número ya no está disponible" },
+           { de: "R", t: "Mija, ¿está ahí? Mija, por favor…" },
+           { tipo: "sis", t: "Mensaje no entregado" },
+           { tipo: "sis", t: "Usted fue eliminada del grupo «Equipo ReseñaPlus 🌟»" }] } };
+     }
+     return { relato: ["Es sábado por la mañana. Mamá lo llama, más tranquila, aunque algo asustada.",
+       { m: "Mijo, hoy Valentina me escribió de otro número. Y mis amigas Gladys y Marta me preguntaron por el trabajito. ¿Qué les digo?" },
+       "Su dinero sigue a salvo, pero la estafa no se acabó: sigue buscando a otras personas, incluso entre las amigas de mamá.",
+       "Lo que usted haga hoy puede proteger a mucha gente."],
+       tel: { nom: "Número desconocido", sub: "mensaje nuevo", av: "?", msgs: [
+         { de: "V", t: "Hola, Doña Rosa 🌸 Soy Valentina, me cambié de número. ¿Seguimos con el equipo?" },
+         { de: "V", t: "Si trae a dos amigas, le doy un bono de $50.000 💵" },
+         { de: "R", t: "No, mija, ya no. Dejé de escribirle." },
+         { tipo: "sis", t: "Mamá bloqueó este número" }] } };
+   },
+   preg1: "¿Qué revisa primero, con permiso de mamá?",
+   revisar: [
+    { c: "b", t: "📋 Reunir capturas, comprobantes y cuentas, y reportar en el banco y en el CAI Virtual de la Policía", ef: { c: -5, r: 8 },
+      ev: "El banco abre un reclamo, marca las cuentas de destino y bloquea las transferencias nuevas. El CAI Virtual entrega un número de radicado para el caso.",
+      why: "Con pruebas y reportes tempranos, el banco puede actuar y las autoridades pueden seguir las cuentas. Reportar protege a otras personas." },
+    { c: "a", t: "🏦 Llamar solo al banco de mamá y contarle lo ocurrido, sin reunir pruebas ni denunciar ante la Policía", ef: { c: -3, r: 3 },
+      ev: "El banco toma nota, pero sin soportes ni denuncia, el trámite avanza muy lento.",
+      why: "Avisar al banco es importante, pero sin pruebas ni denuncia el caso se queda corto." },
+    { c: "w", t: "😶 No mirar nada todavía: dejar pasar unos días para no incomodar más a mamá ni avergonzarla", ef: { c: 3, r: -4 },
+      ev: "Pasan los días. Los plazos para reclamar corren y las cuentas siguen activas con otras víctimas.",
+      why: "El silencio protege la vergüenza, no a mamá. En estos casos el tiempo cuenta." },
+    { c: "d", t: "💬 Escribirle a Valentina desde su celular para exigirle que devuelva el dinero y amenazarla con la Policía", ef: { c: 6, r: -3 },
+      ev: "Valentina lo bloquea y el chat desaparece. Se perdieron las pruebas y los plazos corren.",
+      why: "Avisar al estafador que lo buscan lo hace desaparecer con las pruebas. Primero se guardan las evidencias y se denuncia." }],
+   preg2: "¿Cómo acompaña a mamá?",
+   acciones: [
+    { c: "b", t: "Agradecerle que le contó, no culparla, acompañarla en el trámite, cambiar claves y avisar a amigas", ef: { c: -10, r: 12 },
+      out: "Mamá respira, se limpia las lágrimas y le da un abrazo largo. Hacen juntos el trámite, cambian sus claves y llaman a Gladys y a Marta para contarles.",
+      why: "Una persona que no se siente juzgada vuelve a contar lo que le pasa, y eso es lo que más protege. Avisar a las amigas evita que otras caigan." },
+    { c: "a", t: "Acompañarla al trámite y dejar para otro día el cambio de claves y el aviso a Gladys y a Marta", ef: { c: -5, r: 4 },
+      out: "Hacen el trámite juntos. Las claves y el aviso a Gladys y a Marta quedan para «después».",
+      why: "Acompañar es lo más importante, pero cambiar las claves y avisar a las amigas no debe esperar.", cons: "Las claves no se cambiaron y las amigas de mamá no fueron avisadas ese día." },
+    { c: "w", t: "Decirle «ya pasó, mamá, no se preocupe» y no volver a hablar del tema para no hacerla sufrir más", ef: { c: 3, r: -4 },
+      out: "Mamá asiente. No se vuelve a hablar del tema. Pero ella sigue con la duda de si usted la juzga.",
+      why: "Cerrar el tema sin aprender nada ni reportar deja a la persona sola con su vergüenza.", cons: "No se reportó ni se aprendió del caso, y mamá siguió sola con su vergüenza." },
+    { c: "d", t: "Quitarle la clave del banco y prohibirle usar el celular para pagos «por su bien» para que no se repita", ef: { c: 5, r: -22 },
+      out: "Mamá se queda en silencio, con la mirada baja. Esa semana no le vuelve a contar nada.",
+      why: "Quitarle su autonomía la trata como a una niña y la aleja. Lo que protege es acompañarla a configurar alertas y límites, con su consentimiento.", cons: "Mamá perdió su autonomía y la confianza para contarle sus cosas." }]
+ }
+];
+
+/* ===== AUDIO Y EFECTOS ===== */
+var sonido = true, efectos = true, ctxAudio = null;
+function audio() {
+  if (!ctxAudio) { try { var C = window.AudioContext || window.webkitAudioContext; if (C) { ctxAudio = new C(); } } catch (e) { ctxAudio = null; } }
+  if (ctxAudio && ctxAudio.state === "suspended") { try { ctxAudio.resume(); } catch (e2) {} }
+  return ctxAudio;
+}
+function tono(f, dur, ret, vol, tipo, f2) {
+  if (!sonido) { return; } var c = audio(); if (!c) { return; }
+  try {
+    var o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + (ret || 0);
+    o.type = tipo || "sine"; o.frequency.setValueAtTime(f, t0); if (f2) { o.frequency.linearRampToValueAtTime(f2, t0 + dur); }
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.1, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.05);
+  } catch (e) {}
+}
+function sonPop() { tono(740, 0.07, 0, 0.05); }
+function sonPago() { tono(660, 0.12, 0, 0.1); tono(880, 0.14, 0.13, 0.1); tono(1175, 0.22, 0.27, 0.1); }
+function sonCargo() { tono(220, 0.35, 0, 0.14, "square"); tono(165, 0.45, 0.32, 0.14, "square"); }
+function sonResultado(c) {
+  if (c === "b") { tono(660, 0.12, 0, 0.09); tono(880, 0.12, 0.13, 0.09); tono(1100, 0.2, 0.26, 0.09); }
+  else if (c === "a") { tono(660, 0.15, 0, 0.08); tono(780, 0.18, 0.16, 0.08); }
+  else if (c === "w") { tono(300, 0.25, 0, 0.08); }
+  else { tono(180, 0.3, 0, 0.13, "sawtooth"); tono(140, 0.35, 0.28, 0.13, "sawtooth"); }
+}
+function hablar(texto) {
+  if (!sonido) { return; }
+  try {
+    if (!window.speechSynthesis) { return; } window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(texto); u.lang = "es-CO"; u.rate = 1.0; u.pitch = 1.15;
+    var vs = window.speechSynthesis.getVoices();
+    for (var i = 0; i < vs.length; i++) { if (vs[i].lang && vs[i].lang.toLowerCase().indexOf("es") === 0) { u.voice = vs[i]; break; } }
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function callar() { try { if (window.speechSynthesis) { window.speechSynthesis.cancel(); } } catch (e) {} }
+function flash(id) { if (!efectos) { return; } var e = $(id); e.className = "on"; setTimeout(function () { e.className = ""; }, 700); }
+function sacudir() { if (!efectos) { return; } var t = $("escena"); t.classList.remove("tiembla"); void t.offsetWidth; t.classList.add("tiembla"); setTimeout(function () { t.classList.remove("tiembla"); }, 700); }
+$("btnSonido").onclick = function () { sonido = !sonido; this.textContent = sonido ? "🔊 Sonido: sí" : "🔇 Sonido: no"; if (!sonido) { callar(); } else { audio(); } };
+$("btnEfectos").onclick = function () { efectos = !efectos; this.textContent = efectos ? "✨ Efectos: sí" : "🚫 Efectos: no"; document.body.classList.toggle("sin-efectos", !efectos); };
+if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { efectos = false; document.body.classList.add("sin-efectos"); $("btnEfectos").textContent = "🚫 Efectos: no"; }
+
+/* ===== UTILIDADES ===== */
+function $(id) { return document.getElementById(id); }
+function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (txt !== undefined) { e.textContent = txt; } return e; }
+function mostrarPantalla(id) {
+  var p = document.querySelectorAll(".pantalla");
+  for (var i = 0; i < p.length; i++) { p[i].className = "pantalla"; }
+  $(id).className = "pantalla activa"; window.scrollTo(0, 0);
+}
+function mezclar(n) {
+  var a = [], i; for (i = 0; i < n; i++) { a.push(i); }
+  for (var j = n - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t; }
+  return a;
+}
+function signo(n) { return (n > 0 ? "+" : (n < 0 ? "−" : "")) + Math.abs(n); }
+function fusionar(base, v) { var r = {}, k; for (k in base) { r[k] = base[k]; } for (k in v) { r[k] = v[k]; } return r; }
+function val(x) { return (typeof x === "function") ? x(st) : x; }
+
+/* ===== MAMÁ: medidores, ánimo y ahorro ===== */
+function estadoAnimo() {
+  if (st.cerc < 30) { return ["😠", "A la defensiva"]; }
+  if (st.conf >= 75) { return ["🤩", "Entusiasmada"]; }
+  if (st.conf >= 50) { return ["🙂", "Confiada"]; }
+  if (st.conf >= 25) { return ["🤔", "Con dudas"]; }
+  return ["😌", "Tranquila"];
+}
+function pintarMama() {
+  $("bConf").style.width = st.conf + "%"; $("bCerc").style.width = st.cerc + "%";
+  $("vConf").textContent = Math.round(st.conf) + " %"; $("vCerc").textContent = Math.round(st.cerc) + " %";
+  var a = estadoAnimo(); $("mood").textContent = a[0]; $("moodTxt").textContent = a[1];
+}
+function animarAhorro() {
+  var el = $("ahorro"), desde = ahM, hasta = st.ahorro, t0 = null, dur = 1100;
+  if (desde === hasta) { return; }
+  el.className = "ahorro " + (hasta < desde ? "baja" : "sube");
+  function paso(ts) {
+    if (t0 === null) { t0 = ts; }
+    var k = Math.min(1, (ts - t0) / dur); ahM = desde + (hasta - desde) * k;
+    el.textContent = fmt(ahM); $("barraAhorro").textContent = fmt(ahM);
+    if (k < 1) { requestAnimationFrame(paso); } else { ahM = hasta; el.textContent = fmt(hasta); $("barraAhorro").textContent = fmt(hasta); setTimeout(function () { el.className = "ahorro"; }, 700); }
+  }
+  requestAnimationFrame(paso);
+}
+function pintarNotas() {
+  var u = $("cuaderno"); u.innerHTML = "";
+  for (var i = 0; i < notas.length; i++) { var li = mk("li"); li.appendChild(mk("b", "", notas[i].hora)); li.appendChild(document.createTextNode(notas[i].txt)); u.appendChild(li); }
+  $("cuadVacio").style.display = notas.length ? "none" : "block"; u.scrollTop = u.scrollHeight;
+}
+
+/* ===== ESTADO DE LA PARTIDA ===== */
+var nombre = "", sesion = 0, idx = 0, puntos = 0, bloqueo = false, paso = "relato";
+var registro = [], perdidas = [], notas = [], revC = [], accC = [], escUsadas = [], lineaTimers = [], chatTimers = [];
+var MAX = escenas.length * 2 * PUNTOS.b;
+
+function limpiarTimers() { var i; for (i = 0; i < lineaTimers.length; i++) { clearTimeout(lineaTimers[i]); } lineaTimers = []; for (i = 0; i < chatTimers.length; i++) { clearTimeout(chatTimers[i]); } chatTimers = []; }
+
+/* ===== PORTADA ===== */
+$("btnComenzar").onclick = comenzar;
+$("nombre").onkeydown = function (e) { if (e.key === "Enter") { comenzar(); } };
+function comenzar() {
+  var n = $("nombre").value.replace(/\s+/g, " ").trim();
+  if (n.length < 3) { $("error").textContent = "Por favor escriba su nombre completo para continuar."; return; }
+  nombre = n; sesion = sesion + 1; idx = 0; puntos = 0; bloqueo = false;
+  registro = []; perdidas = []; notas = []; revC = []; accC = []; escUsadas = [];
+  limpiarTimers(); callar(); st = nuevoEstado(); ahM = AHORRO_INICIAL;
+  audio();
+  $("barraNombre").textContent = nombre; $("btnSonido").textContent = sonido ? "🔊 Sonido: sí" : "🔇 Sonido: no";
+  $("ahorro").textContent = fmt(ahM); $("barraAhorro").textContent = fmt(ahM); $("ahorro").className = "ahorro";
+  mostrarPantalla("juego"); pintarMama(); pintarNotas(); mostrarEscena();
+}
+
+/* ===== ESCENA ===== */
+function mostrarEscena() {
+  var base = escenas[idx]; if (base.ini) { base.ini(st); }
+  var e = base.v ? fusionar(base, base.v(st)) : base; escUsadas[idx] = e; paso = "relato"; bloqueo = false;
+  limpiarTimers(); callar();
+  $("barraDia").textContent = e.dia + " · día " + (idx + 1) + " de " + escenas.length; $("barraPuntos").textContent = puntos;
+  $("escEt").textContent = "Día " + (idx + 1) + " de " + escenas.length + " · " + e.dia + ", " + e.hora; $("escTit").textContent = e.titulo;
+  var rb = $("relato"); rb.innerHTML = ""; $("decBox").style.display = "none"; $("resBox").innerHTML = ""; $("zonaSig").innerHTML = ""; $("opciones").innerHTML = "";
+  $("telWrap").style.display = "none"; $("btnSaltar").style.display = "inline-block"; pintarMama();
+  var lineas = e.relato, mi = sesion, k0;
+  function mostrarLinea(k) {
+    var it = lineas[k], l;
+    if (typeof it === "string") { l = mk("p", "linea" + (k === lineas.length - 1 ? " sust" : ""), it); } else { l = mk("p", "linea dialogo", "Mamá: «" + it.m + "»"); }
+    rb.appendChild(l); sonPop();
+  }
+  for (k0 = 0; k0 < lineas.length; k0++) {
+    (function (k) { lineaTimers.push(setTimeout(function () { if (mi !== sesion) { return; } mostrarLinea(k); }, DEMORA_LINEA * k + 350)); })(k0);
+  }
+  lineaTimers.push(setTimeout(function () { if (mi !== sesion) { return; } iniciarChat(e, false); }, DEMORA_LINEA * lineas.length + 700));
+  window.saltarRelato = function () {
+    limpiarTimers(); rb.innerHTML = "";
+    for (var k = 0; k < lineas.length; k++) {
+      var it = lineas[k], l = (typeof it === "string") ? mk("p", "linea" + (k === lineas.length - 1 ? " sust" : ""), it) : mk("p", "linea dialogo", "Mamá: «" + it.m + "»");
+      l.style.animation = "none"; l.style.opacity = "1"; rb.appendChild(l);
+    }
+    callar(); iniciarChat(e, true);
+  };
+}
+$("btnSaltar").onclick = function () { if ((paso === "relato" || paso === "chat") && window.saltarRelato) { window.saltarRelato(); } };
+
+/* ===== CHAT DE MAMÁ ===== */
+var COLORES = ["#c4552d", "#1d5fa8", "#7a3fa0", "#0f7f86", "#a86a00", "#b02a66"];
+function colorDe(n) { var h = 0, i; for (i = 0; i < n.length; i++) { h = (h * 31 + n.charCodeAt(i)) % 997; } return COLORES[h % COLORES.length]; }
+function hora(e) { return e.hora.replace(" a. m.", "").replace(" p. m.", ""); }
+function nodoMsg(m, e) {
+  var d, q;
+  if (m.tipo === "sis") { d = mk("div", "sis"); d.appendChild(mk("span", "", m.t)); return d; }
+  if (m.tipo === "pago" || m.tipo === "cargo") {
+    d = mk("div", "tarj " + m.tipo); d.appendChild(mk("div", "th", "🏦 " + m.t)); d.appendChild(mk("div", "tm", m.monto)); d.appendChild(mk("div", "", m.de)); return d;
+  }
+  if (m.tipo === "gana") { d = mk("div", "tarj gana"); d.appendChild(mk("div", "th", m.t)); d.appendChild(mk("div", "tm", m.monto)); d.appendChild(mk("div", "", "Captura enviada por Valentina")); return d; }
+  if (m.tipo === "cuenta") { d = mk("div", "tarj cuenta"); d.appendChild(mk("div", "th", m.t)); d.appendChild(mk("div", "tm", m.monto)); return d; }
+  var env = (m.de === "R"); d = mk("div", "msg " + (env ? "env" : "rec"));
+  if (!env && m.de !== "V") { q = mk("div", "quien", m.de); q.style.color = colorDe(m.de); d.appendChild(q); }
+  else if (!env && e.tel.av === "G") { q = mk("div", "quien", "Valentina"); q.style.color = "#1f6f5b"; d.appendChild(q); }
+  if (m.voz) {
+    var v = mk("div", "voz"); v.appendChild(mk("button", "play", "▶"));
+    var on = mk("div", "onda"), i, hs = [8, 14, 18, 10, 20, 12, 16, 9, 18, 13, 7, 15, 11, 19, 9];
+    for (i = 0; i < hs.length; i++) { var b = mk("i"); b.style.height = hs[i] + "px"; on.appendChild(b); } v.appendChild(on); v.appendChild(mk("span", "dur", m.dur)); d.appendChild(v);
+    d.appendChild(mk("div", "trans", "🎙️ «" + m.voz + "»"));
+    v.firstChild.onclick = function () { hablar(m.voz); };
+  } else { d.appendChild(document.createTextNode(m.t)); }
+  var h = mk("div", "hora", hora(e)); if (env) { h.appendChild(mk("span", "tks", "✓✓")); } d.appendChild(h);
+  return d;
+}
+function iniciarChat(e, instante) {
+  if (paso === "dec1" || paso === "dec2") { return; }
+  paso = "chat"; var mi = sesion;
+  $("btnSaltar").style.display = "inline-block";
+  if (!e.tel) { finChat(); return; }
+  var cu = $("telCuerpo"); cu.innerHTML = ""; $("telWrap").style.display = "flex";
+  $("telNom").textContent = e.tel.nom; $("telSub").textContent = e.tel.sub;
+  var av = $("telAv"); av.innerHTML = "";
+  if (e.tel.av === "V") { var im = mk("img"); im.src = "img/valentina.jpg"; im.alt = "Valentina"; im.onerror = function () { av.textContent = "V"; }; av.appendChild(im); }
+  else if (e.tel.av === "G") { av.textContent = "👥"; } else { av.textContent = "?"; }
+  var msgs = e.tel.msgs, k;
+  function aplicarEfecto(m) {
+    if (m.tipo === "pago") { sonPago(); flash("fxVerde"); }
+    else if (m.tipo === "cargo") { sonCargo(); flash("fxRojo"); sacudir(); }
+    else if (m.tipo === "cuenta") { sonCargo(); flash("fxRojo"); }
+    else { sonPop(); }
+    if (m.anim) { animarAhorro(); }
+  }
+  if (instante) {
+    for (k = 0; k < msgs.length; k++) { cu.appendChild(nodoMsg(msgs[k], e)); if (msgs[k].anim) { animarAhorro(); } }
+    cu.scrollTop = cu.scrollHeight; finChat(); return;
+  }
+  function sig(i) {
+    if (mi !== sesion || paso !== "chat") { return; }
+    if (i >= msgs.length) { chatTimers.push(setTimeout(function () { if (mi === sesion && paso === "chat") { finChat(); } }, 700)); return; }
+    var m = msgs[i], fuera = (m.de !== "R" && !m.tipo), t = fuera ? mk("div", "escribe", "···") : null;
+    if (t) { cu.appendChild(t); cu.scrollTop = cu.scrollHeight; }
+    chatTimers.push(setTimeout(function () {
+      if (mi !== sesion || paso !== "chat") { return; }
+      if (t && t.parentNode) { t.parentNode.removeChild(t); }
+      cu.appendChild(nodoMsg(m, e)); cu.scrollTop = cu.scrollHeight; aplicarEfecto(m);
+      if (m.voz) { hablar(m.voz); }
+      chatTimers.push(setTimeout(function () { sig(i + 1); }, m.voz ? DEMORA_MSG * 2.6 : DEMORA_MSG));
+    }, t ? 650 : 150));
+  }
+  sig(0);
+}
+function finChat() { if (paso === "dec1" || paso === "dec2") { return; } paso = "dec1"; $("btnSaltar").style.display = "none"; mostrarDec(1); }
+
+/* ===== DECISIONES ===== */
+function escActual() { return escUsadas[idx] || escenas[idx]; }
+function mostrarDec(n) {
+  var e = escActual(); $("decBox").style.display = "block"; $("resBox").innerHTML = ""; $("zonaSig").innerHTML = ""; bloqueo = false;
+  var lista = (n === 1) ? e.revisar : e.acciones;
+  $("decTit").textContent = "Decisión " + n + " de 2 · " + (n === 1 ? "Investigar (con lo que está al alcance de una familia)" : "Actuar y hablar con mamá");
+  $("decPreg").textContent = (n === 1) ? e.preg1 : e.preg2;
+  var ord = mezclar(lista.length), cont = $("opciones"); cont.innerHTML = "";
+  for (var k = 0; k < ord.length; k++) {
+    var b = mk("button", "opc", lista[ord[k]].t); b.setAttribute("data-i", ord[k]);
+    b.onclick = function () { elegir(n, parseInt(this.getAttribute("data-i"), 10)); }; cont.appendChild(b);
+  }
+  var d = $("decBox"); if (d.scrollIntoView) { d.scrollIntoView({ behavior: "smooth", block: "start" }); }
+}
+function mostrarEvento(ev, caja) {
+  if (!ev) { return; }
+  var d = mk("div", "evento " + ev.tipo);
+  if (ev.tipo === "sale") { d.appendChild(mk("div", "em", "💸 −" + fmt(ev.monto))); }
+  else if (ev.tipo === "entra") { d.appendChild(mk("div", "em", "💰 +" + fmt(ev.monto))); }
+  else if (ev.tipo === "ok") { d.appendChild(mk("div", "em", "🛡️ A salvo")); }
+  d.appendChild(mk("div", "", ev.txt)); caja.appendChild(d);
+  if (ev.tipo === "sale") { sonCargo(); flash("fxRojo"); sacudir(); }
+  else if (ev.tipo === "entra") { sonPago(); flash("fxVerde"); }
+  animarAhorro();
+}
+function elegir(n, i) {
+  if (bloqueo) { return; } bloqueo = true;
+  var e = escActual(), lista = (n === 1) ? e.revisar : e.acciones, o = lista[i], pts = PUNTOS[o.c], mejor = null, k;
+  for (k = 0; k < lista.length; k++) { if (lista[k].c === "b") { mejor = lista[k]; } }
+  puntos = puntos + pts; $("barraPuntos").textContent = puntos;
+  registro.push({ dia: e.dia, titulo: e.titulo, fase: n === 1 ? "Investigar" : "Actuar", elegida: o.t, c: o.c, pts: pts, mejor: mejor.t });
+  var btns = $("opciones").querySelectorAll("button");
+  for (k = 0; k < btns.length; k++) { btns[k].disabled = true; if (parseInt(btns[k].getAttribute("data-i"), 10) === i) { btns[k].className = "opc elegida"; } }
+  sonResultado(o.c);
+  var antesC = st.conf, antesR = st.cerc; st.conf = cl(st.conf + o.ef.c); st.cerc = cl(st.cerc + o.ef.r); pintarMama();
+  var dC = Math.round(st.conf - antesC), dR = Math.round(st.cerc - antesR);
+  var rb = $("resBox"); rb.innerHTML = ""; var evento = null;
+  if (o.fn) { evento = o.fn(st); }
+  if (n === 1) {
+    revC[idx] = o.c;
+    var ev = mk("div", "evid"); ev.appendChild(mk("b", "", "🔎 Lo que encuentra: ")); ev.appendChild(document.createTextNode(val(o.ev))); rb.appendChild(ev);
+    notas.push({ hora: e.dia + " · " + e.titulo, txt: val(o.ev) }); pintarNotas();
+  } else {
+    accC[idx] = o.c; if (o.cons) { perdidas.push({ hora: e.dia, txt: o.cons }); }
+    var ps = mk("div", "pasa"); ps.appendChild(mk("b", "", "Lo que pasa con mamá: ")); ps.appendChild(document.createTextNode(val(o.out))); rb.appendChild(ps);
+  }
+  var em = mk("div", "efecto-mama"); em.appendChild(document.createTextNode("Efecto en Doña Rosa:  "));
+  em.appendChild(mk("span", "", "confianza en Valentina " + (dC > 0 ? "▲ " : (dC < 0 ? "▼ " : "= ")) + signo(dC)));
+  em.appendChild(document.createTextNode("  ·  ")); em.appendChild(mk("span", "", "cercanía con usted " + (dR > 0 ? "▲ " : (dR < 0 ? "▼ " : "= ")) + signo(dR))); rb.appendChild(em);
+  var fb = mk("div", "fb fb-" + o.c); fb.appendChild(mk("span", "chip c-" + o.c, ETIQUETA[o.c] + " · " + signo(pts) + " PUNTOS")); fb.appendChild(mk("div", "", o.why));
+  if (o.c !== "b") { fb.appendChild(mk("div", "mejor", "La mejor opción era: “" + mejor.t + "” (+" + PUNTOS.b + ")")); }
+  rb.appendChild(fb);
+  mostrarEvento(evento, rb);
+  if (n === 2 && e.fin) { var ev2 = e.fin(st); mostrarEvento(ev2, rb); }
+  var ultimo = (n === 2 && idx === escenas.length - 1);
+  var bt = mk("button", "btn-sig", n === 1 ? "Continuar: decidir qué hacer con mamá" : (ultimo ? "Ver cómo terminó la semana" : "Pasar al día siguiente")), mi = sesion;
+  bt.onclick = function () { if (mi !== sesion) { return; } if (n === 1) { paso = "dec2"; mostrarDec(2); } else if (ultimo) { terminar(); } else { idx = idx + 1; mostrarEscena(); } };
+  $("zonaSig").innerHTML = ""; $("zonaSig").appendChild(bt);
+  if (rb.scrollIntoView) { rb.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+}
+
+/* ===== RESULTADO ===== */
+function titulo(pct) { if (pct >= 80) { return "Guardián de la familia"; } if (pct >= 50) { return "Acompañante atento"; } return "Aprendiz en formación"; }
+function contarTipo(c) { var n = 0, i; for (i = 0; i < registro.length; i++) { if (registro[i].c === c) { n++; } } return n; }
+var NOM_C = { b: "mejor", a: "aceptable", w: "débil", d: "peligrosa" };
+
+function terminar() {
+  callar(); limpiarTimers();
+  var nb = contarTipo("b"), na = contarTipo("a"), nw = contarTipo("w"), nd = contarTipo("d"), i;
+  var bruto = nb * PUNTOS.b + na * PUNTOS.a + nw * PUNTOS.w + nd * PUNTOS.d, total = Math.max(0, bruto), pct = Math.round((total / MAX) * 100), tit = titulo(pct);
+  var perdido = st.dep400 + st.dep350, cerc = Math.round(st.cerc);
+  $("resTitulo").textContent = "Resultado: " + tit; $("resNombre").textContent = nombre; $("resPuntos").textContent = total + " / " + MAX;
+  $("resDetalle").textContent = "Aprovechamiento: " + pct + " %" + (bruto < 0 ? "  ·  (su puntaje real fue negativo; se muestra 0)" : "");
+  var rc = $("resChips"); rc.innerHTML = "";
+  var datos = ["Mejores respuestas: " + nb + " de " + registro.length, "Dinero que mamá perdió: " + fmt(perdido), "Cercanía con mamá: " + cerc + " %"];
+  for (i = 0; i < datos.length; i++) { rc.appendChild(mk("span", "", datos[i])); }
+  $("resCuenta").textContent = "Así se calculó: mejores " + nb + " × " + PUNTOS.b + " = " + (nb * PUNTOS.b) + "  ·  aceptables " + na + " × " + PUNTOS.a + " = " + (na * PUNTOS.a) + "  ·  débiles " + nw + " × 0 = 0  ·  peligrosas " + nd + " × (" + PUNTOS.d + ") = " + (nd * PUNTOS.d) + "  →  total " + bruto + (bruto < 0 ? " (se muestra 0)" : "") + ". Los medidores y el ahorro de mamá no suman ni restan por separado.";
+
+  var rt = $("revTxt"); rt.innerHTML = "";
+  var p1 = mk("p", "", "La foto de «Valentina» es una imagen generada: "); p1.appendChild(mk("b", "", "esa persona no existe")); p1.appendChild(document.createTextNode(". En la historia, la misma foto se usaba en tres cuentas con nombres distintos.")); rt.appendChild(p1);
+  rt.appendChild(mk("p", "", "No había una empresa, ni un equipo, ni compañeras felices: había un guion, cuentas prestadas para mover el dinero y un reloj diseñado para que una mamá confiada decidiera con miedo."));
+  rt.appendChild(mk("p", "", "Lo real era Doña Rosa y su ahorro. Y, sobre todo, usted."));
+  var fv = $("fotoV"); fv.className = "foto"; setTimeout(function () { fv.className = "foto rev"; }, 900);
+
+  var cf = $("cierreFam"), fin = "", cls;
+  if (perdido === 0 && cerc >= 50) { cls = "v1"; fin = "Mamá terminó la semana a salvo y más unida a usted. Su ahorro sigue protegido (" + fmt(st.ahorro) + ") y ella aprendió algo que no se olvida: cuando algo le parece raro, se lo cuenta."; }
+  else if (perdido === 0) { cls = "v2"; fin = "Mamá terminó la semana con su dinero a salvo, pero más distante de usted. Su ahorro está en " + fmt(st.ahorro) + ". Logró no caer, pero la próxima vez podría no contarle lo que le pase."; }
+  else if (cerc >= 50) { cls = "v3"; fin = "Mamá perdió " + fmt(perdido) + ", pero sigue cerca de usted y le contó lo ocurrido. Su ahorro quedó en " + fmt(st.ahorro) + ". Perder dinero duele, pero perder la confianza habría dolido más."; }
+  else { cls = "v4"; fin = "Mamá perdió " + fmt(perdido) + " y se alejó de usted. Su ahorro quedó en " + fmt(st.ahorro) + ". Perdió su dinero y también su confianza para pedir ayuda: ese es el daño más difícil de reparar."; }
+  if (st.dep60 && perdido === 0) { fin += " Cayó en el depósito pequeño del anzuelo (que le devolvieron para engancharla), pero se detuvo antes de perder su ahorro."; }
+  cf.className = "cierre-fam " + cls; cf.innerHTML = ""; cf.appendChild(mk("div", "", fin));
+
+  var et = $("etapas"); et.innerHTML = "";
+  for (i = 0; i < escenas.length; i++) {
+    var e = escUsadas[i], c = mk("div", "etapa"), h = mk("div", "eh");
+    h.appendChild(mk("b", "", e.dia + " · " + e.titulo)); h.appendChild(mk("span", "etq", e.etapa)); c.appendChild(h);
+    var l1 = mk("div", "par"); l1.appendChild(mk("b", "", "Lo que parecía: ")); l1.appendChild(document.createTextNode(e.parecia)); c.appendChild(l1);
+    var l2 = mk("div", "era"); l2.appendChild(mk("b", "", "Lo que era: ")); l2.appendChild(document.createTextNode(e.era)); c.appendChild(l2);
+    var l3 = mk("div", "sen"); l3.appendChild(mk("b", "", "La señal para reconocerlo: ")); l3.appendChild(document.createTextNode(e.senal)); c.appendChild(l3);
+    c.appendChild(mk("div", "tuyo", "Su revisión: " + NOM_C[revC[i]] + " (" + signo(PUNTOS[revC[i]]) + ")  ·  Su acción: " + NOM_C[accC[i]] + " (" + signo(PUNTOS[accC[i]]) + ")"));
+    et.appendChild(c);
+  }
+
+  var pd = $("pendiente"); pd.innerHTML = "";
+  if (perdidas.length === 0) { pd.appendChild(mk("div", "pend-ok", "Nada: con sus decisiones mamá no entregó dinero ni datos, y conservó la confianza en usted. ¡Excelente trabajo!")); }
+  else { var cj = mk("div", "pend-mal"); cj.appendChild(mk("b", "", "Con sus decisiones, esto es lo que habría pasado en la vida real:")); for (i = 0; i < perdidas.length; i++) { cj.appendChild(mk("div", "", "• " + perdidas[i].hora + " — " + perdidas[i].txt)); } pd.appendChild(cj); }
+
+  var tabla = $("tabla"); tabla.innerHTML = "";
+  var cab = document.createElement("tr"), cabs = ["#", "Día", "Fase", "Su respuesta", "Resultado", "Pts."];
+  for (i = 0; i < cabs.length; i++) { cab.appendChild(mk("th", "", cabs[i])); } tabla.appendChild(cab);
+  for (i = 0; i < registro.length; i++) {
+    var g = registro[i], tr = document.createElement("tr"), vals = [String(i + 1), g.dia, g.fase, g.elegida, ETIQUETA[g.c], signo(g.pts)];
+    for (var q = 0; q < vals.length; q++) { tr.appendChild(mk("td", "", vals[q])); } tabla.appendChild(tr);
+  }
+  var ol = $("preguntas"); ol.innerHTML = "";
+  for (i = 0; i < PREGUNTAS.length; i++) { ol.appendChild(mk("li", "", PREGUNTAS[i])); }
+  dibujarImagen(tit, pct, total, nb, perdido, cerc);
+  mostrarPantalla("final");
+}
+
+function dibujarImagen(tit, pct, total, nb, perdido, cerc) {
+  var cv = $("lienzo"), x = cv.getContext("2d"), W = 1080, H = 1350;
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#fffaf2"); g.addColorStop(1, "#f6e3cb"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#fff3cd"; x.fillRect(0, 0, W, 70); x.fillStyle = "#664d03"; x.font = "bold 26px Arial"; x.textAlign = "center"; x.fillText("SIMULACIÓN EDUCATIVA DE CIBERSEGURIDAD", W / 2, 45);
+  x.fillStyle = "#7a6a60"; x.font = "30px Arial"; x.fillText(TITULO_CURSO, W / 2, 140);
+  var tf = 64; x.font = "bold " + tf + "px Arial"; while (x.measureText(NOMBRE_EJERCICIO).width > 980 && tf > 30) { tf = tf - 2; x.font = "bold " + tf + "px Arial"; }
+  x.fillStyle = "#3b2a24"; x.fillText(NOMBRE_EJERCICIO, W / 2, 215);
+  x.fillStyle = "#7a6a60"; x.font = "28px Arial"; x.fillText("Participante", W / 2, 320);
+  var tam = 64; x.font = "bold " + tam + "px Arial"; while (x.measureText(nombre).width > 940 && tam > 24) { tam = tam - 2; x.font = "bold " + tam + "px Arial"; }
+  x.fillStyle = "#2b2320"; x.fillText(nombre, W / 2, 400);
+  x.fillStyle = "#c4552d"; x.font = "bold 190px Arial"; x.fillText(String(total), W / 2, 640);
+  x.fillStyle = "#7a6a60"; x.font = "bold 44px Arial"; x.fillText("de " + MAX + " puntos  ·  " + pct + " %", W / 2, 710);
+  x.fillStyle = "#1f9d57"; x.font = "bold 62px Arial"; x.fillText(tit, W / 2, 830);
+  x.fillStyle = "#2b2320"; x.font = "bold 34px Arial";
+  x.fillText("Mejores respuestas: " + nb + " de " + registro.length, W / 2, 935);
+  x.fillText("Dinero que mamá perdió: " + fmt(perdido), W / 2, 990);
+  x.fillText("Cercanía con mamá: " + cerc + " %", W / 2, 1045);
+  x.fillStyle = "#7a6a60"; x.font = "28px Arial"; x.fillText(new Date().toLocaleString("es-CO"), W / 2, 1130);
+  x.fillStyle = "#138a44"; x.font = "bold 30px Arial"; x.fillText("Adjunta esta imagen en el grupo de WhatsApp", W / 2, 1255);
+  x.fillStyle = "#7a6a60"; x.font = "24px Arial"; x.fillText("Todos los datos y personajes de este ejercicio son ficticios", W / 2, 1305);
+}
+$("btnDescargar").onclick = function () {
+  var cv = $("lienzo"), limpio = nombre.replace(/[^A-Za-z0-9ÁÉÍÓÚÑáéíóúñ]+/g, "_");
+  cv.toBlob(function (blob) {
+    var url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "Puntaje_" + limpio + ".png";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }, "image/png");
+};
+$("btnCopiar").onclick = function () {
+  var txt = "Participante: " + nombre + " - Puntaje: " + Math.max(0, puntos) + "/" + MAX + "\n\nPara pensar:\n";
+  for (var i = 0; i < PREGUNTAS.length; i++) { txt = txt + (i + 1) + ". " + PREGUNTAS[i] + "\n"; }
+  function listo() { $("copiado").textContent = " Copiado. Péguelo en WhatsApp y responda."; }
+  function respaldo() { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); listo(); } catch (e) { $("copiado").textContent = " No se pudo copiar; seleccione y copie el texto manualmente."; } document.body.removeChild(ta); }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(listo, respaldo); } else { respaldo(); }
+};
+</script>
+</body>
+</html>
